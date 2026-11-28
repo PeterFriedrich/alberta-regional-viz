@@ -67,7 +67,7 @@ the lines that pass.
   (2026-11-28) of FIR Schedule K(1) levies against MR rate × base, 2009–2024, both
   regions, found Chestermere 2018 / 2020 (fixed, DECISIONS 2026-11-28). Make it a
   standing guard: parse K(1) into `fir_long.csv`, then test K(1) ÷ base − MR rate per
-  member-year against a band (≈ education requisition through 2020, ≈ 0 from 2021;
+  member-year against a band (≈ education requisition through 2020, ≈ 0 from 2021, Edmonton from 2023;
   `data/DATA.md` §"FIR Schedule K(1)"). Triage the hits it left unexplained:
   residential Chestermere 2009–2012 (0.2–1.5 mills against ~2–2.5; likely the 2009
   Rocky View annexation taxed at the lower rate, unchecked), High River and Spruce
