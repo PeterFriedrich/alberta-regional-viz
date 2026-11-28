@@ -532,11 +532,18 @@ weight_basis, n_codes, basis_note`. Levels: `member` (the member's own FIR code)
   and 2025 agree within 0.5%. NR takes the Regional Dashboard's 8.86 mills;
   residential takes K(1) levy ÷ MR assessment (3.63). The Calgary ring's 2024 NR rate
   moves from 8.38 to 7.96 mills. The affected rows say so in `basis_note`.
+- **Chestermere 2018 and 2020 NR MR rates are replaced** (DECISIONS 2026-11-28) by
+  the tax rate bylaws' general municipal main-class rates: 2018 residential 5.593784
+  and NR 7.757934 (Bylaw 013-18; MR prints 8.1641 and 15.3562), 2020 NR 7.270527
+  (Bylaw 016-20; MR prints its vacant-land sub-class rate, 17.92031). The Regional
+  Dashboard repeats MR's values, so its check could not see these; FIR Schedule K(1)
+  levies found them. The Calgary ring's 2018 rates move 4.13 → 3.93 (residential) and
+  7.95 → 7.80 (NR); 2020 NR 8.39 → 8.17. The affected rows say so in `basis_note`.
 - **Years:** 1998–2026 without 2001 (FIR has no 2001 Schedule MR). The headline
   starts at 1999, as for the share (DECISIONS 2026-11-25).
 - **Checks:** FIR's NR rate matches the Regional Dashboard for every member-year
   except the dashboard's summed-rate years and Foothills 2024, where MR is wrong
-  (`tests/test_parse_fir.py`); the Foothills 2024 replacement; levy = rate × assessment 2023–2026; the output
+  (`tests/test_parse_fir.py`); the Foothills 2024 and Chestermere 2018 / 2020 replacements; levy = rate × assessment 2023–2026; the output
   reproduces from `fir_long.csv`; the weight switch; the Calgary 2001 residual
   (`tests/test_build_tax_rates.py`).
 - **Leduc-annexed parcels (A15):** land Edmonton annexed from Leduc County in 2019 is

@@ -68,11 +68,12 @@ The Phase 1 pipeline (`src/fetch_equalized.py` → `parse_equalized.py` →
 - **2026-11-26** — **Phase 2c: core-vs-ring property tax rates** (Peter, 2026-11-26). … Rejected: an unweighted mean of members' rates (a village counts as much as Calgary); taxable weights throughout (only 2023 on, and they don't compare across municipalities).
 - **2026-11-27** — **Phase 2c scenario: the pooled NR rate under base shift** (Peter, 2026-11-27, of four readings of "possible average rate going forward"). … Rejected: member-level growth compounding (fast growers dominate over 11 years); a trend fit to the rates themselves (no mechanism); published multi-year budgets (most members publish one year ahead).
 - **2026-11-27** — **Foothills 2024 tax rates replace FIR Schedule MR's** (Peter, 2026-11-27). … Rejected: K(1) ÷ assessment for both classes (0.07 mills under the dashboard on NR); dropping Foothills 2024 from the pool (changes the ring's mix for one year).
+- **2026-11-28** — **Chestermere 2018 (residential, NR) and 2020 (NR) tax rates replace FIR Schedule MR's** (Peter, 2026-11-28). … Rejected: a levy-weighted 2020 NR rate including the vacant sub-class (7.50; no other member-year is built that way); recording without a fix.
 
 ## Open work
 
 **Waiting on the owner**
-- **Owner runs:** `press Sync in the claude.ai Project for data/DATA.md, docs/BRIEF.md, docs/SPEC_phase1.md` — #49, #52 and #53 changed them, and the web side can't tell its copies are stale · confirm: the Project's file list shows each path's update time after 2026-11-26 · low …
+- **Owner runs:** `press Sync in the claude.ai Project for data/DATA.md, docs/BRIEF.md, docs/SPEC_phase1.md` — #49, #52, #53 and the Chestermere PR changed them, and the web side can't tell its copies are stale · confirm: the Project's file list shows each path's update time after …
 
 **Backlog**
 - **Re-verify every live figure in `docs/SPIKE_regional_lens.md` and `docs/SCOPE_candidates.md` before building on it.** Both are dated 2026-07; the St. Albert service names embed the year and will have rolled; Strathcona publishes a new snapshot yearly. Record retrieval dates in …
@@ -80,7 +81,7 @@ The Phase 1 pipeline (`src/fetch_equalized.py` → `parse_equalized.py` →
 - **Pick an audit** from `docs/AUDIT_LEDGER.md` §"Never audited". Candidates #3, #4, #6 and #7 ran on 2026-09-28 (`docs/FINDINGS_quick_audits_2026-09-28.md`). #1 ran 2026-11-13 (`docs/FINDINGS_headline_share_2026-11-13.md`), #2 ran 2026-11-20 …
 - **Headline share follow-ups** (audit #1; none blocking): - a quantity series (new construction vs revaluation) to settle L0 (A12); - a City source for Edmonton's 2021–2022 core drop; Rocky View's 2023–2025 rise against the county's assessment reports.
 - **CMA variant of decision 8: build it or amend the decision.** Never built, and nothing tracked it until audit #1. Adding former board members moves the fall by ≤0.17 pp (`docs/FINDINGS_headline_share_2026-11-13.md`).
-- **Phase 2c follow-ups.** Calgary-region residential rates have no second source (FIR K(1) levy ÷ MR assessment is a candidate check: it caught Foothills 2024).
+- **K(1) guard (plan first: parser change + an all-member test).** A one-off check (2026-11-28) of FIR Schedule K(1) levies against MR rate × base, 2009–2024, both regions, found Chestermere 2018 / 2020 (fixed, DECISIONS 2026-11-28). Make it a standing guard: parse K(1) into …
 - **Send the `docs/DATA_ISSUES.md` rows to Municipal Affairs**: the 2026 subtotal typo, and a request for text-layer versions of the 2008–2010 reports (which would close the gap holding the City's 2008 anchor). Mention the 1999 subtotal rounding and the 2006 row totals (rows added …
 - **Caption the NR+linear rise across the 2007–2009 gap.** Edmonton's `nr_linear` share is 67.2% for taxation year 2006 and 71.1% for 2010, while `nr` barely moves (75.3% → 76.2%). Market NR more than doubled in those years, while regulated linear grew about 25%, and linear is a …
 - **Track A gate — St. Albert licensing.** *(Track A is not in the plan, per decision 1 on 2026-09-26: the ask is still worth sending, but nothing waits on it.)* Ask the City whether the LandScape ArcGIS service is reusable like its catalogued `data.stalbert.ca` datasets or …
@@ -92,6 +93,7 @@ The Phase 1 pipeline (`src/fetch_equalized.py` → `parse_equalized.py` →
 
 ## Known upstream data defects
 
+- 2026-11-28 · Municipal Affairs, FIR Schedule MR(3) Mill Rate, City of Chestermere (`fir_year_2018.xlsx`, `fir_year_2020.xlsx`); the Alberta Regional Dashboard repeats the NR values: 2018 prints residential 8.1641 and NR 15.3562 mills; Chestermere's Tax Rate Bylaw 010-18 as amended by 013-18 sets the general municipal rates at 5.593784 and 7.757934 (education 2.662495 / 3.429869). 2020 prints NR 17.92031, which is Bylaw 016-20's "Non-residential Vacant-Bylaw" sub-class rate (4.0M of a 184M base); the main NR rate is 7.270527. Neighbouring years match the bylaws' scale (2017 5.39 / 7.76, 2019 5.44 / 7.70). — status: NOT SENT
 - 2026-11-26 · Municipal Affairs, FIR 2023 Schedule MR(2) Assessment, Strathcona County (`fir_year_2023.xlsx`): Strathcona's 2023 taxable assessment is 0 in every class, against 6.6B NR and 19B residential in the neighbouring years. Its rates for 2023 are present. — status: NOT SENT
 - 2026-11-26 · Alberta Regional Dashboard, "Non-residential mill rates by municipality" (open.alberta.ca `c8a1e097…`): For a CSD that absorbed municipalities, the years before the merger show the **sum** of the members' mill rates, which is not a rate anyone paid. Leduc County 1998–2010 (with New Sarepta) and Parkland County 1998–2020 (with Entwistle and Wabamun). — status: NOT SENT
 - 2026-11-26 · Municipal Affairs, FIR 2024 Schedule MR, Foothills County (`fir_year_2024.xlsx`): 2024 rates and levies roughly double the neighbouring years in every class (residential 3.87 → 7.23 → 3.36; NR 8.73 → 13.74 → 10.29), while the Regional Dashboard gives NR 8.86. Confirmed wrong 2026-11-27: the same return's Schedule K(1) property taxes are 32.3M residential and 9.98M NR+linear, against MR levies of 64.2M and 15.6M; in 2023 and 2025 K(1) and MR agree within 0.5%. — status: NOT SENT
