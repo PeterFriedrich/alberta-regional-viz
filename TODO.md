@@ -20,7 +20,7 @@ the lines that pass.
 
 ### Waiting on the owner
 
-- [ ] **Owner runs:** `press Sync in the claude.ai Project for data/DATA.md, docs/BRIEF.md, docs/SPEC_phase1.md` — #49, #52 and #53 changed them, and the web side can't tell its copies are stale · confirm: the Project's file list shows each path's update time after 2026-11-26 · low (before the next Claude web chat) · since 2026-11-26
+- [ ] **Owner runs:** `press Sync in the claude.ai Project for data/DATA.md, docs/BRIEF.md, docs/SPEC_phase1.md` — #49, #52, #53 and the Chestermere PR changed them, and the web side can't tell its copies are stale · confirm: the Project's file list shows each path's update time after 2026-11-26 · low (before the next Claude web chat) · since 2026-11-26
 
 ### Backlog
 
@@ -63,15 +63,24 @@ the lines that pass.
   tracked it until audit #1. Adding former board members moves the fall by ≤0.17 pp
   (`docs/FINDINGS_headline_share_2026-11-13.md`).
 
-- [ ] **Phase 2c follow-ups.** Calgary-region residential rates have no second source
-  (FIR K(1) levy ÷ MR assessment is a candidate check: it caught Foothills 2024).
+- [ ] **K(1) guard (plan first: parser change + an all-member test).** A one-off check
+  (2026-11-28) of FIR Schedule K(1) levies against MR rate × base, 2009–2024, both
+  regions, found Chestermere 2018 / 2020 (fixed, DECISIONS 2026-11-28). Make it a
+  standing guard: parse K(1) into `fir_long.csv`, then test K(1) ÷ base − MR rate per
+  member-year against a band (≈ education requisition through 2020, ≈ 0 from 2021, Edmonton from 2023;
+  `data/DATA.md` §"FIR Schedule K(1)"). Triage the hits it left unexplained:
+  residential Chestermere 2009–2012 (0.2–1.5 mills against ~2–2.5; likely the 2009
+  Rocky View annexation taxed at the lower rate, unchecked), High River and Spruce
+  Grove 2021–2022 (0.8–0.95 below); the NR version is noisier (Sturgeon all years,
+  High River 2009–2014, Devon 2019–2020, Cochrane and Chestermere 2022–2024).
 
 - [ ] **Send the `docs/DATA_ISSUES.md` rows to Municipal Affairs**: the 2026
   subtotal typo, and a request for text-layer versions of the 2008–2010 reports
   (which would close the gap holding the City's 2008 anchor). Mention the 1999
   subtotal rounding and the 2006 row totals (rows added 2026-09-28) in the same
   message; they aren't worth a message of their own. Add the FIR 2024 Foothills
-  Schedule MR rates (confirmed wrong against Schedule K(1), 2026-11-27). Status stays NOT SENT until
+  Schedule MR rates (confirmed wrong against Schedule K(1), 2026-11-27) and Chestermere's
+  2018 / 2020 MR rates (row 2026-11-28). Status stays NOT SENT until
   one is actually sent.
 
 - [ ] **Caption the NR+linear rise across the 2007–2009 gap.** Edmonton's `nr_linear`
