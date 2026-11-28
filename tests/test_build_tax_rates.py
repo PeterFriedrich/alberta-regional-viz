@@ -98,3 +98,23 @@ def test_foothills_2024_uses_the_replacement_rates_not_schedule_mr():
     assert {(r["unit"], r["class"]) for r in notes} == {
         (u, c) for u in ("foothills", "ring", "region") for c in btr.CLASSES}
     assert all(r["region"] == "calgary" and r["taxation_year"] == "2024" for r in notes)
+
+
+def test_chestermere_2018_and_2020_use_the_bylaw_rates_not_schedule_mr():
+    # FIR MR prints neither year's general municipal rate (docs/DATA_ISSUES.md
+    # 2026-11-28): 2018 res 8.1641 / NR 15.3562 against Bylaw 013-18's 5.593784 /
+    # 7.757934; 2020 NR 17.92031 is Bylaw 016-20's vacant-land sub-class rate.
+    bylaw = {(2018, "residential"): 5.593784, (2018, "nr"): 7.757934, (2020, "nr"): 7.270527}
+    got = {(int(r["taxation_year"]), r["class"]): float(r["mill_rate"]) for r in OUT
+           if r["unit"] == "chestermere"}
+    mr = {(int(r["fir_year"]), r["line_code"]): float(r["value"]) for r in FIR_ROWS
+          if r["fir_code"] == "0356" and r["schedule"] == "MR_RATE" and r["value"]}
+    line = {"residential": "10030", "nr": "10034"}
+    for (y, cls), rate in bylaw.items():
+        assert got[(y, cls)] == rate, (y, cls, got[(y, cls)])
+        assert mr[(y, line[cls])] > 1.4 * rate  # MR still wrong upstream; drop the fix if not
+    for y, cls in (2019, "residential"), (2019, "nr"), (2021, "nr"):  # the clean years keep MR
+        assert got[(y, cls)] == mr[(y, line[cls])]
+    notes = {(r["unit"], int(r["taxation_year"]), r["class"]) for r in OUT
+             if "Chestermere 20" in r["basis_note"]}
+    assert notes == {(u, y, c) for y, c in bylaw for u in ("chestermere", "ring", "region")}

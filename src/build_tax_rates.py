@@ -55,12 +55,18 @@ EA_PARTS = ("08265", "08270", "08275", "08280", "08285", "08290", "08295")
 # 0.5%. NR takes the Regional Dashboard's rate (it equals MR's in every other
 # member-year); residential takes K(1) levy / MR assessment (no second rate source;
 # that ratio is within 0.1% of MR's rate in 2023 and 2025).
+# Chestermere 2018 and 2020 NR (docs/DATA_ISSUES.md 2026-11-28; Peter's decision
+# 2026-11-28): MR prints neither year's general municipal rate (2020 NR is the
+# bylaw's vacant-land sub-class rate); each takes its tax rate bylaw's main-class rate.
 K1_FOOTHILLS_2024_RES = 32291692       # FIR 2024 K(1) Residential Land and Improvements
 RATE_FIX = {
-    ("0111", 2024, "nr"): (8.85966, "Regional Dashboard rate"),
-    ("0111", 2024, "residential"): (None, "FIR K(1) levy / MR assessment"),
+    ("0111", 2024, "nr"): (8.85966, "Foothills 2024", "Regional Dashboard rate"),
+    ("0111", 2024, "residential"): (None, "Foothills 2024", "FIR K(1) levy / MR assessment"),
+    ("0356", 2018, "residential"): (5.593784, "Chestermere 2018", "Bylaw 013-18 general municipal rate"),
+    ("0356", 2018, "nr"): (7.757934, "Chestermere 2018", "Bylaw 013-18 general municipal rate"),
+    ("0356", 2020, "nr"): (7.270527, "Chestermere 2020", "Bylaw 016-20 general municipal rate"),
 }
-FIX_NOTE = "; Foothills 2024 rate replaced ({}): FIR Schedule MR overstates it"
+FIX_NOTE = "; {} rate replaced ({}): FIR Schedule MR overstates it"
 
 # class -> (old rate (schedule, line), new rate line, equalized base lines, taxable base line)
 CLASSES = {
@@ -120,7 +126,7 @@ def rate_and_base(val, code, year, cls):
 
 def fix_note(code, year, cls):
     fix = RATE_FIX.get((code, year, cls))
-    return FIX_NOTE.format(fix[1]) if fix else ""
+    return FIX_NOTE.format(*fix[1:]) if fix else ""
 
 
 def build(fir_rows, regions):
