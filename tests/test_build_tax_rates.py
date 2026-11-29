@@ -142,3 +142,35 @@ def test_small_business_base_is_pooled_into_nr_from_2025():
              if r["class"] == "nr" and "small-business column" in r["basis_note"]}
     assert noted == {(reg, u, y) for y in (2025, 2026)
                      for reg, u in [("edmonton", "beaumont"), ("edmonton", "ring"), ("edmonton", "region")]}
+
+
+# Residential member-years where FIR Schedule K(1) disagrees with the built rate and
+# the tax rate bylaws show MR is right (triage 2026-11-28, data/DATA.md §"FIR
+# Schedule K(1)"): Chestermere's education levy was ~1 mill under everyone's
+# (2009-2012); K(1) files part of residential in other columns (Rocky View,
+# High River, Spruce Grove); Edmonton's K(1) still includes education (2021-2022).
+K1_EXPLAINED = ({("chestermere", y) for y in range(2009, 2013)}
+                | {("rocky_view", y) for y in (2021, 2022, 2023)}
+                | {(m, y) for m in ("high_river", "spruce_grove", "edmonton") for y in (2021, 2022)})
+# Largest unexplained distance from the year's median 0.46 mills (Devon 2009); smallest
+# explained 0.67 (Spruce Grove 2022); a wrong MR rate so far 2.6 (Chestermere 2018).
+K1_BAND = 0.55
+
+
+def test_residential_rate_matches_fir_k1_levy_over_base():
+    """K(1) residential taxes / equalized base (report T + 1) - built rate, per
+    member-year, sits within K1_BAND mills of that year's median across both regions.
+    The median absorbs the education requisition that K(1) carries through 2020."""
+    val, _ = btr.index(FIR_ROWS)
+    built = {(r["unit"], int(r["taxation_year"])): float(r["mill_rate"]) for r in OUT
+             if r["level"] == "member" and r["class"] == "residential"}
+    hits = set()
+    for year in range(2009, btr.EQ_LAST + 1):
+        gap = {}
+        for r in REGIONS:
+            k1 = val[(r["fir_code"], year, "K1_TAX", "03910")]
+            gap[r["muni_id"]] = k1 / btr.ea(val, r["fir_code"], year + 1, "08280") * 1000 \
+                - built[(r["muni_id"], year)]
+        med = sorted(gap.values())[len(gap) // 2]
+        hits |= {(m, year) for m, g in gap.items() if abs(g - med) > K1_BAND}
+    assert hits == K1_EXPLAINED
