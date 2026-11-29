@@ -66,6 +66,7 @@ RATE_FIX = {
     ("0356", 2018, "nr"): (7.757934, "Chestermere 2018", "Bylaw 013-18 general municipal rate"),
     ("0356", 2020, "nr"): (7.270527, "Chestermere 2020", "Bylaw 016-20 general municipal rate"),
 }
+SB_NOTE = "; nr base adds MR's small-business column (10036) at its own rate"
 FIX_NOTE = "; {} rate replaced ({}): FIR Schedule MR overstates it"
 
 # class -> (old rate (schedule, line), new rate line, equalized base lines, taxable base line)
@@ -73,6 +74,11 @@ CLASSES = {
     "nr": (("MR_NR", "05800"), "10034", ("08275", "08265", "08290"), "10034"),
     "residential": (("MR_RES", "05800"), "10030", ("08280",), "10030"),
 }
+# MR's small-business NR column. From 2025 (taxable base) its base is pooled into `nr`
+# at its own rate: MR files ~92% of Beaumont's NR base there in 2025-2026 at the same
+# rate as 10034, though its bylaw has one NR class (docs/DATA_ISSUES.md 2026-11-29).
+# Devon's 10036 rate on a zero base is its residential rate, misfiled; it adds nothing.
+SMALL_BUSINESS = "10036"
 # No M&E class: MR's M&E rate is blank for every member 2009-2022, and from 2023
 # Calgary prints an M&E rate on a zero taxable M&E base (DECISIONS 2026-11-26).
 BASIS_NOTE = ("municipal general rate only (education excluded); mills; levy at bylaw time; "
@@ -121,6 +127,15 @@ def rate_and_base(val, code, year, cls):
         basis = "equalized"
     else:
         base, basis = val.get((code, year, "MR_ASSESS", tax_line)), "taxable"
+        sb_base = val.get((code, year, "MR_ASSESS", SMALL_BUSINESS)) if cls == "nr" else None
+        if sb_base:
+            if base is None:
+                raise BuildError(f"{code} {year}: small-business base with no 10034 base")
+            sb_rate = val.get((code, year, "MR_RATE", SMALL_BUSINESS))
+            if sb_rate is None:
+                raise BuildError(f"{code} {year}: small-business base with no rate")
+            rate = (rate * base + sb_rate * sb_base) / (base + sb_base)
+            base += sb_base
     return rate, base, basis
 
 
@@ -138,7 +153,7 @@ def build(fir_rows, regions):
         if year in MISSING:
             continue
         for cls in CLASSES:
-            pools = defaultdict(lambda: [0.0, 0.0, 0, set()])
+            pools = defaultdict(lambda: [0.0, 0.0, 0, set(), False])
             for r in regions:
                 own = rate_and_base(val, r["fir_code"], year, cls)
                 if own is None:
@@ -148,7 +163,9 @@ def build(fir_rows, regions):
                             "role": r["role"], "taxation_year": year, "class": cls,
                             "mill_rate": round(rate, 6), "weight": "" if base is None else round(base),
                             "weight_basis": basis, "n_codes": 1,
-                            "basis_note": BASIS_NOTE + fix_note(r["fir_code"], year, cls)})
+                            "basis_note": BASIS_NOTE + fix_note(r["fir_code"], year, cls)
+                            + (SB_NOTE if cls == "nr" and year > EQ_LAST
+                               and val.get((r["fir_code"], year, "MR_ASSESS", SMALL_BUSINESS)) else "")})
                 for code in codes_of[r["muni_id"]]:
                     got = rate_and_base(val, code, year, cls)
                     if got is None:
@@ -166,7 +183,9 @@ def build(fir_rows, regions):
                         p[1] += base
                         p[2] += 1
                         p[3].add(basis)
-            for (region, level, unit), (num, den, n, bases) in sorted(pools.items()):
+                        p[4] |= cls == "nr" and year > EQ_LAST and bool(
+                            val.get((code, year, "MR_ASSESS", SMALL_BUSINESS)))
+            for (region, level, unit), (num, den, n, bases, has_sb) in sorted(pools.items()):
                 if len(bases) != 1 or den <= 0:
                     raise BuildError(f"{region} {unit} {year} {cls}: bases {bases}, weight {den}")
                 note = BASIS_NOTE + "; pooled = sum(rate x base) / sum(base)"
@@ -175,8 +194,8 @@ def build(fir_rows, regions):
                                     if r["region"] == region)
                 if year > EQ_LAST:
                     note += "; base is taxable assessment, not equalized (up to ~0.13 mill step from 2024)"
-                if cls == "nr" and year >= 2025 and region == "edmonton" and unit in ("ring", "region"):
-                    note += "; Beaumont and Devon also levy a lower small-business NR rate, not included"
+                if has_sb:
+                    note += SB_NOTE
                 out.append({"region": region, "level": level, "unit": unit,
                             "role": unit if level == "side" else "", "taxation_year": year,
                             "class": cls, "mill_rate": round(num / den, 6), "weight": round(den),

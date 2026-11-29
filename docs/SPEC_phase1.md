@@ -514,7 +514,8 @@ weight_basis, n_codes, basis_note`. Levels: `member` (the member's own FIR code)
   Farmland sheet's 05800). Not built: M&E (its rate column is blank for every
   member 2009–2022, and Calgary prints an M&E rate on a zero taxable base), farmland,
   the "Other" column (Edmonton's apartments; elsewhere annexed, vacant or minimum
-  tax), and the small-business NR rate (Beaumont and Devon, 2025–26, noted).
+  tax). From 2025 the `nr` base adds MR's small-business column (10036) at its own rate
+  (Beaumont's NR base is mostly filed there; DECISIONS 2026-11-29).
 - **Pooled rate** = Σ(rate × base) ÷ Σ base: the single rate raising the same levy
   on the combined base. Absorbed municipalities pool with their own rate and base;
   an all-zero placeholder row is skipped; Entwistle 2000 (no base in the next

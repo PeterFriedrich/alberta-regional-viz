@@ -118,3 +118,27 @@ def test_chestermere_2018_and_2020_use_the_bylaw_rates_not_schedule_mr():
     notes = {(r["unit"], int(r["taxation_year"]), r["class"]) for r in OUT
              if "Chestermere 20" in r["basis_note"]}
     assert notes == {(u, y, c) for y, c in bylaw for u in ("chestermere", "ring", "region")}
+
+
+def test_small_business_base_is_pooled_into_nr_from_2025():
+    # FIR MR files ~92% of Beaumont's 2025-2026 NR base under small business (10036) at
+    # the 10034 rate; its 2025 bylaw has one NR class (docs/DATA_ISSUES.md 2026-11-29).
+    # Devon's 10036 rate on a zero base is its residential rate and must not enter.
+    mr = {(r["fir_code"], int(r["fir_year"]), r["schedule"], r["line_code"]): float(r["value"])
+          for r in FIR_ROWS if r["schedule"] in ("MR_RATE", "MR_ASSESS") and r["value"]}
+    got = {(r["unit"], int(r["taxation_year"])): r for r in OUT
+           if r["level"] == "member" and r["class"] == "nr"}
+    for y in (2025, 2026):
+        main, sb = mr[("0019", y, "MR_ASSESS", "10034")], mr[("0019", y, "MR_ASSESS", "10036")]
+        assert sb > 10 * main  # MR still splits it upstream; revisit the rule if not
+        assert float(got[("beaumont", y)]["weight"]) == round(main + sb)
+        assert float(got[("beaumont", y)]["mill_rate"]) == mr[("0019", y, "MR_RATE", "10034")]
+        assert float(got[("devon", y)]["mill_rate"]) == mr[("0086", y, "MR_RATE", "10034")]
+    codes = {c for r in REGIONS for c in [r["fir_code"], *(r.get("absorbed_fir_codes") or "").split("|")] if c}
+    has_sb = {(c, y) for c in codes for y in range(btr.EQ_LAST + 1, btr.LAST + 1)
+              if mr.get((c, y, "MR_ASSESS", "10036"))}
+    assert has_sb == {("0019", 2025), ("0019", 2026)}  # a new member here needs a look
+    noted = {(r["region"], r["unit"], int(r["taxation_year"])) for r in OUT
+             if r["class"] == "nr" and "small-business column" in r["basis_note"]}
+    assert noted == {(reg, u, y) for y in (2025, 2026)
+                     for reg, u in [("edmonton", "beaumont"), ("edmonton", "ring"), ("edmonton", "region")]}
