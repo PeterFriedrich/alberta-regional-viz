@@ -8,6 +8,13 @@ group them; closed items are moved to `docs/TODO_archive.md` by the tool, which
 leaves a one-line stub under `## Done`. An open item can be stale — reproduce the
 symptom and re-measure the stated cause before acting on it.
 
+**Item IDs** (`tools/todo_ids.py`, checked by `tests/test_todo_ids.py`): each
+item line starts `- [ ] **T-12. Title.**`. An ID is never reused or renumbered,
+and the `## Done` stub keeps it. `python tools/todo_ids.py --next` gives the next
+free one; `--assign` numbers items that have none (the check is off until a repo's
+first ID). Sub-steps are cited as
+"T-12 step 3". `Owner runs:` lines take no ID.
+
 **By-hand actions** only the owner can do (a command a session's permissions
 block, a settings change) go under `### Waiting on the owner`, the first group in
 `## Open work`, one line each, so they can be collated across repos with
@@ -24,12 +31,12 @@ the lines that pass.
 
 ### Backlog
 
-- [ ] **Re-verify every live figure in `docs/SPIKE_regional_lens.md` and
+- [ ] **T-1. Re-verify every live figure in `docs/SPIKE_regional_lens.md` and
   `docs/SCOPE_candidates.md` before building on it.** Both are dated 2026-07;
   the St. Albert service names embed the year and will have rolled; Strathcona
   publishes a new snapshot yearly. Record retrieval dates in `data/DATA.md`.
 
-- [ ] **Phase 3 gate: verify the brief's history from primary sources before any
+- [ ] **T-2. Phase 3 gate: verify the brief's history from primary sources before any
   of it reaches an output.** The research reports cite by
   name, with no URLs. Checked 2026-09-26 against Wikipedia only: 1979 LAB bid,
   Order 14000, O.C. 538/81, 331.1 → 700.6 km², Nisku retained. Found wrong: the
@@ -48,34 +55,34 @@ the lines that pass.
   $145M 2027 gap (EC2026-0284); the Paquette ledger (about $718M, mostly not
   reconciling to FCS02218; only the 32% non-resident road-use share corroborated).
 
-- [ ] **Pick an audit** from `docs/AUDIT_LEDGER.md` §"Never audited".
+- [ ] **T-3. Pick an audit** from `docs/AUDIT_LEDGER.md` §"Never audited".
   Candidates #3, #4, #6 and #7 ran on 2026-09-28 (`docs/FINDINGS_quick_audits_2026-09-28.md`).
   #1 ran 2026-11-13 (`docs/FINDINGS_headline_share_2026-11-13.md`), #2 ran 2026-11-20
   (`docs/FINDINGS_equalization_basis_2026-11-20.md`). Nothing else is briefed; the next
   pick is the top of "Never audited".
 
-- [ ] **Headline share follow-ups** (audit #1; none blocking):
+- [ ] **T-4. Headline share follow-ups** (audit #1; none blocking):
   - a quantity series (new construction vs revaluation) to settle L0 (A12);
   - a City source for Edmonton's 2021–2022 core drop; Rocky View's 2023–2025 rise against the
     county's assessment reports.
 
-- [ ] **CMA variant of decision 8: build it or amend the decision.** Never built, and nothing
+- [ ] **T-5. CMA variant of decision 8: build it or amend the decision.** Never built, and nothing
   tracked it until audit #1. Adding former board members moves the fall by ≤0.17 pp
   (`docs/FINDINGS_headline_share_2026-11-13.md`).
 
-- [ ] **NR K(1) triage.** K(1) columns 03935 + 03960 ÷ EA 08275 + 08265 + 08290 − built NR
+- [ ] **T-6. NR K(1) triage.** K(1) columns 03935 + 03960 ÷ EA 08275 + 08265 + 08290 − built NR
   rate is noisy (2026-11-28): Sturgeon in every year, High River 2009–2014, Devon 2019–2020,
   Cochrane and Chestermere 2022–2024, Morinville 2021, Stony Plain 2018–2020 and 2022. Triage each
   against bylaws as the residential hits were, then decide whether an NR guard is possible
   (`K1_TAX` is already parsed; from 2021 K(1) has a Small Business Tax column, 03965, not parsed).
 
-- [ ] **Schedule-blind `fir_long.csv` loaders.** `tests/test_parse_fir.py::load_fir`, the loader
+- [ ] **T-7. Schedule-blind `fir_long.csv` loaders.** `tests/test_parse_fir.py::load_fir`, the loader
   in `tests/test_build_share_series.py` (~line 279) and `src/build_transfers.py` (~line 50) key
   rows by line code without the schedule, and `load_fir` sums across schedules. Nothing collides
   today for the lines they read, but MR reuses 100xx across MR_RATE / MR_LEVY / MR_ASSESS. Key
   them on `schedule` (code review of the K(1) guard PR, 2026-11-29; pre-existing).
 
-- [ ] **Send the `docs/DATA_ISSUES.md` rows to Municipal Affairs**: the 2026
+- [ ] **T-8. Send the `docs/DATA_ISSUES.md` rows to Municipal Affairs**: the 2026
   subtotal typo, and a request for text-layer versions of the 2008–2010 reports
   (which would close the gap holding the City's 2008 anchor). Mention the 1999
   subtotal rounding and the 2006 row totals (rows added 2026-09-28) in the same
@@ -85,31 +92,31 @@ the lines that pass.
   (10036) misfilings (rows 2026-11-29). Status stays NOT SENT until
   one is actually sent.
 
-- [ ] **Caption the NR+linear rise across the 2007–2009 gap.** Edmonton's `nr_linear`
+- [ ] **T-9. Caption the NR+linear rise across the 2007–2009 gap.** Edmonton's `nr_linear`
   share is 67.2% for taxation year 2006 and 71.1% for 2010, while `nr` barely moves
   (75.3% → 76.2%). Market NR more than doubled in those years, while regulated linear
   grew about 25%, and linear is a larger share of the ring's base. It is a
   composition effect, not a data break, but a chart spanning the gap reads as a jump.
   This belongs to the Phase 4 chart text.
 
-- [ ] **Track A gate — St. Albert licensing.** *(Track A is not in the plan, per
+- [ ] **T-10. Track A gate — St. Albert licensing.** *(Track A is not in the plan, per
   decision 1 on 2026-09-26: the ask is still worth sending, but nothing waits on it.)* Ask the City whether the
   LandScape ArcGIS service is reusable like its catalogued `data.stalbert.ca`
   datasets or intended for single lookups only. Log the ask and the answer in
   `docs/DATA_ISSUES.md` (status column — "the draft exists" is not sent).
   Until answered: no per-parcel use, never committed.
 
-- [ ] **Track A — Strathcona multi-unit dedup rule.** Whole-building value is
+- [ ] **T-11. Track A — Strathcona multi-unit dedup rule.** Whole-building value is
   repeated per unit on some complexes and not others; naive sum $116.8 B,
   strict dedup $21.3 B (slightly under). A build-time data task, independent
   of licensing — and a `DATA_ISSUES.md` row whether or not Track A proceeds.
 
-- [ ] **Inflation adjustment for the transfers timeline.** `transfers_per_capita.csv` is
+- [ ] **T-12. Inflation adjustment for the transfers timeline.** `transfers_per_capita.csv` is
   in nominal dollars (Peter, 2026-10-02). That doesn't matter for comparing core and ring in
   the same year, but a 25-year line overstates growth. Decide on a deflator (Alberta CPI?)
   at the chart stage.
 
-- [ ] **Population 1997–2000.** 17-10-0155 starts in 2001, so `per_capita_5yr` starts in 2005,
+- [ ] **T-13. Population 1997–2000.** 17-10-0155 starts in 2001, so `per_capita_5yr` starts in 2005,
   although FIR transfers go back to 1994. Look for an older StatCan CSD
   estimate series. Otherwise, propose linking the 1996 census count to the 2001 estimate by
   each member's 2001 estimate-to-census ratio. Until then, per-capita series start in 2001.
@@ -117,13 +124,13 @@ the lines that pass.
   1996 counts for boundary changes (Beaumont, Leduc, Leduc County, Parkland, Foothills,
   Okotoks), so any back-extension inherits that choice.
 
-- [ ] **Phase 4 architecture pass: propose "no runtime third-party dependency"**
+- [ ] **T-14. Phase 4 architecture pass: propose "no runtime third-party dependency"**
   as a DECISIONS row — every file the browser needs is static in the repo (no
   third-party APIs or tile CDNs), guarded by a test that scans built pages for
   external URLs. Include the attribution line (OGL-Alberta, StatCan Open
   Licence, and OSM if any OSM-derived layer is used). From the retired claude.ai spec.
 
-- [ ] **Merge gate deps.** `requirements-ci.txt` is pytest-only. Add
+- [ ] **T-15. Merge gate deps.** `requirements-ci.txt` is pytest-only. Add
   `openpyxl`/`pandas` etc. only when a test needs them; keep it offline.
 
 ## Done
