@@ -63,25 +63,11 @@ the lines that pass.
   tracked it until audit #1. Adding former board members moves the fall by ≤0.17 pp
   (`docs/FINDINGS_headline_share_2026-11-13.md`).
 
-- [ ] **K(1) guard (plan first: parser change + an all-member test).** A one-off check
-  (2026-11-28) of FIR Schedule K(1) levies against MR rate × base, 2009–2024, both
-  regions, found Chestermere 2018 / 2020 (fixed, DECISIONS 2026-11-28). Make it a
-  standing guard: parse K(1) into `fir_long.csv`, then test K(1) ÷ base − MR rate per
-  member-year against a band (≈ education requisition through 2020, ≈ 0 from 2021, Edmonton from 2023;
-  `data/DATA.md` §"FIR Schedule K(1)"). Residential hits triaged 2026-11-28 against
-  the members' bylaws: MR is right in every one, and each is a K(1) artefact, so they
-  become the test's logged exceptions (Chestermere 2009–2012, High River and Spruce
-  Grove 2021–2022, Edmonton 2021–2022, Rocky View 2021–2023). Residential only; the NR
-  version is noisier and untriaged (Sturgeon all years, High River 2009–2014, Devon
-  2019–2020, Cochrane and Chestermere 2022–2024).
-
-- [ ] **Residential and NR sub-class rates left out of the pool.** MR prints one rate per
-  class, but some members levy a second rate inside it: Spruce Grove's multi-family
-  residential (9.36 mills in 2021, 9.23 in 2022, on ~4.5% of its residential base,
-  against 6.67 / 6.59; Bylaws C-1158-21, C-1196-22) and Beaumont's small-business NR
-  (MR line 10036, ~92% of its NR base in 2025–2026). Find whether MR's 10030 / 10034
-  base includes them, then size the change to each side's pooled rate (expected
-  ≤ 0.02 mills) before deciding anything.
+- [ ] **NR K(1) triage.** K(1) columns 03935 + 03960 ÷ EA 08275 + 08265 + 08290 − built NR
+  rate is noisy (2026-11-28): Sturgeon in every year, High River 2009–2014, Devon 2019–2020,
+  Cochrane and Chestermere 2022–2024, Morinville 2021, Stony Plain 2018–2020 and 2022. Triage each
+  against bylaws as the residential hits were, then decide whether an NR guard is possible
+  (`K1_TAX` is already parsed; from 2021 K(1) has a Small Business Tax column, 03965, not parsed).
 
 - [ ] **Send the `docs/DATA_ISSUES.md` rows to Municipal Affairs**: the 2026
   subtotal typo, and a request for text-layer versions of the 2008–2010 reports
@@ -137,6 +123,9 @@ the lines that pass.
 ## Done
 
 Closed items moved out of `## Open work` live in **`docs/TODO_archive.md`** — one line each below, reasoning there.
+
+- [x] **K(1) guard (plan first: parser change + an all-member test).** — 2026-11-28 · `docs/TODO_archive.md`
+- [x] **Residential and NR sub-class rates left out of the pool.** · `docs/TODO_archive.md`
 
 - [x] **Phase 2c tax rates: notebook section (PR 3).** — BUILT 2026-11-27 · `docs/TODO_archive.md`
 

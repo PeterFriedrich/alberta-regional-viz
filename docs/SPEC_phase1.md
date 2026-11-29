@@ -544,7 +544,9 @@ weight_basis, n_codes, basis_note`. Levels: `member` (the member's own FIR code)
   starts at 1999, as for the share (DECISIONS 2026-11-25).
 - **Checks:** FIR's NR rate matches the Regional Dashboard for every member-year
   except the dashboard's summed-rate years and Foothills 2024, where MR is wrong
-  (`tests/test_parse_fir.py`); the Foothills 2024 and Chestermere 2018 / 2020 replacements; levy = rate × assessment 2023–2026; the output
+  (`tests/test_parse_fir.py`); the Foothills 2024 and Chestermere 2018 / 2020 replacements; levy = rate × assessment 2023–2026; each member's residential rate against FIR
+  Schedule K(1) residential taxes ÷ equalized base, 2009–2024, within 0.55 mills of the
+  year's median, with 13 member-years held as explained K(1) artefacts; the output
   reproduces from `fir_long.csv`; the weight switch; the Calgary 2001 residual
   (`tests/test_build_tax_rates.py`).
 - **Leduc-annexed parcels (A15):** land Edmonton annexed from Leduc County in 2019 is
