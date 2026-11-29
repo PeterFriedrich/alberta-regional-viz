@@ -68,11 +68,20 @@ the lines that pass.
   regions, found Chestermere 2018 / 2020 (fixed, DECISIONS 2026-11-28). Make it a
   standing guard: parse K(1) into `fir_long.csv`, then test K(1) ÷ base − MR rate per
   member-year against a band (≈ education requisition through 2020, ≈ 0 from 2021, Edmonton from 2023;
-  `data/DATA.md` §"FIR Schedule K(1)"). Triage the hits it left unexplained:
-  residential Chestermere 2009–2012 (0.2–1.5 mills against ~2–2.5; likely the 2009
-  Rocky View annexation taxed at the lower rate, unchecked), High River and Spruce
-  Grove 2021–2022 (0.8–0.95 below); the NR version is noisier (Sturgeon all years,
-  High River 2009–2014, Devon 2019–2020, Cochrane and Chestermere 2022–2024).
+  `data/DATA.md` §"FIR Schedule K(1)"). Residential hits triaged 2026-11-28 against
+  the members' bylaws: MR is right in every one, and each is a K(1) artefact, so they
+  become the test's logged exceptions (Chestermere 2009–2012, High River and Spruce
+  Grove 2021–2022, Edmonton 2021–2022, Rocky View 2021–2023). Residential only; the NR
+  version is noisier and untriaged (Sturgeon all years, High River 2009–2014, Devon
+  2019–2020, Cochrane and Chestermere 2022–2024).
+
+- [ ] **Residential and NR sub-class rates left out of the pool.** MR prints one rate per
+  class, but some members levy a second rate inside it: Spruce Grove's multi-family
+  residential (9.36 mills in 2021, 9.23 in 2022, on ~4.5% of its residential base,
+  against 6.67 / 6.59; Bylaws C-1158-21, C-1196-22) and Beaumont's small-business NR
+  (MR line 10036, ~92% of its NR base in 2025–2026). Find whether MR's 10030 / 10034
+  base includes them, then size the change to each side's pooled rate (expected
+  ≤ 0.02 mills) before deciding anything.
 
 - [ ] **Send the `docs/DATA_ISSUES.md` rows to Municipal Affairs**: the 2026
   subtotal typo, and a request for text-layer versions of the 2008–2010 reports
