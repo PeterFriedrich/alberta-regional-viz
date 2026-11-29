@@ -69,6 +69,12 @@ the lines that pass.
   against bylaws as the residential hits were, then decide whether an NR guard is possible
   (`K1_TAX` is already parsed; from 2021 K(1) has a Small Business Tax column, 03965, not parsed).
 
+- [ ] **Schedule-blind `fir_long.csv` loaders.** `tests/test_parse_fir.py::load_fir`, the loader
+  in `tests/test_build_share_series.py` (~line 279) and `src/build_transfers.py` (~line 50) key
+  rows by line code without the schedule, and `load_fir` sums across schedules. Nothing collides
+  today for the lines they read, but MR reuses 100xx across MR_RATE / MR_LEVY / MR_ASSESS. Key
+  them on `schedule` (code review of the K(1) guard PR, 2026-11-29; pre-existing).
+
 - [ ] **Send the `docs/DATA_ISSUES.md` rows to Municipal Affairs**: the 2026
   subtotal typo, and a request for text-layer versions of the 2008–2010 reports
   (which would close the gap holding the City's 2008 anchor). Mention the 1999
