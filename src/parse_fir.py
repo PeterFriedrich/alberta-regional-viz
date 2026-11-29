@@ -10,7 +10,8 @@ Schedule C accrual expense from 2009 (C), Schedule E amortization from 2009
 Schedule MR's municipal tax rates, 1998-2008 from the non-residential (MR_NR) and
 residential-or-farmland (MR_RES) sheets, 2009 on from the mill-rate sheet
 (MR_RATE), plus the levy (MR_LEVY, 2017 on) and assessment (MR_ASSESS, 2023 on)
-sheets. 2026 comes from the package's `2026_Tax_Rates.xlsx`. FIR has no 2001 MR:
+sheets, and Schedule K(1) property taxes levied (K1_TAX, 2009 on; a check on MR,
+not a published input). 2026 comes from the package's `2026_Tax_Rates.xlsx`. FIR has no 2001 MR:
 the 2001 folder's MR files hold 2002's rows in per-dollar units under a different
 title ("Tax Rate Information"), so no MR pattern matches them.
 
@@ -73,6 +74,11 @@ MR_LINES = {"10030": "residential", "10032": "farmland", "10034": "nr (including
 MR_LEVY_FIRST, MR_ASSESS_FIRST = 2017, 2023
 MR_SCHEDULES = {"MR_NR", "MR_RES", "MR_RATE", "MR_LEVY", "MR_ASSESS"}
 
+# Schedule K(1) "Property Taxes": the levy by assessment class, a check on MR's rates
+# (data/DATA.md §"FIR Schedule K(1)"). Residential, L&I excl. M&E, M&E, linear.
+K1_FIRST = 2009
+K1_LINES = {"03910", "03935", "03950", "03960"}
+
 # Schedule picked by the sheet's title rows (fingerprint_fir records them).
 SCHEDULES = {
     "D": re.compile(r"Schedule D \| Financial Activities by Type/Object - Total$", re.I),
@@ -91,6 +97,7 @@ SCHEDULES = {
     "MR_RATE": re.compile(r"Schedule MR \| Tax Rate Data - MILL RATE$"),
     "MR_LEVY": re.compile(r"Schedule MR \| Tax Rate Data - TAX LEVY$"),
     "MR_ASSESS": re.compile(r"Schedule MR \| Tax Rate Data - ASSESSMENT$"),
+    "K1_TAX": re.compile(r"Schedule K \| Property Taxes and Grants in Place - Property Taxes$"),
 }
 # The electric (-E) and gas (-G) function supplements reuse Schedule D's title
 # in the per-schedule eras; they are a utility's slice, not the municipality.
@@ -134,6 +141,8 @@ def wanted(schedule: str, year: int) -> set[str]:
         return FUNCTION_E
     if schedule in MR_SCHEDULES:
         return mr_wanted(schedule, year)
+    if schedule == "K1_TAX":
+        return K1_LINES if year >= K1_FIRST else set()
     return {POPL}
 
 

@@ -8,6 +8,30 @@ Items are verbatim as they were closed, newest-moved first in the order they app
 
 ---
 
+- [x] **K(1) guard (plan first: parser change + an all-member test).** A one-off check
+  (2026-11-28) of FIR Schedule K(1) levies against MR rate × base, 2009–2024, both
+  regions, found Chestermere 2018 / 2020 (fixed, DECISIONS 2026-11-28). Make it a
+  standing guard: parse K(1) into `fir_long.csv`, then test K(1) ÷ base − MR rate per
+  member-year against a band (≈ education requisition through 2020, ≈ 0 from 2021, Edmonton from 2023;
+  `data/DATA.md` §"FIR Schedule K(1)"). Residential hits triaged 2026-11-28 against
+  the members' bylaws: MR is right in every one, and each is a K(1) artefact, so they
+  become the test's logged exceptions (Chestermere 2009–2012, High River and Spruce
+  Grove 2021–2022, Edmonton 2021–2022, Rocky View 2021–2023). Residential only; the NR
+  version is noisier and untriaged (Sturgeon all years, High River 2009–2014, Devon
+  2019–2020, Cochrane and Chestermere 2022–2024).
+  CLOSED 2026-11-29: `K1_TAX` parsed; residential guard `tests/test_build_tax_rates.py::test_residential_rate_matches_fir_k1_levy_over_base` (band 0.55 mills, the 13 explained member-years as a set that must still fail; red with the Chestermere 2018 or Foothills 2024 residential fix removed). NR moved to its own item.
+
+
+- [x] **Residential and NR sub-class rates left out of the pool.** MR prints one rate per
+  class, but some members levy a second rate inside it: Spruce Grove's multi-family
+  residential (9.36 mills in 2021, 9.23 in 2022, on ~4.5% of its residential base,
+  against 6.67 / 6.59; Bylaws C-1158-21, C-1196-22) and Beaumont's small-business NR
+  (MR line 10036, ~92% of its NR base in 2025–2026). Find whether MR's 10030 / 10034
+  base includes them, then size the change to each side's pooled rate (expected
+  ≤ 0.02 mills) before deciding anything.
+  CLOSED 2026-11-29 (#66): Beaumont's 10036 is a misfiling, now pooled (DECISIONS 2026-11-29); Devon has no small-business class; Spruce Grove multi-family sized at ~0.01 mills on the ring, recorded in `data/DATA.md`, not fixed.
+
+
 - [x] **Phase 2c tax rates: notebook section (PR 3).** `tax_rates.csv` is built
   (DECISIONS 2026-11-26). Chart core vs ring vs pooled `nr` and `residential` from 1999,
   both regions, with the `weight_basis` switch at 2025 marked; and the dollar gap on a
