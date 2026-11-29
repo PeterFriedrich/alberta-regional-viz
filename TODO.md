@@ -80,7 +80,8 @@ the lines that pass.
   subtotal rounding and the 2006 row totals (rows added 2026-09-28) in the same
   message; they aren't worth a message of their own. Add the FIR 2024 Foothills
   Schedule MR rates (confirmed wrong against Schedule K(1), 2026-11-27) and Chestermere's
-  2018 / 2020 MR rates (row 2026-11-28). Status stays NOT SENT until
+  2018 / 2020 MR rates (row 2026-11-28), and the Beaumont and Devon small-business
+  (10036) misfilings (rows 2026-11-29). Status stays NOT SENT until
   one is actually sent.
 
 - [ ] **Caption the NR+linear rise across the 2007–2009 gap.** Edmonton's `nr_linear`
