@@ -129,11 +129,13 @@ def rate_and_base(val, code, year, cls):
         base, basis = val.get((code, year, "MR_ASSESS", tax_line)), "taxable"
         sb_base = val.get((code, year, "MR_ASSESS", SMALL_BUSINESS)) if cls == "nr" else None
         if sb_base:
+            if base is None:
+                raise BuildError(f"{code} {year}: small-business base with no 10034 base")
             sb_rate = val.get((code, year, "MR_RATE", SMALL_BUSINESS))
             if sb_rate is None:
                 raise BuildError(f"{code} {year}: small-business base with no rate")
-            rate = (rate * (base or 0) + sb_rate * sb_base) / ((base or 0) + sb_base)
-            base = (base or 0) + sb_base
+            rate = (rate * base + sb_rate * sb_base) / (base + sb_base)
+            base += sb_base
     return rate, base, basis
 
 
@@ -151,7 +153,7 @@ def build(fir_rows, regions):
         if year in MISSING:
             continue
         for cls in CLASSES:
-            pools = defaultdict(lambda: [0.0, 0.0, 0, set()])
+            pools = defaultdict(lambda: [0.0, 0.0, 0, set(), False])
             for r in regions:
                 own = rate_and_base(val, r["fir_code"], year, cls)
                 if own is None:
@@ -181,7 +183,9 @@ def build(fir_rows, regions):
                         p[1] += base
                         p[2] += 1
                         p[3].add(basis)
-            for (region, level, unit), (num, den, n, bases) in sorted(pools.items()):
+                        p[4] |= cls == "nr" and year > EQ_LAST and bool(
+                            val.get((code, year, "MR_ASSESS", SMALL_BUSINESS)))
+            for (region, level, unit), (num, den, n, bases, has_sb) in sorted(pools.items()):
                 if len(bases) != 1 or den <= 0:
                     raise BuildError(f"{region} {unit} {year} {cls}: bases {bases}, weight {den}")
                 note = BASIS_NOTE + "; pooled = sum(rate x base) / sum(base)"
@@ -190,7 +194,7 @@ def build(fir_rows, regions):
                                     if r["region"] == region)
                 if year > EQ_LAST:
                     note += "; base is taxable assessment, not equalized (up to ~0.13 mill step from 2024)"
-                if cls == "nr" and year > EQ_LAST:
+                if has_sb:
                     note += SB_NOTE
                 out.append({"region": region, "level": level, "unit": unit,
                             "role": unit if level == "side" else "", "taxation_year": year,

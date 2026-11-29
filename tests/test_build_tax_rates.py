@@ -134,6 +134,11 @@ def test_small_business_base_is_pooled_into_nr_from_2025():
         assert float(got[("beaumont", y)]["weight"]) == round(main + sb)
         assert float(got[("beaumont", y)]["mill_rate"]) == mr[("0019", y, "MR_RATE", "10034")]
         assert float(got[("devon", y)]["mill_rate"]) == mr[("0086", y, "MR_RATE", "10034")]
-    has_sb = {(r["fir_code"], y) for r in REGIONS for y in (2025, 2026)
-              if mr.get((r["fir_code"], y, "MR_ASSESS", "10036"))}
+    codes = {c for r in REGIONS for c in [r["fir_code"], *(r.get("absorbed_fir_codes") or "").split("|")] if c}
+    has_sb = {(c, y) for c in codes for y in range(btr.EQ_LAST + 1, btr.LAST + 1)
+              if mr.get((c, y, "MR_ASSESS", "10036"))}
     assert has_sb == {("0019", 2025), ("0019", 2026)}  # a new member here needs a look
+    noted = {(r["region"], r["unit"], int(r["taxation_year"])) for r in OUT
+             if r["class"] == "nr" and "small-business column" in r["basis_note"]}
+    assert noted == {(reg, u, y) for y in (2025, 2026)
+                     for reg, u in [("edmonton", "beaumont"), ("edmonton", "ring"), ("edmonton", "region")]}
