@@ -8,6 +8,13 @@ Items are verbatim as they were closed, newest-moved first in the order they app
 
 ---
 
+- [x] **T-6. NR K(1) triage.** — DONE 2026-12-01: two MR errors fixed (Morinville 2021, Stony Plain 2023; DECISIONS 2026-12-01); K(1) is not usable as an NR guard (`data/DATA.md` §"Tax rates"), replaced by a one-year spike check. Original item: K(1) columns 03935 + 03960 ÷ EA 08275 + 08265 + 08290 − built NR
+  rate is noisy (2026-11-28): Sturgeon in every year, High River 2009–2014, Devon 2019–2020,
+  Cochrane and Chestermere 2022–2024, Morinville 2021, Stony Plain 2018–2020 and 2022. Triage each
+  against bylaws as the residential hits were, then decide whether an NR guard is possible
+  (`K1_TAX` is already parsed; from 2021 K(1) has a Small Business Tax column, 03965, not parsed).
+
+
 - [x] **K(1) guard (plan first: parser change + an all-member test).** A one-off check
   (2026-11-28) of FIR Schedule K(1) levies against MR rate × base, 2009–2024, both
   regions, found Chestermere 2018 / 2020 (fixed, DECISIONS 2026-11-28). Make it a

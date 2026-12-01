@@ -540,11 +540,15 @@ weight_basis, n_codes, basis_note`. Levels: `member` (the member's own FIR code)
   Dashboard repeats MR's values, so its check could not see these; FIR Schedule K(1)
   levies found them. The Calgary ring's 2018 rates move 4.13 → 3.93 (residential) and
   7.95 → 7.80 (NR); 2020 NR 8.39 → 8.17. The affected rows say so in `basis_note`.
+- **Morinville 2021 and Stony Plain 2023 NR MR rates are replaced** (DECISIONS 2026-12-01):
+  Morinville 8.349080 (Bylaw 9/2021; MR prints the vacant NR sub-class rate, 11.85101),
+  Stony Plain 8.4478 (Bylaw 2672/TAX/23 general municipal + protective services; MR prints
+  5.47211). The Edmonton ring's NR rate moves 8.829 → 8.804 (2021) and 9.213 → 9.271 (2023).
 - **Years:** 1998–2026 without 2001 (FIR has no 2001 Schedule MR). The headline
   starts at 1999, as for the share (DECISIONS 2026-11-25).
 - **Checks:** FIR's NR rate matches the Regional Dashboard for every member-year
   except the dashboard's summed-rate years and Foothills 2024, where MR is wrong
-  (`tests/test_parse_fir.py`); the Foothills 2024 and Chestermere 2018 / 2020 replacements; levy = rate × assessment 2023–2026; each member's residential rate against FIR
+  (`tests/test_parse_fir.py`); the Foothills 2024, Chestermere 2018 / 2020, Morinville 2021 and Stony Plain 2023 replacements; no member rate ≥30% off its neighbours' midpoint for one year (one explained: Fort Saskatchewan residential 2008); levy = rate × assessment 2023–2026; each member's residential rate against FIR
   Schedule K(1) residential taxes ÷ equalized base, 2009–2024, within 0.55 mills of the
   year's median, with 13 member-years held as explained K(1) artefacts; the output
   reproduces from `fir_long.csv`; the weight switch; the Calgary 2001 residual
