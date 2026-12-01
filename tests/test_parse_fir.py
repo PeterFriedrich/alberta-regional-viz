@@ -248,7 +248,8 @@ UNRESOLVED = {("foothills", 2024)}
 
 def test_fir_nr_rate_matches_the_regional_dashboard():
     """A check on Schedule MR (not independent: the dashboard repeats MR's Chestermere
-    2018 / 2020 errors, docs/DATA_ISSUES.md 2026-11-28): every member-year agrees with the
+    2018 / 2020, Morinville 2021 and Stony Plain 2023 errors, docs/DATA_ISSUES.md 2026-11-28
+    and 2026-12-01): every member-year agrees with the
     Regional Dashboard, except the explained and the logged sets, which must still
     disagree (a fix upstream should be noticed)."""
     own, nr_all = _mr_own()
