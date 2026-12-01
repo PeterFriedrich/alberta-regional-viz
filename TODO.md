@@ -70,12 +70,6 @@ the lines that pass.
   tracked it until audit #1. Adding former board members moves the fall by ≤0.17 pp
   (`docs/FINDINGS_headline_share_2026-11-13.md`).
 
-- [ ] **T-6. NR K(1) triage.** K(1) columns 03935 + 03960 ÷ EA 08275 + 08265 + 08290 − built NR
-  rate is noisy (2026-11-28): Sturgeon in every year, High River 2009–2014, Devon 2019–2020,
-  Cochrane and Chestermere 2022–2024, Morinville 2021, Stony Plain 2018–2020 and 2022. Triage each
-  against bylaws as the residential hits were, then decide whether an NR guard is possible
-  (`K1_TAX` is already parsed; from 2021 K(1) has a Small Business Tax column, 03965, not parsed).
-
 - [ ] **T-7. Schedule-blind `fir_long.csv` loaders.** `tests/test_parse_fir.py::load_fir`, the loader
   in `tests/test_build_share_series.py` (~line 279) and `src/build_transfers.py` (~line 50) key
   rows by line code without the schedule, and `load_fir` sums across schedules. Nothing collides
@@ -89,7 +83,8 @@ the lines that pass.
   message; they aren't worth a message of their own. Add the FIR 2024 Foothills
   Schedule MR rates (confirmed wrong against Schedule K(1), 2026-11-27) and Chestermere's
   2018 / 2020 MR rates (row 2026-11-28), and the Beaumont and Devon small-business
-  (10036) misfilings (rows 2026-11-29). Status stays NOT SENT until
+  (10036) misfilings (rows 2026-11-29), and the Morinville 2021 / Stony Plain 2023
+  NR rates (row 2026-12-01). Status stays NOT SENT until
   one is actually sent.
 
 - [ ] **T-9. Caption the NR+linear rise across the 2007–2009 gap.** Edmonton's `nr_linear`
@@ -136,6 +131,8 @@ the lines that pass.
 ## Done
 
 Closed items moved out of `## Open work` live in **`docs/TODO_archive.md`** — one line each below, reasoning there.
+
+- [x] **T-6. NR K(1) triage.** — DONE 2026-12-01 · `docs/TODO_archive.md`
 
 - [x] **K(1) guard (plan first: parser change + an all-member test).** — 2026-11-28 · `docs/TODO_archive.md`
 - [x] **Residential and NR sub-class rates left out of the pool.** · `docs/TODO_archive.md`

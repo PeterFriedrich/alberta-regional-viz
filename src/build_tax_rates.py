@@ -58,6 +58,11 @@ EA_PARTS = ("08265", "08270", "08275", "08280", "08285", "08290", "08295")
 # Chestermere 2018 and 2020 NR (docs/DATA_ISSUES.md 2026-11-28; Peter's decision
 # 2026-11-28): MR prints neither year's general municipal rate (2020 NR is the
 # bylaw's vacant-land sub-class rate); each takes its tax rate bylaw's main-class rate.
+# Morinville 2021 and Stony Plain 2023 NR (docs/DATA_ISSUES.md 2026-12-01; Peter's
+# decision 2026-12-01): Morinville's MR rate is Bylaw 9/2021's vacant non-residential
+# sub-class rate; Stony Plain's (5.47211) is in no schedule of Bylaw 2672/TAX/23, whose
+# general municipal + protective services NR rates are 5.7277 + 2.7201, the same sum MR
+# gives for its 2023 residential rate (4.3306 + 2.0566 = 6.3872).
 K1_FOOTHILLS_2024_RES = 32291692       # FIR 2024 K(1) Residential Land and Improvements
 RATE_FIX = {
     ("0111", 2024, "nr"): (8.85966, "Foothills 2024", "Regional Dashboard rate"),
@@ -65,9 +70,12 @@ RATE_FIX = {
     ("0356", 2018, "residential"): (5.593784, "Chestermere 2018", "Bylaw 013-18 general municipal rate"),
     ("0356", 2018, "nr"): (7.757934, "Chestermere 2018", "Bylaw 013-18 general municipal rate"),
     ("0356", 2020, "nr"): (7.270527, "Chestermere 2020", "Bylaw 016-20 general municipal rate"),
+    ("0224", 2021, "nr"): (8.34908, "Morinville 2021", "Bylaw 9/2021 non-residential rate"),
+    ("0301", 2023, "nr"): (8.4478, "Stony Plain 2023",
+                           "Bylaw 2672/TAX/23 general municipal + protective services rates"),
 }
 SB_NOTE = "; nr base adds MR's small-business column (10036) at its own rate"
-FIX_NOTE = "; {} rate replaced ({}): FIR Schedule MR overstates it"
+FIX_NOTE = "; {} rate replaced ({}): FIR Schedule MR misstates it"
 
 # class -> (old rate (schedule, line), new rate line, equalized base lines, taxable base line)
 CLASSES = {

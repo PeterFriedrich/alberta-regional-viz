@@ -121,6 +121,54 @@ def test_chestermere_2018_and_2020_use_the_bylaw_rates_not_schedule_mr():
     assert notes == {(u, y, c) for y, c in bylaw for u in ("chestermere", "ring", "region")}
 
 
+def test_morinville_2021_and_stony_plain_2023_nr_use_the_bylaw_rates():
+    # Bylaw 9/2021 main NR 8.349080 (MR prints the vacant NR sub-class rate, 11.851009);
+    # Bylaw 2672/TAX/23 general municipal 5.7277 + protective services 2.7201 (MR
+    # prints 5.47211, in no schedule) (docs/DATA_ISSUES.md 2026-12-01).
+    bylaw = {("morinville", "0224", 2021): 8.34908, ("stony_plain", "0301", 2023): 8.4478}
+    got = {(r["unit"], int(r["taxation_year"])): float(r["mill_rate"]) for r in OUT
+           if r["level"] == "member" and r["class"] == "nr"}
+    mr = {(r["fir_code"], int(r["fir_year"])): float(r["value"]) for r in FIR_ROWS
+          if r["schedule"] == "MR_RATE" and r["line_code"] == "10034" and r["value"]}
+    for (m, code, y), rate in bylaw.items():
+        assert got[(m, y)] == rate, (m, y, got[(m, y)])
+        assert abs(mr[(code, y)] / rate - 1) > 0.3  # MR still wrong upstream; drop the fix if not
+        for n in (y - 1, y + 1):  # the neighbouring years keep MR, which their bylaws match
+            assert got[(m, n)] == mr[(code, n)]
+    notes = {(r["unit"], int(r["taxation_year"])) for r in OUT
+             if r["class"] == "nr" and ("Morinville 2021" in r["basis_note"]
+                                        or "Stony Plain 2023" in r["basis_note"])}
+    assert notes == {(u, y) for _, _, y in bylaw for u in ("ring", "region")} | \
+        {(m, y) for m, _, y in bylaw}
+
+
+# A member's rate that sits >= RATE_SPIKE off the midpoint of its two neighbouring years
+# is the shape of a sub-class rate filed as MR's main rate (Chestermere 2020 +140%,
+# Morinville 2021 +39%, Stony Plain 2023 -37%, Foothills 2024 NR +44% before their
+# fixes). Largest unflagged distance 24% (St. Albert residential 2008).
+RATE_SPIKE = 0.30
+# Every member's residential rate dips in 2008 (-17% to -34%), when the 2007 assessment
+# boom reached the roll; Fort Saskatchewan's is the deepest. Not checked against a bylaw:
+# Municipal Affairs' bylaw archive has nothing that old.
+RATE_SPIKE_EXPLAINED = {("fort_saskatchewan", "residential", 2008)}
+
+
+def test_no_member_rate_spikes_for_one_year():
+    """Rates move, but a one-year jump that reverts is how MR's errors have looked.
+    It cannot see an error in the first or last year, nor one that persists."""
+    series = {}
+    for r in OUT:
+        if r["level"] == "member":
+            series.setdefault((r["unit"], r["class"]), {})[int(r["taxation_year"])] = float(r["mill_rate"])
+    hits = set()
+    for (unit, cls), s in series.items():
+        ys = sorted(s)
+        for a, y, b in zip(ys, ys[1:], ys[2:]):
+            if abs(s[y] / ((s[a] + s[b]) / 2) - 1) >= RATE_SPIKE:
+                hits.add((unit, cls, y))
+    assert hits == RATE_SPIKE_EXPLAINED
+
+
 def test_small_business_base_is_pooled_into_nr_from_2025():
     # FIR MR files ~92% of Beaumont's 2025-2026 NR base under small business (10036) at
     # the 10034 rate; its 2025 bylaw has one NR class (docs/DATA_ISSUES.md 2026-11-29).
