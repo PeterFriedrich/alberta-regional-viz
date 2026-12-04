@@ -11,7 +11,8 @@ session ritual.
 
 So this replaces the instruction with the measurement: **commits touching
 substantive paths that landed after the newest handoff's own last commit**, plus
-uncommitted work in those paths. When nothing is owed it prints NOTHING, which is
+uncommitted work in those paths. Commits already on the trunk when the handoff
+merged and older than its commit count as recorded (`_unrecorded_since`, F18). When nothing is owed it prints NOTHING, which is
 what makes the message worth reading when it appears.
 
 ⚠️ **Silence here is not "the handoff is complete", only "no code has moved since
@@ -59,7 +60,7 @@ import re
 import subprocess
 import sys
 from pathlib import Path
-from typing import Dict, List, Optional, Tuple
+from typing import Dict, List, Optional, Set, Tuple
 
 ROOT = Path(__file__).resolve().parent.parent
 SUMMARIES = ROOT / "session-summary"
@@ -157,7 +158,7 @@ def own_commits_since(sha):
     for ln in refl.split("\n"):
         parts = ln.split(" ", 2)
         if (len(parts) == 3 and parts[2].startswith("commit")
-                and int(parts[1]) > since and parts[0] not in shas):
+                and int(parts[1]) >= since and parts[0] not in shas):
             shas.append(parts[0])
     if not shas:
         return []
@@ -167,6 +168,45 @@ def own_commits_since(sha):
     if out is None:
         return None
     return [ln for ln in out.strip().split("\n") if ln]
+
+
+def _unrecorded_since(last):
+    # type: (str) -> Optional[List[str]]
+    """Substantive commits in `last..HEAD`, less those already on the trunk
+    when the handoff merged that are older than the handoff commit.
+
+    A handoff PR cut before the last work PR merged leaves that work outside
+    its ancestry, so `..HEAD` alone reported it (F18). Time alone isn't the
+    test: a commit's time is its machine's clock, and a branch made before the
+    handoff but merged after it is unrecorded work. So the time cutoff applies
+    only to what had already landed when the handoff merged. Left open: work
+    from another clone that merged between the handoff's commit and its merge.
+    `>=` keeps a commit made in the handoff's own second."""
+    t = _git("log", "-1", "--format=%ct", last)
+    # --no-merges: a merge commit restates its branch's changes, and counting
+    # both reports every PR twice.
+    out = _git("log", "--no-merges", "--format=%H %ct %h %s",
+               f"{last}..HEAD", "--", *SUBSTANTIVE)
+    # The oldest first-parent descendant of `last` is the commit that landed
+    # it; its first parent is the trunk just before.
+    path = _git("rev-list", "--first-parent", "--ancestry-path",
+                f"{last}..HEAD")
+    if out is None or path is None or not t or not t.strip():
+        return None
+    since = int(t.strip())
+    landed = set()  # type: Set[str]
+    if path.strip():
+        pre = _git("rev-list", f"{last}..{path.split()[-1]}^1")
+        if pre is None:
+            return None
+        landed = set(pre.split())
+    commits = []  # type: List[str]
+    for ln in out.strip().split("\n"):
+        parts = ln.split(" ", 2)
+        if len(parts) == 3 and (parts[0] not in landed
+                                or int(parts[1]) >= since):
+            commits.append(parts[2])
+    return commits
 
 
 def gap():
@@ -193,11 +233,9 @@ def gap():
     else:
         # --no-merges: a merge commit restates its branch's changes, and
         # counting both reports every PR twice.
-        out = _git("log", "--no-merges", "--format=%h %s",
-                   f"{last.strip()}..HEAD", "--", *SUBSTANTIVE)
-        if out is None:
+        commits = _unrecorded_since(last.strip())
+        if commits is None:
             return None
-        commits = [ln for ln in out.strip().split("\n") if ln]
 
     status = _git("status", "--porcelain", "--", *SUBSTANTIVE)
     dirty = len([ln for ln in (status or "").strip().split("\n") if ln])
