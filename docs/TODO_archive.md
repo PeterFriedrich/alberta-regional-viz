@@ -8,6 +8,12 @@ Items are verbatim as they were closed, newest-moved first in the order they app
 
 ---
 
+- [x] **T-7. Schedule-blind `fir_long.csv` loaders.** `tests/test_parse_fir.py::load_fir`, the loader
+  in `tests/test_build_share_series.py` (~line 279) and `src/build_transfers.py` (~line 50) key
+  rows by line code without the schedule, and `load_fir` sums across schedules. Nothing collides
+  today for the lines they read, but MR reuses 100xx across MR_RATE / MR_LEVY / MR_ASSESS. Key
+  them on `schedule` (code review of the K(1) guard PR, 2026-11-29; pre-existing). DONE 2026-12-04: all three keyed on schedule; `test_load_fir_keeps_schedules_apart`, `test_transfers_read_schedule_d_only`.
+
 - [x] **T-6. NR K(1) triage.** — DONE 2026-12-01: two MR errors fixed (Morinville 2021, Stony Plain 2023; DECISIONS 2026-12-01); K(1) is not usable as an NR guard (`data/DATA.md` §"Tax rates"), replaced by a one-year spike check. Original item: K(1) columns 03935 + 03960 ÷ EA 08275 + 08265 + 08290 − built NR
   rate is noisy (2026-11-28): Sturgeon in every year, High River 2009–2014, Devon 2019–2020,
   Cochrane and Chestermere 2022–2024, Morinville 2021, Stony Plain 2018–2020 and 2022. Triage each

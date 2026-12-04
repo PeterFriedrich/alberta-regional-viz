@@ -18,22 +18,34 @@ import parse_fir as pf  # noqa: E402
 EA_PARTS = ("08265", "08270", "08275", "08280", "08285", "08290", "08295")
 
 
-def load_fir():
-    """{(year, muni_id, line): value}, an absorbed municipality's rows summed
-    into its member (decision 8)."""
+def load_fir(schedule, path=REPO / "data/processed/fir_long.csv"):
+    """{(year, muni_id, line): value} for one schedule, an absorbed
+    municipality's rows summed into its member (decision 8). One schedule per
+    dict because line codes repeat across schedules (MR's 100xx in MR_RATE,
+    MR_LEVY and MR_ASSESS); a schedule-blind sum would add a rate to a levy."""
     out = {}
-    for r in csv.DictReader(open(REPO / "data/processed/fir_long.csv", newline="")):
-        if r["value"]:
+    for r in csv.DictReader(open(path, newline="")):
+        if r["value"] and r["schedule"] == schedule:
             k = (int(r["fir_year"]), r["muni_id"], r["line_code"])
             out[k] = out.get(k, 0) + float(r["value"])
     return out
 
 
-FIR = load_fir()
+EA = load_fir("EA")
+D = load_fir("D")
 REGIONS = list(csv.DictReader(open(REPO / "data/regions.csv", newline="")))
 
 
 # --- reader -----------------------------------------------------------------
+
+def test_load_fir_keeps_schedules_apart(tmp_path):
+    """A line code shared by two schedules (MR's 10030 is a rate in MR_RATE and
+    a levy in MR_LEVY) is read from the asked-for schedule only, not summed."""
+    f = tmp_path / "fir_long.csv"
+    f.write_text("fir_year,muni_id,schedule,line_code,value\n"
+                 "2020,a,MR_RATE,10030,8.5\n2020,a,MR_LEVY,10030,1000000\n")
+    assert load_fir("MR_RATE", f) == {(2020, "a", "10030"): 8.5}
+
 
 def test_read_sheet_finds_columns_by_code_not_position():
     rows = [("Schedule D", "Financial Activities by Type/Object - Total"),
@@ -87,9 +99,9 @@ def test_fir_year_is_the_equalized_report_year():
         out = []
         for r in rows:
             y = int(r["report_year"]) + offset
-            if (y, members[r["region"]][0], "08275") not in FIR:
+            if (y, members[r["region"]][0], "08275") not in EA:
                 continue
-            fir = sum(FIR.get((y, m, c), 0) for m in members[r["region"]]
+            fir = sum(EA.get((y, m, c), 0) for m in members[r["region"]]
                       for c in ("08265", "08270", "08275", "08290", "08295"))
             out.append(abs(fir / (float(r["core_value"]) + float(r["ring_value"])) - 1))
         return statistics.median(out)
@@ -103,9 +115,9 @@ def test_fir_ea_rows_add_up_except_calgary_2001():
     against ~16B either side; its components fall 14.6B short of its own total.
     Every other member-year's components sum to the printed total."""
     bad = set()
-    for (y, m, line), total in FIR.items():
+    for (y, m, line), total in EA.items():
         if line == "08260":
-            parts = sum(FIR.get((y, m, c), 0) for c in EA_PARTS)
+            parts = sum(EA.get((y, m, c), 0) for c in EA_PARTS)
             if abs(parts - total) > 1000:
                 bad.add((y, m))
     assert bad == {(2001, "calgary")}
@@ -121,10 +133,10 @@ def test_fir_resolves_the_four_kept_as_printed_anomalies():
                (1999, "devon", "08275"): 99_815_242,
                (2003, "calgary", "08265"): 1_860_234_990}
     for (y, m, line), value in printed.items():
-        mid = (FIR[(y - 1, m, line)] + FIR[(y + 1, m, line)]) / 2
-        assert abs(FIR[(y, m, line)] / mid - 1) < 0.25, (y, m)
+        mid = (EA[(y - 1, m, line)] + EA[(y + 1, m, line)]) / 2
+        assert abs(EA[(y, m, line)] / mid - 1) < 0.25, (y, m)
         assert abs(value / mid - 1) >= 0.4, (y, m)
-        assert abs(sum(FIR.get((y, m, c), 0) for c in EA_PARTS) - FIR[(y, m, "08260")]) <= 1000
+        assert abs(sum(EA.get((y, m, c), 0) for c in EA_PARTS) - EA[(y, m, "08260")]) <= 1000
 
 
 def test_transfers_total_shows_no_common_step_at_the_2023_reclassification():
@@ -137,7 +149,7 @@ def test_transfers_total_shows_no_common_step_at_the_2023_reclassification():
     Resolution, measured 2026-10-02: scaling every 2023+ total by 1.3 fails it,
     by 0.75 does not — a smaller common shift is inside year-to-year noise."""
     totals = defaultdict(float)
-    for (y, m, line), v in FIR.items():
+    for (y, m, line), v in D.items():
         if line in pf.TRANSFERS_OLD | pf.TRANSFERS_NEW:
             totals[(y, m)] += v
     munis = sorted({r["muni_id"] for r in REGIONS})

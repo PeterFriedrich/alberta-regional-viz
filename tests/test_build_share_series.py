@@ -274,14 +274,15 @@ def test_fir_corrections_are_in_the_committed_series():
 def test_corrections_table_carries_firs_values():
     """data/corrections.csv holds FIR's value for each class, from the committed
     fir_long.csv, and keeps a different printed value alongside."""
-    fir = {}
+    fir = {}  # keyed on schedule too: line codes repeat across schedules
     for r in csv.DictReader(open(REPO / "data/processed/fir_long.csv", newline="")):
-        fir[(int(r["fir_year"]), r["muni_id"], r["line_code"])] = int(float(r["value"] or 0))
+        fir[(int(r["fir_year"]), r["muni_id"], r["schedule"], r["line_code"])] = int(float(r["value"] or 0))
     rows = list(csv.DictReader(open(REPO / "data/corrections.csv", newline="")))
     assert len(rows) == 6
     for c in rows:
         y = int(c["report_year"])
-        assert int(c["corrected_value"]) == sum(fir[(y, c["muni_id"], line)]
+        # Corrections replace equalized-assessment classes, so FIR Schedule EA.
+        assert int(c["corrected_value"]) == sum(fir[(y, c["muni_id"], "EA", line)]
                                                 for line in c["fir_lines"].split("+"))
         assert int(c["corrected_value"]) != int(c["printed_value"]) and c["evidence"]
 

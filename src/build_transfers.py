@@ -47,7 +47,9 @@ def member_transfers(fir_rows) -> tuple[dict, dict]:
     total, negative = defaultdict(float), defaultdict(list)
     for r in fir_rows:
         year = int(r["fir_year"])
-        if r["line_code"] in (TRANSFERS_NEW if year >= 2023 else TRANSFERS_OLD) and r["value"]:
+        # Line codes repeat across schedules; transfers are Schedule D's only.
+        if (r["schedule"] == "D" and r["value"]
+                and r["line_code"] in (TRANSFERS_NEW if year >= 2023 else TRANSFERS_OLD)):
             v = float(r["value"])
             total[(year, r["muni_id"])] += v
             if v < 0:
