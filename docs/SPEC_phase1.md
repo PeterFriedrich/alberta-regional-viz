@@ -191,7 +191,8 @@ capital purchases. Schedule E reports amortization by function from 2009.
   - FCSS is 80% provincially funded.
   - Shelter has no FIR line. FCSS + public housing is the nearest proxy
     (decision 2026-09-30).
-- **Dollars:** nominal, as for transfers (TODO: a deflator at the chart stage).
+- **Dollars:** nominal, as for transfers. Charts convert to 2025 dollars with
+  `data/processed/cpi_alberta.csv` (Alberta CPI; DECISIONS 2026-12-04).
 
 ### The 2009 accrual switch, measured (2026-10-02)
 
@@ -434,8 +435,8 @@ Phase 4 app reuses the same text.
   > cities (Edmonton −6%, Calgary −15%, 2015–2025) while the ring's rose.
 - **The headline starts at taxation 1999**; 1997–1998 appear only as marked,
   separated "capped" points (DECISIONS 2026-11-25).
-- **Companion views:** core and ring `nr` value indexed to 1999 (nominal until a
-  deflator is chosen), and each ring member's change in share of the regional
+- **Companion views:** core and ring `nr` value indexed to 1999, in 2025 dollars
+  (taxation year T deflated by T−1's CPI, `data/DATA.md` §"StatCan — CPI"), and each ring member's change in share of the regional
   total, 1999 → 2025, which sums to the core's fall.
 - **Any `nr_all` chart** says the Industrial Heartland's Strathcona and
   Sturgeon carry most of Edmonton's fall on that basis (about 95% from 1999).

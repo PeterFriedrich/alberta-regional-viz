@@ -8,6 +8,13 @@ Items are verbatim as they were closed, newest-moved first in the order they app
 
 ---
 
+- [x] **T-12. Inflation adjustment for the transfers timeline.** `transfers_per_capita.csv` is
+  in nominal dollars (Peter, 2026-10-02). That doesn't matter for comparing core and ring in
+  the same year, but a 25-year line overstates growth. Decide on a deflator (Alberta CPI?)
+  at the chart stage. — DONE 2026-12-04: Alberta all-items CPI,
+  2025 dollars, applied by the charts; outputs stay nominal. `src/fetch_cpi.py` →
+  `data/processed/cpi_alberta.csv` (`docs/DECISIONS.md` 2026-12-04; ASSUMPTIONS A16 for the assessment year).
+
 - [x] **T-5. CMA variant of decision 8: build it or amend the decision.** Never built, and nothing
   tracked it until audit #1. Adding former board members moves the fall by ≤0.17 pp
   (`docs/FINDINGS_headline_share_2026-11-13.md`). — DONE 2026-12-04: amended, the variant is

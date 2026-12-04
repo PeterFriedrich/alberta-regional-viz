@@ -338,6 +338,27 @@ value on that year's boundaries (below), and it is what the per-capita builds di
     2001 with no annexation.
 - Replaces the inactive 17-10-0142 (2016 boundaries).
 
+### StatCan — CPI, table 18-10-0005-01 (fetched 2026-12-04): `src/fetch_cpi.py` → `data/processed/cpi_alberta.csv`
+Annual average CPI, not seasonally adjusted, release 2026-01-19 (StatCan Open
+Licence). Decision 2026-12-04 (TODO T-12). The output is committed, 32 rows, 1994–2025:
+`year, cpi_2002_100, to_2025_dollars, release, basis_note`.
+- **Series:** Alberta, all-items, 2002=100, vector `v41694625`. The fetch fails if that
+  vector stops being this geography, product or unit, or if any year from 1994 (the
+  first FIR transfers year) to 2025 is missing.
+- **Use:** outputs stay nominal. A chart multiplies a year's dollars by
+  `to_2025_dollars` (CPI 2025 ÷ CPI that year). FIR transfers and spending use their
+  own year, since municipal fiscal years are calendar years. Equalized assessment for
+  taxation year T uses T−1's factor, because it is valued at July 1 of the year
+  before (`docs/ASSUMPTIONS.md` A16).
+- **Not for pooled columns:** `per_capita_5yr` in `transfers_per_capita.csv` pools five
+  years of nominal dollars, so no single year's factor deflates it. A chart rebuilds it
+  from deflated yearly `transfers` ÷ `population`.
+- **Range:** the table stops at 2025 even after StatCan publishes 2026; a later year
+  joins only when `BASE_YEAR` is moved on purpose.
+- **Checked:** the table covers every year of `transfers_per_capita.csv`,
+  `spending_per_capita.csv` and `core_ring_share.csv` (taxation year − 1)
+  (`test_cpi_covers_every_dollar_output_year`).
+
 ### Alberta Regional Dashboard — non-residential mill rates (fetched 2026-11-26): `src/fetch_dashboard_rates.py` → `data/processed/dashboard_nr_rates.csv`
 - **Publisher / URL:** open.alberta.ca "Non-residential mill rates by municipality" (`c8a1e097-0081-4249-babb-164d3e709c0b`); the CSV is served from `https://regionaldashboard.alberta.ca/export/opendata/Municipal%20Tax%20Rates/csvs`. Its CKAN resource dates say 2017, but the data runs to the current year.
 - **Licence:** OGL-Alberta.
