@@ -27,7 +27,7 @@ the lines that pass.
 
 ### Waiting on the owner
 
-- [ ] **Owner runs:** `press Sync in the claude.ai Project for data/DATA.md, docs/BRIEF.md, docs/SCOPE_candidates.md, docs/SPEC_phase1.md` — #49, #52, #53, the Chestermere PR, #70, the T-7 PR and the T-5 PR changed them, and the web side can't tell its copies are stale · confirm: the Project's file list shows each path's update time after 2026-12-04 · low (before the next Claude web chat) · since 2026-11-26
+- [ ] **Owner runs:** `press Sync in the claude.ai Project for data/DATA.md, docs/BRIEF.md, docs/SCOPE_candidates.md, docs/SPEC_phase1.md` — #49, #52, #53, the Chestermere PR, #70, the T-7, T-5 and T-12 PRs changed them, and the web side can't tell its copies are stale · confirm: the Project's file list shows each path's update time after 2026-12-04 · low (before the next Claude web chat) · since 2026-11-26
 
 ### Backlog
 
@@ -102,11 +102,6 @@ the lines that pass.
   strict dedup $21.3 B (slightly under). A build-time data task, independent
   of licensing — and a `DATA_ISSUES.md` row whether or not Track A proceeds.
 
-- [ ] **T-12. Inflation adjustment for the transfers timeline.** `transfers_per_capita.csv` is
-  in nominal dollars (Peter, 2026-10-02). That doesn't matter for comparing core and ring in
-  the same year, but a 25-year line overstates growth. Decide on a deflator (Alberta CPI?)
-  at the chart stage.
-
 - [ ] **T-13. Population 1997–2000.** 17-10-0155 starts in 2001, so `per_capita_5yr` starts in 2005,
   although FIR transfers go back to 1994. Look for an older StatCan CSD
   estimate series. Otherwise, propose linking the 1996 census count to the 2001 estimate by
@@ -127,6 +122,8 @@ the lines that pass.
 ## Done
 
 Closed items moved out of `## Open work` live in **`docs/TODO_archive.md`** — one line each below, reasoning there.
+
+- [x] **T-12. Inflation adjustment for the transfers timeline.** — DONE 2026-12-04 · `docs/TODO_archive.md`
 
 - [x] **T-5. CMA variant of decision 8: build it or amend the decision.** — DONE 2026-12-04 · `docs/TODO_archive.md`
 

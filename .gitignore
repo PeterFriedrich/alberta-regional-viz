@@ -33,6 +33,8 @@ data/processed/*
 !data/processed/transfers_per_capita.csv
 # Committed so the merge gate runs tests/test_build_spending.py
 !data/processed/spending_per_capita.csv
+# Committed so the merge gate runs tests/test_cpi.py (T-12)
+!data/processed/cpi_alberta.csv
 output/*
 !output/.gitkeep
 
