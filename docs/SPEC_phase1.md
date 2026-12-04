@@ -587,7 +587,7 @@ What happens to the region's pooled non-residential rate if every member keeps i
 
 - OCR of reports 2008–2010 (taxation years 2007–2009): all three are scanned
   images. They are filled from FIR instead (§"Phase 1c").
-- The CMA variant (decision 8). It goes in Phase 2 alongside the StatCan work.
+- The CMA variant (decision 8). Dropped 2026-12-04 (`docs/DECISIONS.md`): it moves Calgary's level, not the trend.
 - Any web output.
 
 ## Dependencies

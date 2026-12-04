@@ -8,6 +8,13 @@ Items are verbatim as they were closed, newest-moved first in the order they app
 
 ---
 
+- [x] **T-5. CMA variant of decision 8: build it or amend the decision.** Never built, and nothing
+  tracked it until audit #1. Adding former board members moves the fall by ≤0.17 pp
+  (`docs/FINDINGS_headline_share_2026-11-13.md`). — DONE 2026-12-04: amended, the variant is
+  dropped (`docs/DECISIONS.md` 2026-12-04). Calgary's CMA without Foothills, Okotoks and High River
+  raises the core level 1.5–2.4 pp but moves the 1999→2025 `nr` fall only from −12.89 to −12.07 pp
+  (FINDINGS §"Follow-up 2026-12-04: the CMA variant"). The caption is T-16.
+
 - [x] **T-7. Schedule-blind `fir_long.csv` loaders.** `tests/test_parse_fir.py::load_fir`, the loader
   in `tests/test_build_share_series.py` (~line 279) and `src/build_transfers.py` (~line 50) key
   rows by line code without the schedule, and `load_fir` sums across schedules. Nothing collides

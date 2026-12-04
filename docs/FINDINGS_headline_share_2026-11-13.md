@@ -289,6 +289,32 @@ not built; Peter's call.
    - `docs/DATA_ISSUES.md` rows for the FIR permit defects, if the permit
      series is ever used in an output.
 
+## Follow-up 2026-12-04: the CMA variant
+
+Decision 8's CMA variant was dropped (`docs/DECISIONS.md`, 2026-12-04;
+TODO T-5). The audit's "close to what it would show" rested on adding former
+board members, which cannot test Calgary: its CMA *removes* three board
+members (Foothills County, Okotoks, High River). Measured on
+`member_assessment.csv` (the ring rebuilt from it equals `ring_value` in
+`core_ring_share.csv` in every year, both bases), dropping those three from
+Calgary's ring:
+
+| Calgary | basis | board (published) | without the three |
+|---|---|---|---|
+| core share 1999 | `nr` | 95.84% | 97.31% |
+| core share 2025 | `nr` | 82.95% | 85.24% |
+| fall 1999→2025 | `nr` | −12.89 pp | −12.07 pp |
+| fall 1999→2025 | `nr_linear` | −11.35 pp | −11.10 pp |
+
+The three held 36% of the ring's `nr` base in 1999 and 16% in 2025. The CMA
+definition raises the core's level by 1.5–2.4 pp (`nr`; 2.2–3.4 on `nr_linear`) in every year and leaves the
+fall within 0.9 pp. A chart caption says so.
+
+Not measured: the CMA's small Calgary towns (Crossfield, Irricana, Beiseker),
+which would pull the level back slightly, and Edmonton's CMA, which the
+2026-09-26 research reply puts at about the EMRB's fiscal weight. The CSD
+lists were never confirmed against StatCan.
+
 ## Sources
 
 Retrieved 2026-11-13 unless noted.

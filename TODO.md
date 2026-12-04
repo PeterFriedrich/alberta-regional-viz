@@ -27,7 +27,7 @@ the lines that pass.
 
 ### Waiting on the owner
 
-- [ ] **Owner runs:** `press Sync in the claude.ai Project for data/DATA.md, docs/BRIEF.md, docs/SPEC_phase1.md` — #49, #52, #53, the Chestermere PR, #70 and the T-7 PR changed them, and the web side can't tell its copies are stale · confirm: the Project's file list shows each path's update time after 2026-12-04 · low (before the next Claude web chat) · since 2026-11-26
+- [ ] **Owner runs:** `press Sync in the claude.ai Project for data/DATA.md, docs/BRIEF.md, docs/SCOPE_candidates.md, docs/SPEC_phase1.md` — #49, #52, #53, the Chestermere PR, #70, the T-7 PR and the T-5 PR changed them, and the web side can't tell its copies are stale · confirm: the Project's file list shows each path's update time after 2026-12-04 · low (before the next Claude web chat) · since 2026-11-26
 
 ### Backlog
 
@@ -66,10 +66,6 @@ the lines that pass.
   - a City source for Edmonton's 2021–2022 core drop; Rocky View's 2023–2025 rise against the
     county's assessment reports.
 
-- [ ] **T-5. CMA variant of decision 8: build it or amend the decision.** Never built, and nothing
-  tracked it until audit #1. Adding former board members moves the fall by ≤0.17 pp
-  (`docs/FINDINGS_headline_share_2026-11-13.md`).
-
 - [ ] **T-8. Send the `docs/DATA_ISSUES.md` rows to Municipal Affairs**: the 2026
   subtotal typo, and a request for text-layer versions of the 2008–2010 reports
   (which would close the gap holding the City's 2008 anchor). Mention the 1999
@@ -87,6 +83,12 @@ the lines that pass.
   grew about 25%, and linear is a larger share of the ring's base. It is a
   composition effect, not a data break, but a chart spanning the gap reads as a jump.
   This belongs to the Phase 4 chart text.
+
+- [ ] **T-16. Caption the region definition on every share chart.** Besides "2025 board membership
+  applied to all years": Calgary's StatCan CMA, which leaves out Foothills County, Okotoks and
+  High River, would put the core's `nr` share 1.5–2.4 pp higher in every year with about the same
+  fall (`docs/FINDINGS_headline_share_2026-11-13.md` §"Follow-up 2026-12-04: the CMA variant").
+  Phase 4 chart text, with T-9.
 
 - [ ] **T-10. Track A gate — St. Albert licensing.** *(Track A is not in the plan, per
   decision 1 on 2026-09-26: the ask is still worth sending, but nothing waits on it.)* Ask the City whether the
@@ -125,6 +127,8 @@ the lines that pass.
 ## Done
 
 Closed items moved out of `## Open work` live in **`docs/TODO_archive.md`** — one line each below, reasoning there.
+
+- [x] **T-5. CMA variant of decision 8: build it or amend the decision.** — DONE 2026-12-04 · `docs/TODO_archive.md`
 
 - [x] **T-7. Schedule-blind `fir_long.csv` loaders.** — DONE 2026-12-04 · `docs/TODO_archive.md`
 
