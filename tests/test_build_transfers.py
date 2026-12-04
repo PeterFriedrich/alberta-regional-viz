@@ -77,6 +77,14 @@ def test_negative_line_is_kept_and_named():
     assert "negative line kept" in ROW[("edmonton", "side", "ring", 2015)]["basis_note"]
 
 
+def test_transfers_read_schedule_d_only():
+    """The same line code in another schedule (line codes repeat across
+    schedules) is not a transfer."""
+    row = {"fir_year": "2020", "muni_id": "a", "fir_name": "A", "line_code": "01910", "value": "100"}
+    total, _ = bt.member_transfers([{**row, "schedule": "D"}, {**row, "schedule": "MR_LEVY", "value": "7"}])
+    assert total == {(2020, "a"): 100.0}
+
+
 def test_population_without_transfers_fails():
     pop = [{"year": "2001", "muni_id": "a", "region": "r", "role": "core", "population": "10", "population_asof": "10"}]
     with pytest.raises(bt.BuildError, match="no transfers"):

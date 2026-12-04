@@ -27,7 +27,7 @@ the lines that pass.
 
 ### Waiting on the owner
 
-- [ ] **Owner runs:** `press Sync in the claude.ai Project for data/DATA.md, docs/BRIEF.md, docs/SPEC_phase1.md` — #49, #52, #53, the Chestermere PR and #70 changed them, and the web side can't tell its copies are stale · confirm: the Project's file list shows each path's update time after 2026-12-01 · low (before the next Claude web chat) · since 2026-11-26
+- [ ] **Owner runs:** `press Sync in the claude.ai Project for data/DATA.md, docs/BRIEF.md, docs/SPEC_phase1.md` — #49, #52, #53, the Chestermere PR, #70 and the T-7 PR changed them, and the web side can't tell its copies are stale · confirm: the Project's file list shows each path's update time after 2026-12-04 · low (before the next Claude web chat) · since 2026-11-26
 
 ### Backlog
 
@@ -69,12 +69,6 @@ the lines that pass.
 - [ ] **T-5. CMA variant of decision 8: build it or amend the decision.** Never built, and nothing
   tracked it until audit #1. Adding former board members moves the fall by ≤0.17 pp
   (`docs/FINDINGS_headline_share_2026-11-13.md`).
-
-- [ ] **T-7. Schedule-blind `fir_long.csv` loaders.** `tests/test_parse_fir.py::load_fir`, the loader
-  in `tests/test_build_share_series.py` (~line 279) and `src/build_transfers.py` (~line 50) key
-  rows by line code without the schedule, and `load_fir` sums across schedules. Nothing collides
-  today for the lines they read, but MR reuses 100xx across MR_RATE / MR_LEVY / MR_ASSESS. Key
-  them on `schedule` (code review of the K(1) guard PR, 2026-11-29; pre-existing).
 
 - [ ] **T-8. Send the `docs/DATA_ISSUES.md` rows to Municipal Affairs**: the 2026
   subtotal typo, and a request for text-layer versions of the 2008–2010 reports
@@ -131,6 +125,8 @@ the lines that pass.
 ## Done
 
 Closed items moved out of `## Open work` live in **`docs/TODO_archive.md`** — one line each below, reasoning there.
+
+- [x] **T-7. Schedule-blind `fir_long.csv` loaders.** — DONE 2026-12-04 · `docs/TODO_archive.md`
 
 - [x] **T-6. NR K(1) triage.** — DONE 2026-12-01 · `docs/TODO_archive.md`
 
