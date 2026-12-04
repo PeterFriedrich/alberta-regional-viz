@@ -161,7 +161,7 @@ could not verify. Local checks 2026-09-26 are marked ✔/✘.
   Calgary (Calgary, Airdrie, Chestermere, Cochrane, Foothills County,
   High River, Okotoks, Rocky View County) ✔. Carry a stable ID through status
   changes, merge dissolved municipalities back into the ones that absorbed
-  them, and publish a CMA-based variant alongside.
+  them, and publish a CMA-based variant alongside *(variant dropped 2026-12-04, see `DECISIONS.md`)*.
   - The two regions behave differently. In Edmonton, the EMRB and the CMA
     carry almost the same fiscal weight. In Calgary, the CMA leaves out
     Foothills County, Okotoks and High River, so the board-vs-CMA gap is large.
