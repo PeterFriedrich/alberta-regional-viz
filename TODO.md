@@ -109,6 +109,15 @@ the lines that pass.
   **Use each year's own boundaries** (decided 2026-10-03, audit Q1). The 2001 census adjusted six members'
   1996 counts for boundary changes (Beaumont, Leduc, Leduc County, Parkland, Foothills,
   Okotoks), so any back-extension inherits that choice.
+  - **2026-12-04 (S25):** no StatCan CSD estimates exist before 2001. Peter approved **method C**:
+    member share of its CD (census counts, geometric between 1996 and 2001) × the CD's July 1
+    estimate (17-10-0039, spliced to 0152 at 2001). Back-test 2006–16 beats the census-link method
+    (side level ±0.36% Edmonton, ±0.76% Calgary ring, vs −2.28%). Sources and scripts:
+    `/home/opc/research/alberta-regional-viz/t13_population_1997_2000_2026-12-04/`.
+  - **Open, Peter's call:** the original 1996 counts for the six members can't be fetched
+    (www12 403, no Wayback). Options: (1) build with those six member rows on 2001 boundaries,
+    flagged, plus an ASSUMPTIONS row that side totals are unaffected; (2) Peter saves the 1996
+    census CSD page from a browser; (3) side rows only for 1997–2000.
 
 - [ ] **T-14. Phase 4 architecture pass: propose "no runtime third-party dependency"**
   as a DECISIONS row — every file the browser needs is static in the repo (no
