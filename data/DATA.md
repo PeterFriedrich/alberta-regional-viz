@@ -350,6 +350,11 @@ Licence). Decision 2026-12-04 (TODO T-12). The output is committed, 32 rows, 199
   own year, since municipal fiscal years are calendar years. Equalized assessment for
   taxation year T uses T−1's factor, because it is valued at July 1 of the year
   before (`docs/ASSUMPTIONS.md` A16).
+- **Not for pooled columns:** `per_capita_5yr` in `transfers_per_capita.csv` pools five
+  years of nominal dollars, so no single year's factor deflates it. A chart rebuilds it
+  from deflated yearly `transfers` ÷ `population`.
+- **Range:** the table stops at 2025 even after StatCan publishes 2026; a later year
+  joins only when `BASE_YEAR` is moved on purpose.
 - **Checked:** the table covers every year of `transfers_per_capita.csv`,
   `spending_per_capita.csv` and `core_ring_share.csv` (taxation year − 1)
   (`test_cpi_covers_every_dollar_output_year`).

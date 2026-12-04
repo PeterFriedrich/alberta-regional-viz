@@ -33,8 +33,8 @@ CSV_URL = f"https://www150.statcan.gc.ca/n1/tbl/csv/{PID}-eng.zip"
 META_URL = "https://www150.statcan.gc.ca/t1/wds/rest/getCubeMetadata"
 VECTOR = "v41694625"  # Alberta, All-items, 2002=100
 SERIES = {"GEO": "Alberta", "Products and product groups": "All-items", "UOM": "2002=100"}
-FIRST_YEAR = 1994  # FIR transfers start here
-BASE_YEAR = 2025   # the last year of every dollar output
+FIRST_YEAR = 1994  # raw FIR Schedule D transfers start here; the outputs start later (2001, 1996)
+BASE_YEAR = 2025   # the last year of every dollar output; the table stops here too
 BASIS = (f"StatCan 18-10-0005-01 annual average CPI, Alberta all-items (2002=100, {VECTOR}); "
          f"to_{BASE_YEAR}_dollars = CPI {BASE_YEAR} / CPI year")
 
@@ -59,6 +59,8 @@ def extract(table_rows, release: str) -> list[dict]:
         if wrong:
             raise FetchError(f"{VECTOR} is no longer {SERIES}: {wrong}")
         year = int(r["REF_DATE"])
+        if not FIRST_YEAR <= year <= BASE_YEAR:
+            continue  # a later year's CPI waits for a deliberate move of BASE_YEAR
         if not r["VALUE"]:
             raise FetchError(f"{year}: empty value (status {r['STATUS']!r})")
         if year in cpi:
@@ -71,7 +73,7 @@ def extract(table_rows, release: str) -> list[dict]:
     return [{"year": y, "cpi_2002_100": cpi[y],
              f"to_{BASE_YEAR}_dollars": round(base / cpi[y], 6),
              "release": release, "basis_note": BASIS}
-            for y in sorted(cpi) if y >= FIRST_YEAR]
+            for y in sorted(cpi)]
 
 
 def main(argv=None):
