@@ -21,7 +21,7 @@ prints it) before optimizing anything else.
 2. **Read only the latest session summary.** Start work from the newest handoff.
    Do NOT bulk-read or glob-grep across the whole directory. Keep the **3 most
    recent** handoffs of each role at the top level (a second session's role,
-   e.g. `-report`, is listed in the test's `ROLES`; one session = one role); older ones live in
+   e.g. `-report`, is listed in `ROLES` in `scripts/handoff_gap.py`; one session = one role); older ones live in
    `session-summary/archive/` so a `session-summary/*.md` glob doesn't reach
    them. `tests/test_loaded_path.py` enforces this.
 

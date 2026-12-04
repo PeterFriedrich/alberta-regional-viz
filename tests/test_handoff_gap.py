@@ -233,3 +233,94 @@ def test_owner_runs_reminder_without_the_em_dash_shows_the_line_once(repo):
     _todo(repo, "- [ ] **Owner runs:** `cmd` -- why · confirm: `chk` · low")
     text = hg.owner_runs_reminder()
     assert text.count("confirm: `chk`") == 1
+
+
+# --- roles: two sessions on one repo, one per worktree (T-27) ---------------
+
+_T = [1_800_000_000]
+
+
+def _at(repo, *args):
+    """git with a committer date one minute after the last one: commit times
+    are whole seconds, and own_commits_since compares them."""
+    _T[0] += 60
+    env = {**__import__("os").environ,
+           "GIT_COMMITTER_DATE": f"{_T[0]} +0000", "GIT_AUTHOR_DATE": f"{_T[0]} +0000"}
+    subprocess.run(["git", *args], cwd=repo, check=True, capture_output=True,
+                   text=True, env=env)
+
+
+def _commit_at(repo, path, msg):
+    p = repo / path
+    p.parent.mkdir(parents=True, exist_ok=True)
+    p.write_text(msg)
+    _run(repo, "add", "-A")
+    _at(repo, "commit", "-qm", msg)
+
+
+@pytest.fixture
+def two(tmp_path, monkeypatch):
+    """A main clone `proj` and a worktree `proj-report`, laid out as on the box.
+    The report session's work and handoff were merged into main; then main did
+    work."""
+    main, wt = tmp_path / "proj", tmp_path / "proj-report"
+    main.mkdir()
+    _run(main, "init", "-q", "-b", "main")
+    _run(main, "config", "user.email", "t@example.com")
+    _run(main, "config", "user.name", "T")
+    _commit_at(main, "session-summary/2026-09-16-s1.md", "main handoff")
+    _run(main, "worktree", "add", "-q", "-b", "r", str(wt))
+    _commit_at(wt, "src/old.py", "report work the handoff records")
+    _commit_at(wt, "session-summary/2026-09-17-s2-report.md", "report handoff")
+    _at(main, "merge", "-q", "--no-ff", "-m", "merge r", "r")
+    _commit_at(main, "src/a.py", "main work")
+    _run(wt, "checkout", "-q", "--detach", "main")  # as the real report worktree
+    monkeypatch.setattr(hg, "ROLES", ("report",))
+
+    def at(root):
+        monkeypatch.setattr(hg, "ROOT", root)
+        monkeypatch.setattr(hg, "SUMMARIES", root / "session-summary")
+    return main, wt, at
+
+
+def test_session_role_comes_from_the_worktree_name(two, monkeypatch):
+    main, wt, at = two
+    at(main)
+    assert hg.session_role() == "main"
+    at(wt)
+    assert hg.session_role() == "report"
+    monkeypatch.setattr(hg, "ROLES", ())
+    assert hg.session_role() == "main"
+
+
+def test_another_roles_handoff_does_not_silence_this_sessions_gap(two):
+    # Main's work came after the merged report handoff, the newest file overall.
+    main, wt, at = two
+    at(main)
+    g = hg.gap()
+    assert g is not None and g["handoff"] == "2026-09-16-s1.md"
+    assert [c.split(" ", 1)[1] for c in g["commits"]] == ["main work"]
+
+
+def test_another_sessions_commits_are_not_this_sessions_gap(two):
+    main, wt, at = two
+    at(wt)
+    # Main's work is on HEAD but wasn't made here; the report work was made
+    # here, but before the handoff that records it.
+    assert hg.gap() is None
+    _run(wt, "checkout", "-q", "-b", "r2")
+    _commit_at(wt, "src/b.py", "report work")
+    g = hg.gap()
+    assert g["handoff"] == "2026-09-17-s2-report.md"
+    assert [c.split(" ", 1)[1] for c in g["commits"]] == ["report work"]
+    assert "made in this checkout" in hg.message(g)
+
+
+def test_without_roles_the_gap_is_every_commit_since_the_newest_handoff(two, monkeypatch):
+    main, wt, at = two
+    monkeypatch.setattr(hg, "ROLES", ())
+    at(wt)
+    g = hg.gap()
+    assert g["handoff"] == "2026-09-17-s2-report.md"
+    assert [c.split(" ", 1)[1] for c in g["commits"]] == ["main work"]
+    assert "landed after" in hg.message(g)
