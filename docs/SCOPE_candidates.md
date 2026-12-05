@@ -75,7 +75,7 @@ name only. Spot-checks 2026-09-26 are marked ✔/✘; everything else is unverif
 path-dependent: the 1979 bid to annex St. Albert and Strathcona County
 (Refinery Row) was approved by LAB Order 14000 (1980-11-14) and replaced by
 the Lougheed cabinet's own order ✔ (primary documents, 2026-12-05); the 1982 annexation (O.C. 538/81, 1981-06-11)
-took mostly undeveloped land, 331.1 → 700.6 km² ✔; the Regional Planning Commission dissolved in 1995; the
+took mostly undeveloped land, 331.1 → 700.6 km² ✔; the Regional Planning Commission dissolved in 1995 ✔ (Bill 32 1995, MGA s.703, 2026-12-05); the
 2019 Leduc County annexation left North Nisku industrial land with the county
 ✔; the EMRB was dissolved 2025-04-01. The claimed original contribution is
 fusing the annexation-fiscal literature with the urban-rural voting literature
@@ -211,8 +211,11 @@ excluding linear and M&E. Landing near 60% would pin the method both reports
 left unstated, and it would also be the pipeline's first acceptance check.
 
 **Still unverified (per the report):**
-- **The 1995 RPC dissolution date.** No primary source was found, and one weak
-  source implies the commission was still operating in 1997–98.
+- **The exact 1995 RPC dissolution date.** The year is ✔ (2026-12-05). Bill 32, the Municipal
+  Government Amendment Act, 1995, keeps each RPC only to wind up (new MGA s.703), lets the Minister
+  disestablish them by order, and repeals the Planning Act from 1995-09-01 (first-reading text). An MLA
+  said in Hansard on 1995-05-08 that the Edmonton and Calgary commissions were dissolved "February 1 or
+  March 1" 1995. The Minister's order for Edmonton is not found. The 1997–98 claim conflicts with all of this.
 - CMA member lists (Wikipedia; confirm against StatCan)
 - CR_3019's method
 - The FIR-vs-allocation reconciliation gap
