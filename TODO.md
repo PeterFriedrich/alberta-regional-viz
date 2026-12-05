@@ -36,42 +36,6 @@ the lines that pass.
   the St. Albert service names embed the year and will have rolled; Strathcona
   publishes a new snapshot yearly. Record retrieval dates in `data/DATA.md`.
 
-- [ ] **T-2. Phase 3 gate: verify the brief's history from primary sources before any
-  of it reaches an output.** The research reports cite by
-  name, with no URLs. Checked 2026-09-26 against Wikipedia only: 1979 LAB bid,
-  331.1 → 700.6 km², Nisku retained. Found wrong: the Leduc annexation is
-  2019 / 8,260 ha, not 2017 / ~9,500 ha. 72→60% is now sourced (UPE01548, 13 EMRB
-  members). **Checked 2026-12-05 against the primary documents**
-  (`research/alberta-regional-viz/t2_history_2026-12-05/notes.md`): LAB Order
-  14000 (signed 1980-11-14) annexed all of St. Albert and Strathcona west of
-  Hwy 21, including Sherwood Park and Refinery Row. The reports say it excluded them
-  (✘). Its hearing ran 105 days, not 106 (✘). O.C. 538/81 (1981-06-11, s.20.2 MGA,
-  effective 1982-01-01) left them out. The 10-year reimbursement is confirmed:
-  *Public Accounts 1982-83* Vol. 2 p. 26.12 (O.C. 680/82, $4.72M) pays "1982 Edmonton
-  annexation transition grants" to Sturgeon, Strathcona and Parkland, after "the
-  decision to compress the payment from ten years to five years". **O.C. 1230/81**
-  (1981-12-16) amends 538/81. It replaces Schedule B, the boundary description, which differs at
-  survey level NE of St. Albert along Hwy 2 and at Hwy 16 near Plan 4005 PX. It also replaces Clause
-  III: annexed farm buildings are assessed as rural farm buildings for 1982-86. The 1982 boundary is
-  538/81 as amended by 1230/81. **O.C. 700/81** (1981-07-29) disapproves LAB Order 9241
-  (1977), which the Municipal Affairs index lists as effective 1978-01-01. Don't build the
-  1978 boundary from index rows. **Fiscal figures checked 2026-12-05 (S31)**
-  (`research/alberta-regional-viz/t2_fiscal_2026-12-05/notes.md`): CSKA $397/capita ◐ (an
-  average of **gross** spending 2010–2020, PDF p. 79; net is $316, so not "fully
-  self-funded"); police share ✔ (GoA release 2025-12-18: up to 30% under the 2020 model,
-  effectively 19% on 2018 costs, 22% from 2026-27; AR 7/2020 as amended by 301/2025: 22/24/26/28/30%
-  through 2030-31); LGFF ✔ (2024 $724.2M paid = $722M + a one-time $2.2M top-up; 2026 $800M,
-  2027 $895.3M; the 2026 Calgary+Edmonton split is $423M on the program page and $427M in the
-  fact sheet); Calgary EC2026-0284 Attachment 2 ✔ ($1.05B 2016–2026, $145M for 2027; a second,
-  different $145M on p. 4 is financing costs). Still unchecked: the 1979-03-22 filing date (the
-  LAB report gives only the brief's date, 1979-03-20); the exact day of the **1995 RPC
-  dissolution** (the year is ✔: Bill 32 1995 s.95/new MGA s.703, Planning Act repealed
-  1995-09-01, first-reading text; Hansard 1995-05-08 recalls "February 1 or March 1" 1995; the
-  Minister's order for Edmonton is not found); the police share's 2020 start (10%, from an RMA
-  resolution only; the 2020 text of AR 7/2020 not read); the "≈6% tax increase" quote; and the
-  Paquette ledger (about $718M, mostly not reconciling to FCS02218; only the 32% non-resident
-  road-use share corroborated; needs FCS02218 via `civic-docs-index`).
-
 - [ ] **T-3. Pick an audit** from `docs/AUDIT_LEDGER.md` §"Never audited".
   Candidates #3, #4, #6 and #7 ran on 2026-09-28 (`docs/FINDINGS_quick_audits_2026-09-28.md`).
   #1 ran 2026-11-13 (`docs/FINDINGS_headline_share_2026-11-13.md`), #2 ran 2026-11-20
@@ -112,11 +76,13 @@ the lines that pass.
   `Council source` column names Edmonton council documents for A1, A11, A12, A13 and A15;
   all were `not_acquired` on 2026-12-05. `civic-docs-index` queued them as `wanted` that
   day (its `docs/WANTED.md`); the owner fetches them on the laptop. When each text arrives, re-test the row, update its status and `Last reviewed`.
-  A11's sources also feed T-2.
+  Arrived since: FCS00406's report (130904, A15) has text as of 2026-12-05; re-test A15 against it.
 
 ## Done
 
 Closed items moved out of `## Open work` live in **`docs/TODO_archive.md`** — one line each below, reasoning there.
+
+- [x] **T-2. Phase 3 gate: verify the brief's history from primary sources before any of it reaches an output.** — 2026-09-26 · `docs/TODO_archive.md`
 
 - [x] **T-18. Add a licence to the repo.** — DONE 2026-12-05 · `docs/TODO_archive.md`
 
