@@ -592,6 +592,52 @@ What happens to the region's pooled non-residential rate if every member keeps i
 - **Not projected:** residential. Core and ring rates are close, so the region's
   rate moves ≤ 0.05 mills to 2035 in every window.
 
+## Phase 4 runtime: no third-party dependency (decided 2026-12-05)
+
+Phase 4 is the static map app. Everything the page loads (scripts, styles,
+fonts, data, map tiles) is served from this repo's site: no CDN, no tile server,
+no third-party API. Libraries are vendored into `web/vendor/` with the version in
+the file name, and fonts are vendored with them. That is how `edmonton-tax-viz`
+ships its map today (MapLibre, deck.gl and Source Sans 3 in `web/vendor/`, no
+basemap).
+
+- **Why.** The app keeps working when a third party changes, rate-limits or shuts
+  down, and a reader's visit is not reported to anyone. No API keys are needed.
+- **Allowed:** a plain `<a href>` out, e.g. to a licence page or the repo. A link
+  the reader chooses to follow loads nothing.
+- **Basemap:** none in v1. A later basemap is self-hosted vector tiles, and if
+  it is OSM-derived it brings the OSM attribution with it.
+- **Vendored libraries are not scanned.** Their requests are driven by the
+  config the page passes them, which is scanned. A library that phones home by
+  default would get through, so the library choice is the guard there: MapLibre
+  (no telemetry), not Mapbox GL.
+- **Attribution.** `web/index.html` carries two sentences, quoted from the
+  licences (fetched 2026-12-05):
+  - `Contains information licensed under the Open Government Licence – Alberta.`
+    The licence prescribes this statement when information from several
+    providers is combined, as here (Municipal Affairs, FIR, AltaLIS).
+  - `Adapted from Statistics Canada, <product>, <reference date>. This does not
+    constitute an endorsement by Statistics Canada of this product.` This is the
+    Statistics Canada Open Licence's notice for a value-added product
+    ("Acknowledgment of Source" (b)). Population and CPI come from StatCan.
+  - OSM: only once an OSM-derived layer is used.
+- **Rejected:** MapLibre from a CDN (a version can change under us, and every
+  visit is logged by the CDN); a hosted basemap (keys, usage limits, and every
+  visit is sent to the tile host).
+- **Guard:** `tests/test_no_runtime_deps.py`. Any absolute or protocol-relative
+  URL in a page file under `web/` (HTML, JS, CSS, JSON, SVG; not `web/vendor/`)
+  fails, except an `<a>` tag's `href` and an XML namespace URI. The check is
+  blunt on purpose, and a new exemption is a decision. Run against
+  `edmonton-tax-viz/web/` (2026-12-05), its map page passed. Its nbconvert
+  notebook pages failed: they load `require.js` from cdnjs, a real third-party
+  load. URLs in their CSS comments, and one source URL stored as a JSON value,
+  were flagged too. So if this project publishes notebooks or data files
+  carrying source URLs under `web/`, decide the exemption then. `web/` does not
+  exist yet: fixture tests prove the scan fires (every mutation tried went red),
+  and the real-tree tests skip until it does. If a build step later writes a
+  separate output directory (`docs/WEB_CACHE_BUSTING.md`), scan that output
+  too.
+
 ## Out of scope for Phase 1
 
 - OCR of reports 2008–2010 (taxation years 2007–2009): all three are scanned

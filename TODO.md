@@ -27,7 +27,7 @@ the lines that pass.
 
 ### Waiting on the owner
 
-- [ ] **Owner runs:** `press Sync in the claude.ai Project for data/DATA.md, docs/BRIEF.md, docs/SCOPE_candidates.md, docs/SPEC_phase1.md` — #49, #52, #53, the Chestermere PR, #70, the T-7, T-5, T-12 and T-13 PRs changed them, and the web side can't tell its copies are stale · confirm: the Project's file list shows each path's update time after 2026-12-05 · low (before the next Claude web chat) · since 2026-11-26
+- [ ] **Owner runs:** `press Sync in the claude.ai Project for data/DATA.md, docs/BRIEF.md, docs/SCOPE_candidates.md, docs/SPEC_phase1.md` — #49, #52, #53, the Chestermere PR, #70, the T-7, T-5, T-12, T-13 and T-14 PRs changed them, and the web side can't tell its copies are stale · confirm: the Project's file list shows each path's update time after 2026-12-05 · low (before the next Claude web chat) · since 2026-11-26
 
 ### Backlog
 
@@ -102,11 +102,11 @@ the lines that pass.
   strict dedup $21.3 B (slightly under). A build-time data task, independent
   of licensing — and a `DATA_ISSUES.md` row whether or not Track A proceeds.
 
-- [ ] **T-14. Phase 4 architecture pass: propose "no runtime third-party dependency"**
-  as a DECISIONS row — every file the browser needs is static in the repo (no
-  third-party APIs or tile CDNs), guarded by a test that scans built pages for
-  external URLs. Include the attribution line (OGL-Alberta, StatCan Open
-  Licence, and OSM if any OSM-derived layer is used). From the retired claude.ai spec.
+- [ ] **T-18. Add a licence to the repo.** The repo is public and has no `LICENSE`;
+  `edmonton-tax-viz` has `LICENSE` (MIT, with carve-outs for the OGL data and vendored
+  libraries) and `LICENSE-docs` (CC BY for prose), guarded by its `tests/test_license.py`.
+  Decide the split here (code, prose, data derived from OGL-Alberta and StatCan) before
+  Phase 4 ships a page; found while closing T-14.
 
 - [ ] **T-15. Merge gate deps.** `requirements-ci.txt` is pytest-only. Add
   `openpyxl`/`pandas` etc. only when a test needs them; keep it offline.
@@ -119,6 +119,8 @@ the lines that pass.
 ## Done
 
 Closed items moved out of `## Open work` live in **`docs/TODO_archive.md`** — one line each below, reasoning there.
+
+- [x] **T-14. Phase 4 architecture pass: propose "no runtime third-party dependency"** — DONE 2026-12-05 · `docs/TODO_archive.md`
 
 - [x] **T-13. Population 1997–2000.** — DONE 2026-12-05 · `docs/TODO_archive.md`
 
