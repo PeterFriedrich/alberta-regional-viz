@@ -49,9 +49,13 @@ the lines that pass.
   effective 1982-01-01) left them out. The 10-year reimbursement is confirmed:
   *Public Accounts 1982-83* Vol. 2 p. 26.12 (O.C. 680/82, $4.72M) pays "1982 Edmonton
   annexation transition grants" to Sturgeon, Strathcona and Parkland, after "the
-  decision to compress the payment from ten years to five years". The Municipal
-  Affairs boundary index lists a second Edmonton order, **O.C. 1230/81**, also
-  effective 1982-01-01; read it before drawing the 1982 boundary. Still unchecked:
+  decision to compress the payment from ten years to five years". **O.C. 1230/81**
+  (1981-12-16) amends 538/81. It replaces Schedule B, the boundary description, which differs at
+  survey level NE of St. Albert along Hwy 2 and at Hwy 16 near Plan 4005 PX. It also replaces Clause
+  III: annexed farm buildings are assessed as rural farm buildings for 1982-86. The 1982 boundary is
+  538/81 as amended by 1230/81. **O.C. 700/81** (1981-07-29) disapproves LAB Order 9241
+  (1977), which the Municipal Affairs index lists as effective 1978-01-01. Don't build the
+  1978 boundary from index rows. Still unchecked:
   the 1979-03-22 filing date, the **1995 RPC dissolution** (no primary source; one source conflicts), the
   CSKA $397/capita, and the Police Funding Model figures. Primary sources: the
   Board Orders (open.alberta.ca has MGB 050/18) and the Orders in Council.
