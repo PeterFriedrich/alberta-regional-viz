@@ -104,12 +104,6 @@ the lines that pass.
   strict dedup $21.3 B (slightly under). A build-time data task, independent
   of licensing — and a `DATA_ISSUES.md` row whether or not Track A proceeds.
 
-- [ ] **T-18. Add a licence to the repo.** The repo is public and has no `LICENSE`;
-  `edmonton-tax-viz` has `LICENSE` (MIT, with carve-outs for the OGL data and vendored
-  libraries) and `LICENSE-docs` (CC BY for prose), guarded by its `tests/test_license.py`.
-  Decide the split here (code, prose, data derived from OGL-Alberta and StatCan) before
-  Phase 4 ships a page; found while closing T-14.
-
 - [ ] **T-15. Merge gate deps.** `requirements-ci.txt` is pytest-only. Add
   `openpyxl`/`pandas` etc. only when a test needs them; keep it offline.
 - [ ] **T-17. Recheck assumptions against council documents.** `docs/ASSUMPTIONS.md`'s
@@ -121,6 +115,8 @@ the lines that pass.
 ## Done
 
 Closed items moved out of `## Open work` live in **`docs/TODO_archive.md`** — one line each below, reasoning there.
+
+- [x] **T-18. Add a licence to the repo.** — DONE 2026-12-05 · `docs/TODO_archive.md`
 
 - [x] **T-9. Caption the NR+linear rise across the 2007–2009 gap.** — DONE 2026-12-05 · `docs/TODO_archive.md`
 - [x] **T-16. Caption the region definition on every share chart.** — DONE 2026-12-05 · `docs/TODO_archive.md`

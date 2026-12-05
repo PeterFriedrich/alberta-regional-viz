@@ -19,3 +19,25 @@ decisions are in `docs/SCOPE_candidates.md`; the 2026-07 feasibility spike is
 
 `CLAUDE.md` is the entry point for a Claude Code session; `TODO.md` is the
 backlog; `CONTRIBUTING.md` is the spec-before-code pipeline.
+
+## Licence
+
+Three different things live here and they are licensed differently:
+
+| What | Licence |
+|---|---|
+| Code — `src/`, `scripts/`, `tools/`, `notebooks/`, tests, CI | [MIT](LICENSE) |
+| Written analysis — `docs/`, `session-summary/`, `data/DATA.md`, `TODO.md`, `CONTRIBUTING.md`, this README | [CC BY 4.0](LICENSE-docs) |
+| Data — `data/`, `web/data/` | Not mine to license — see below |
+
+The data is derived from public government releases and stays under its
+upstream terms: the **Open Government Licence – Alberta** (Municipal Affairs
+equalized assessment, Financial Information Returns) and the **Statistics
+Canada Open Licence** (population, census counts, CPI). Both permit
+redistribution of derived work with attribution, which is why it can be
+committed here — but if you reuse it, the attribution obligation runs to those
+publishers directly, not through me. [`LICENSE`](LICENSE) has the full scope
+split; [`data/DATA.md`](data/DATA.md) has per-source provenance.
+
+This is an independent project — not affiliated with, nor endorsed by, the
+Government of Alberta, Statistics Canada, or any municipality.
