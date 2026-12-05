@@ -91,8 +91,9 @@ def mark_core_annexations(ax, region, y=0.10):
 # x-axis is **taxation year** (= report year − 1). Taxation years 2007–2009 (scanned
 # PDFs) come from FIR's EA schedule, a revised vintage within ~0.2 pp of the PDFs at the
 # seams (`source == "fir_ea"`; shaded and marked). Across those years Edmonton's
-# `nr_linear` rises while `nr` barely moves — a composition effect (market NR more than
-# doubled, regulated linear grew ~25%), not a data break (TODO: caption it in Phase 4).
+# `nr_linear` rises while `nr` barely moves: a change in mix, not a data break. The
+# chart captions it, and the Calgary CMA's effect on the level, with figures computed
+# below (`docs/SPEC_phase1.md` §"Chart text").
 
 # %%
 # The capped years must be exactly the ones before the headline start.
@@ -109,6 +110,47 @@ CAVEAT = ("Share of assessed value, not of buildings or businesses. It falls whe
           "Most of the fall came after 2015, when the core's non-residential assessment fell in "
           f"dollar terms in both cities (Edmonton {chg['edmonton']}, Calgary "
           f"{chg['calgary']}, 2015–2025) while the ring's rose.")
+# nr + linear across 2006 → 2010 (the PDF years either side of the FIR fill), Edmonton:
+# linear grew far slower than market NR and is a much larger part of the ring's base,
+# so the ring's total lagged. The counterfactual grows each side's linear at its own
+# market-NR rate; if most of the rise survives it, the caption's claim is wrong.
+ev = share[share.region == "edmonton"].pivot_table(
+    index="taxation_year", columns="basis", values=["core_value", "ring_value", "core_share"])
+A, Z = 2006, 2010
+nr_v = {s: ev[(s, "nr")] for s in ("core_value", "ring_value")}
+lin_v = {s: ev[(s, "nr_linear")] - nr_v[s] for s in nr_v}
+cf_lin = {s: lin_v[s][A] * nr_v[s][Z] / nr_v[s][A] for s in nr_v}
+cf_share = (nr_v["core_value"][Z] + cf_lin["core_value"]) / sum(nr_v[s][Z] + cf_lin[s] for s in nr_v)
+rise = {b: (ev[("core_share", b)][Z] - ev[("core_share", b)][A]) * 100 for b in ("nr", "nr_linear")}
+cf_rise = (cf_share - ev[("core_share", "nr_linear")][A]) * 100
+lin_growth = sum(lin_v[s][Z] for s in lin_v) / sum(lin_v[s][A] for s in lin_v) - 1
+nr_growth = {s: nr_v[s][Z] / nr_v[s][A] for s in nr_v}
+lin_part = {s: lin_v[s][A] / ev[(s, "nr_linear")][A] for s in nr_v}
+assert cf_rise < rise["nr_linear"] / 2, (cf_rise, rise)
+assert lin_part["ring_value"] > 3 * lin_part["core_value"], lin_part
+assert all(1.8 < g < 2.5 for g in nr_growth.values()), nr_growth  # "roughly doubled"
+MIX = (f"nr + linear, Edmonton: the core's share rose {rise['nr_linear']:.1f} pp from {A} to {Z}, "
+       f"against {rise['nr']:.1f} pp on nr. Market non-residential value roughly doubled on both "
+       f"sides while regulated linear property grew {lin_growth:.0%}, and linear is "
+       f"{lin_part['ring_value']:.0%} of the ring's base on this basis against "
+       f"{lin_part['core_value']:.0%} of the core's. Had linear grown like market value, the rise "
+       f"would have been {cf_rise:.1f} pp: a change in mix, not a data break.")
+# Calgary's StatCan CMA leaves out three board members (T-16; FINDINGS_headline_share
+# §"Follow-up 2026-12-04"). Rebuilt from members, which reproduce core_share exactly.
+CMA_OUT = ["foothills", "okotoks", "high_river"]
+cv = members[(members.region == "calgary") & members["class"].isin(["nr", "nr_incl_railway"])
+             ].groupby(["muni_id", "taxation_year"]).value.sum().unstack(0).loc[HEAD:2025]
+board = cv["calgary"] / cv.sum(axis=1)
+cma = cv["calgary"] / cv.drop(columns=CMA_OUT).sum(axis=1)
+ref = share[(share.region == "calgary") & (share.basis == "nr")].set_index("taxation_year").core_share
+assert (board - ref.loc[HEAD:2025]).abs().max() < 1e-5
+lift = (cma - board) * 100
+falls = {k: (s[HEAD] - s[2025]) * 100 for k, s in (("board", board), ("cma", cma))}
+assert lift.min() > 0 and abs(falls["board"] - falls["cma"]) < 1, (lift.min(), falls)
+CMA = (f"Calgary's StatCan CMA leaves out Foothills County, Okotoks and High River. On that "
+       f"definition the core's nr share sits {lift.min():.1f}–{lift.max():.1f} pp higher in every "
+       f"year, with about the same fall ({falls['cma']:.1f} pp against {falls['board']:.1f}, "
+       f"{HEAD}–2025).")
 STYLE = {"nr": ("-", 2.0, "nr (headline)"), "nr_linear": ("--", 1.4, "nr + linear"),
          "nr_all": (":", 1.4, "nr + linear + M&E")}
 fig, axes = plt.subplots(1, 2, figsize=(10, 3.6), sharey=True)
@@ -141,6 +183,8 @@ fig.text(0.01, -0.04, "Basis: equalized assessment (Municipal Affairs reports); 
 fig.text(0.01, -0.09, CAVEAT, fontsize=7, color=MUTED, wrap=True)
 fig.text(0.01, -0.17, "nr + linear + M&E: the Industrial Heartland's Strathcona and Sturgeon "
          "carry most of Edmonton's fall on this basis (section 1c).", fontsize=7, color=MUTED)
+fig.text(0.01, -0.22, MIX, fontsize=7, color=MUTED, wrap=True)
+fig.text(0.01, -0.30, CMA, fontsize=7, color=MUTED, wrap=True)
 fig.tight_layout()
 
 # %% [markdown]

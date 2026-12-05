@@ -27,7 +27,7 @@ the lines that pass.
 
 ### Waiting on the owner
 
-- [ ] **Owner runs:** `press Sync in the claude.ai Project for data/DATA.md, docs/BRIEF.md, docs/SCOPE_candidates.md, docs/SPEC_phase1.md` — #49, #52, #53, the Chestermere PR, #70, the T-7, T-5, T-12, T-13 and T-14 PRs changed them, and the web side can't tell its copies are stale · confirm: the Project's file list shows each path's update time after 2026-12-05 · low (before the next Claude web chat) · since 2026-11-26
+- [ ] **Owner runs:** `press Sync in the claude.ai Project for data/DATA.md, docs/BRIEF.md, docs/SCOPE_candidates.md, docs/SPEC_phase1.md` — #49, #52, #53, the Chestermere PR, #70, the T-7, T-5, T-12, T-13, T-14 and T-9/T-16 PRs changed them, and the web side can't tell its copies are stale · confirm: the Project's file list shows each path's update time after 2026-12-05 · low (before the next Claude web chat) · since 2026-11-26
 
 ### Backlog
 
@@ -77,19 +77,6 @@ the lines that pass.
   NR rates (row 2026-12-01). Status stays NOT SENT until
   one is actually sent.
 
-- [ ] **T-9. Caption the NR+linear rise across the 2007–2009 gap.** Edmonton's `nr_linear`
-  share is 67.2% for taxation year 2006 and 71.1% for 2010, while `nr` barely moves
-  (75.3% → 76.2%). Market NR more than doubled in those years, while regulated linear
-  grew about 25%, and linear is a larger share of the ring's base. It is a
-  composition effect, not a data break, but a chart spanning the gap reads as a jump.
-  This belongs to the Phase 4 chart text.
-
-- [ ] **T-16. Caption the region definition on every share chart.** Besides "2025 board membership
-  applied to all years": Calgary's StatCan CMA, which leaves out Foothills County, Okotoks and
-  High River, would put the core's `nr` share 1.5–2.4 pp higher in every year with about the same
-  fall (`docs/FINDINGS_headline_share_2026-11-13.md` §"Follow-up 2026-12-04: the CMA variant").
-  Phase 4 chart text, with T-9.
-
 - [ ] **T-10. Track A gate — St. Albert licensing.** *(Track A is not in the plan, per
   decision 1 on 2026-09-26: the ask is still worth sending, but nothing waits on it.)* Ask the City whether the
   LandScape ArcGIS service is reusable like its catalogued `data.stalbert.ca`
@@ -119,6 +106,9 @@ the lines that pass.
 ## Done
 
 Closed items moved out of `## Open work` live in **`docs/TODO_archive.md`** — one line each below, reasoning there.
+
+- [x] **T-9. Caption the NR+linear rise across the 2007–2009 gap.** — DONE 2026-12-05 · `docs/TODO_archive.md`
+- [x] **T-16. Caption the region definition on every share chart.** — DONE 2026-12-05 · `docs/TODO_archive.md`
 
 - [x] **T-14. Phase 4 architecture pass: propose "no runtime third-party dependency"** — DONE 2026-12-05 · `docs/TODO_archive.md`
 
