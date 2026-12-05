@@ -48,9 +48,12 @@ def backcast(pop_rows: list[dict], census_rows: list[dict], cd_rows: list[dict],
     census = {r["unit"]: r for r in census_rows}
     cd_est = {(r["table"], int(r["year"]), r["cd"]): int(r["population"]) for r in cd_rows}
     first = {r["muni_id"]: r for r in pop_rows if int(r["year"]) == 2001}
+    no_2001 = sorted({r["muni_id"] for r in pop_rows} - set(first))
+    if no_2001 or not first:
+        raise BackcastError(f"no 2001 population row to model from for {no_2001 or 'any member'}")
     missing = sorted(set(first) - set(census))
-    if missing or not first:
-        raise BackcastError(f"no 2001 census row for {missing or 'any member'}")
+    if missing:
+        raise BackcastError(f"no 2001 census row for {missing}")
     out = []
     for mid, r01 in first.items():
         c = census[mid]
@@ -71,7 +74,10 @@ def backcast(pop_rows: list[dict], census_rows: list[dict], cd_rows: list[dict],
         for y in years:
             p = round(s96 * (s01 / s96) ** ((y - 1996) / 5) * est[y] * splice)
             row = dict(r01)
-            row.update({"year": y, "population": p, "population_asof": p,
+            # Annexations after 2001 differ between the two columns by the same amount in
+            # every year before them, so 2001's gap puts the model on 2021 boundaries.
+            to_2021 = int(r01["population"]) - int(r01["population_asof"])
+            row.update({"year": y, "population": p + to_2021, "population_asof": p,
                         "estimate_status": "; ".join(flags), "release": RELEASE})
             out.append(row)
     return out

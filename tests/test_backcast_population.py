@@ -8,6 +8,8 @@ import zipfile
 from collections import defaultdict
 from pathlib import Path
 
+import pytest
+
 REPO = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO / "src"))
 import backcast_population as bp  # noqa: E402
@@ -42,10 +44,10 @@ def test_the_model_meets_the_2001_estimate_on_every_side():
     side = defaultdict(lambda: [0, 0])
     for r in bp.backcast(POP, CENSUS, CD, years=[2001]):
         k = (r["region"], r["role"])
-        side[k][0] += r["population"]
+        side[k][0] += r["population_asof"]
         side[k][1] += asof[r["muni_id"]]
         if r["estimate_status"] == bp.STATUS:
-            assert abs(r["population"] / asof[r["muni_id"]] - 1) < 0.01, r
+            assert abs(r["population_asof"] / asof[r["muni_id"]] - 1) < 0.01, r
     assert len(side) == 4
     for k, (m, e) in side.items():
         assert abs(m / e - 1) < 0.005, (k, m, e)
@@ -57,7 +59,21 @@ def test_boundary_and_map_correction_flags():
     assert on_2001 == {"beaumont", "leduc_city", "leduc_county", "parkland", "foothills", "okotoks"}
     assert {m for m, s in status.items() if bp.MAP_CORRECTION in s} == {"chestermere", "rocky_view"}
     assert all(s.startswith(bp.STATUS) for s in status.values())
-    assert all(r["population"] == r["population_asof"] for r in MODELLED)
+
+
+def test_population_column_stays_on_2021_boundaries():
+    """`population` is 2021 boundaries in every year, so the model's gap to
+    `population_asof` is 2001's (no annexation took effect before July 2001)."""
+    gap01 = {r["muni_id"]: int(r["population"]) - int(r["population_asof"]) for r in POP if r["year"] == "2001"}
+    assert gap01["leduc_county"] == -638
+    for r in MODELLED:
+        assert int(r["population"]) - int(r["population_asof"]) == gap01[r["muni_id"]], r
+
+
+def test_a_member_without_a_2001_row_fails():
+    rows = [r for r in POP if not (r["muni_id"] == "devon" and r["year"] == "2001")]
+    with pytest.raises(bp.BackcastError, match="devon"):
+        bp.backcast(rows, CENSUS, CD)
 
 
 def test_build_notes_name_the_flagged_members():
@@ -65,8 +81,11 @@ def test_build_notes_name_the_flagged_members():
     note = {(r["region"], r["unit"], int(r["year"])): r["basis_note"] for r in rows}
     assert "this year's population is modelled" in note[("edmonton", "ring", 1999)]
     assert "beaumont, leduc_city, leduc_county, parkland" in note[("edmonton", "ring", 1999)]
-    assert "modelled" not in note[("edmonton", "ring", 2001)]
+    assert "population is modelled" not in note[("edmonton", "ring", 2001)]
     assert "boundaries" not in note[("edmonton", "core", 1999)].split("population is modelled")[1]
+    # per_capita_5yr reaches back into the modelled years through 2004.
+    assert "per_capita_5yr includes modelled" in note[("edmonton", "ring", 2004)]
+    assert "includes modelled" not in note[("edmonton", "ring", 2005)]
 
 
 def test_a_refetch_keeps_the_modelled_rows(tmp_path, monkeypatch):

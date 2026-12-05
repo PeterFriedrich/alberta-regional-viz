@@ -24,7 +24,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from jsonlog import event, get_logger  # noqa: E402
-from backcast_population import note as population_note  # noqa: E402
+from backcast_population import STATUS, note as population_note  # noqa: E402
 from parse_fir import TRANSFERS_NEW, TRANSFERS_OLD  # noqa: E402
 
 log = get_logger("build_transfers")
@@ -84,11 +84,14 @@ def build(fir_rows, pop_rows) -> list[dict]:
             five = (round(sum(t[s] for s in span) / sum(p[s] for s in span), 2)
                     if all(s in t for s in span) else "")
             neg = [n for m in munis for n in negative.get((y, m), [])]
+            window = ("; per_capita_5yr includes modelled population years"
+                      if five != "" and any(status[(s, m)].startswith(STATUS) for s in span[1:] for m in munis)
+                      else "")
             out.append({"region": region, "level": level, "unit": unit, "role": role, "year": y,
                         "transfers": round(t[y]), "population": p[y],
                         "per_capita": round(t[y] / p[y], 2), "per_capita_5yr": five,
                         "basis_note": BASIS_NOTE
-                        + population_note({m: status[(y, m)] for m in munis})
+                        + population_note({m: status[(y, m)] for m in munis}) + window
                         + (f"; negative line kept as printed: {', '.join(neg)}" if neg else "")})
     return out
 
