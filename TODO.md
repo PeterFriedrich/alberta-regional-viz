@@ -129,8 +129,8 @@ the lines that pass.
   `openpyxl`/`pandas` etc. only when a test needs them; keep it offline.
 - [ ] **T-17. Recheck assumptions against council documents.** `docs/ASSUMPTIONS.md`'s
   `Council source` column names Edmonton council documents for A1, A11, A12, A13 and A15;
-  all were `not_acquired` on 2026-12-05, and `civic-docs-index` was asked for them that
-  day. When each text arrives, re-test the row, update its status and `Last reviewed`.
+  all were `not_acquired` on 2026-12-05. `civic-docs-index` queued them as `wanted` that
+  day (its `docs/WANTED.md`); the owner fetches them on the laptop. When each text arrives, re-test the row, update its status and `Last reviewed`.
   A11's sources also feed T-2.
 
 ## Done
