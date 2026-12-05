@@ -1,0 +1,52 @@
+# Licence — written analysis
+
+The prose in this repository is licensed **Creative Commons Attribution 4.0
+International (CC BY 4.0)**.
+
+    https://creativecommons.org/licenses/by/4.0/
+
+Copyright (c) 2026 Peter Friedrich
+
+## What this covers
+
+    docs/
+    README.md
+    CONTRIBUTING.md
+    TODO.md
+    data/DATA.md
+    session-summary/
+
+The code is MIT and the data is not mine to license; `LICENSE` holds the full
+scope split and the carve-outs.
+
+## What you may do
+
+Share and adapt the material, for any purpose including commercially, provided
+you give appropriate credit, link to the licence, and **indicate if changes
+were made**. You may not imply I endorse you or your use.
+
+## Why CC BY rather than MIT
+
+The written half of this repository is not documentation for the code — it is
+the analysis: findings documents, the specs, the decisions index. A software
+licence says nothing useful about those, and the terms that matter for
+analysis are the ones CC BY states: credit, and an indication of changes.
+
+## Attribution
+
+Something of this shape is enough:
+
+> Based on *alberta-regional-viz* by Peter Friedrich
+> (https://github.com/PeterFriedrich/alberta-regional-viz), CC BY 4.0. Changes
+> were made.
+
+If you are reusing the **numbers** rather than the prose, the underlying data
+carries its own attribution obligation that runs directly from the Government
+of Alberta and Statistics Canada, not from me. `LICENSE` carve-out 2 has the
+detail.
+
+## Not affiliated
+
+This is an independent project. It is not affiliated with, nor endorsed by,
+the Government of Alberta, Statistics Canada, or any municipality. Attribution
+under this licence must not be worded in a way that suggests otherwise.

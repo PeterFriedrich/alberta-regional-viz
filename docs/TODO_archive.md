@@ -8,6 +8,12 @@ Items are verbatim as they were closed, newest-moved first in the order they app
 
 ---
 
+- [x] **T-18. Add a licence to the repo.** DONE 2026-12-05: `LICENSE` (MIT + carve-outs), `LICENSE-docs` (CC BY 4.0), README §"Licence", guarded by `tests/test_license.py`. The repo is public and has no `LICENSE`;
+  `edmonton-tax-viz` has `LICENSE` (MIT, with carve-outs for the OGL data and vendored
+  libraries) and `LICENSE-docs` (CC BY for prose), guarded by its `tests/test_license.py`.
+  Decide the split here (code, prose, data derived from OGL-Alberta and StatCan) before
+  Phase 4 ships a page; found while closing T-14.
+
 - [x] **T-9. Caption the NR+linear rise across the 2007–2009 gap.** — DONE 2026-12-05 · caption in `notebooks/01_first_look.py` §1, wording in SPEC §"Chart text"; re-measured 2006 → 2010: +4.0 pp vs +1.0 on nr, 1.2 pp if linear had grown like market value. The 2007–2009 years have been FIR-filled since 2026-10-19, so there is no gap left, only the rise. Edmonton's `nr_linear`
   share is 67.2% for taxation year 2006 and 71.1% for 2010, while `nr` barely moves
   (75.3% → 76.2%). Market NR more than doubled in those years, while regulated linear
