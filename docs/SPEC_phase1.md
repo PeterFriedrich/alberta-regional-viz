@@ -25,9 +25,10 @@ them on the timeline and map.
 - **Phase 2b source.** FIR Schedules C (revenue) and E (expenses) break out, per
   municipality, the functions *Police*, *Other Protective Services*, *Public
   Transit*, *Family and Community Support* and *Public Housing Operations*
-  (checked in the 2024 workbook only, 2026-09-30). Their line codes across
-  2003–2025 are unverified: build the per-year code dictionary `data/DATA.md`
-  already requires before concatenating. Net-of-own-revenue vs gross spending is
+  (checked in the 2024 workbook only, 2026-09-30). The four built functions' codes
+  carry the same line name in every year 1994–2025, on Schedules C/C Operating
+  and E (`tests/test_build_spending.py::test_function_codes_carry_one_line_name_in_every_year`,
+  2026-12-05). Net-of-own-revenue vs gross spending is
   a Phase 2b spec decision.
 - **Shelter** has no FIR line. FCSS + public housing is the nearest proxy, and
   a chart must say so.
@@ -120,10 +121,16 @@ that have it.
 - **Revisions:** 2001–2020 are final intercensal estimates. 2021 is final
   postcensal, 2022–2024 updated postcensal, 2025 preliminary. The fetch
   records the release date, and later releases will move recent years.
-- **1997–2000: open.** 17-10-0155 starts in 2001. Either find an older
-  StatCan CSD estimate series, or link the 1996 census count to the 2001
-  estimate by each member's 2001 estimate-to-census ratio. Until that is
-  settled, per-capita series start in 2001.
+- **1997–2000: modelled (decided 2026-12-05, T-13).** 17-10-0155 starts in
+  2001 and no older StatCan CSD estimates exist. Each member's share of its
+  census division, geometric between the 1996 and 2001 census counts, times the
+  division's July 1 estimate (17-10-0039, spliced to 17-10-0152 at 2001):
+  `src/backcast_population.py`. Six members are on 2001 boundaries in those
+  years, and Chestermere and Rocky View carry the 2001 census's map correction
+  differently from the estimates; their rows and every build row that uses them
+  say so in `basis_note`. Rejected: linking the 1996 census count by each
+  member's 2001 estimate-to-census ratio (back-test 2006–16: side level down to
+  −2.28%, against ±0.76%). Details: `data/DATA.md` §"StatCan — population estimates".
 - **Rejected:** extrapolation (−13% in 2025), and census counts followed by
   estimates (a 3–5.5% step in 2022). Census counts scaled by the 2021
   estimate-to-census ratio would avoid the step, but the result is a series
@@ -359,13 +366,14 @@ Phase 2 (FIR):
    `tests/test_population.py`): StatCan 17-10-0155, one row per member per
    year 2001–2025, with the estimate status and release date, and
    `population_asof` on each year's boundaries from `data/annexations.csv`
-   (§"Population basis").
+   (§"Population basis"). 1997–2000 are appended by
+   **`backcast_population.py`** (modelled; `tests/test_backcast_population.py`).
 8. **`build_transfers.py`** → `data/processed/transfers_per_capita.csv`
    (committed; `tests/test_build_transfers.py` recomputes every row): total
-   provincial transfers per member and per region core/ring, 2001 onward,
+   provincial transfers per member and per region core/ring, 1997 onward,
    nominal dollars. `per_capita` = transfers ÷ population; the ring's value is
    its totals' ratio. `per_capita_5yr` = five years' transfers ÷ five years'
-   population (from 2005). Absorbed villages' FIR rows count toward their
+   population (from 2001). Absorbed villages' FIR rows count toward their
    member (`regions.csv` `absorbed_fir_codes`).
 
 Every module writes structured (JSON-lines) logs, not prints, and takes its

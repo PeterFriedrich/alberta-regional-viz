@@ -28,12 +28,12 @@ CENSUS_2021 = {
 
 def test_source_is_table_17_10_0155_from_2001():
     assert fp.PID == "17100155" and fp.FIRST_YEAR == 2001
-    assert min(int(r["year"]) for r in POP) == 2001
+    assert min(int(r["year"]) for r in POP if not r["estimate_status"].startswith("modelled")) == 2001
 
 
 def test_one_row_per_member_per_year():
     years = {int(r["year"]) for r in POP}
-    assert years == set(range(2001, max(years) + 1)) and max(years) >= 2025
+    assert years == set(range(1997, max(years) + 1)) and max(years) >= 2025
     assert sorted((r["muni_id"], int(r["year"])) for r in POP) == sorted(
         (m, y) for m in MEMBERS for y in years)
 

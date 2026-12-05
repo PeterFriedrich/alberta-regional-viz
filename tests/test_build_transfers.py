@@ -49,7 +49,7 @@ def test_every_row_matches_an_independent_recompute():
         assert int(r["transfers"]) == round(tt) and int(r["population"]) == pp, r
         assert float(r["per_capita"]) == round(tt / pp, 2), r
         span = range(y - 4, y + 1)
-        if y - 4 < 2001:
+        if y - 4 < 1997:
             assert r["per_capita_5yr"] == ""
         else:
             five = sum(t[(m, s)] for m in munis for s in span) / sum(p[(m, s)] for m in munis for s in span)
@@ -59,7 +59,7 @@ def test_every_row_matches_an_independent_recompute():
 def test_shape_and_basis():
     members = {r["muni_id"] for r in csv.DictReader((REPO / "data/regions.csv").open())}
     years = {int(r["year"]) for r in OUT}
-    assert years == set(range(2001, max(years) + 1)) and max(years) >= 2025
+    assert years == set(range(1997, max(years) + 1)) and max(years) >= 2025
     assert {r["unit"] for r in OUT if r["level"] == "member"} == members
     assert len(OUT) == (len(members) + 4) * len(years)
     assert all(r["basis_note"].startswith("nominal dollars; total provincial transfers") for r in OUT)
@@ -86,6 +86,7 @@ def test_transfers_read_schedule_d_only():
 
 
 def test_population_without_transfers_fails():
-    pop = [{"year": "2001", "muni_id": "a", "region": "r", "role": "core", "population": "10", "population_asof": "10"}]
+    pop = [{"year": "2001", "muni_id": "a", "region": "r", "role": "core", "population": "10", "population_asof": "10",
+            "estimate_status": "final intercensal"}]
     with pytest.raises(bt.BuildError, match="no transfers"):
         bt.build([], pop)

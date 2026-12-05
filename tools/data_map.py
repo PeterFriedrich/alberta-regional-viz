@@ -188,7 +188,7 @@ def region_graph(region: str) -> dict:
     inputs = [
         ("member_assessment.csv", "Equalized assessment", "Municipal Affairs PDFs", "taxation_year", "muni_id"),
         ("fir_long.csv", "FIR", "Financial Information Returns", "fir_year", "muni_id"),
-        ("population.csv", "Population", "StatCan 17-10-0155", "year", "muni_id"),
+        ("population.csv", "Population", "StatCan 17-10-0155 (1997–2000 modelled, T-13)", "year", "muni_id"),
     ]
     for fname, label, detail, ycol, mcol in inputs:
         rows = _read(fname)

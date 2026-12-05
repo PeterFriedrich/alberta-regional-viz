@@ -1,5 +1,6 @@
 """Fetch StatCan's July 1 population estimates by CSD (table 17-10-0155, 2021
-boundaries) and write one row per member per year.
+boundaries) and write one row per member per year, with 1997–2000 appended from
+src/backcast_population.py (T-13).
 
 Decision 2026-10-02 (docs/SPEC_phase1.md §"Population basis"). Members are
 joined through data/csd_crosswalk.csv (2021 rows); a member missing in any
@@ -31,6 +32,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from jsonlog import event, get_logger  # noqa: E402
+import backcast_population as bp  # noqa: E402
 
 log = get_logger("fetch_population")
 
@@ -150,6 +152,8 @@ def main(argv=None):
     ap.add_argument("--crosswalk", type=Path, default=REPO / "data/csd_crosswalk.csv")
     ap.add_argument("--regions", type=Path, default=REPO / "data/regions.csv")
     ap.add_argument("--annexations", type=Path, default=REPO / "data/annexations.csv")
+    ap.add_argument("--census", type=Path, default=REPO / "data/census_2001_csd.csv")
+    ap.add_argument("--cd", type=Path, default=REPO / "data/cd_estimates.csv")
     args = ap.parse_args(argv)
     args.raw.mkdir(parents=True, exist_ok=True)
 
@@ -168,6 +172,9 @@ def main(argv=None):
         rows = extract(csv.DictReader(io.TextIOWrapper(f, encoding="utf-8-sig")),
                        members(args.crosswalk, args.regions), status, release)
     rows = add_asof(rows, list(csv.DictReader(args.annexations.open())))
+    # 1997–2000 come from the back-cast (T-13); writing without them would drop them.
+    rows = bp.merge(rows, bp.backcast(rows, list(csv.DictReader(args.census.open())),
+                                      list(csv.DictReader(args.cd.open()))))
 
     args.out.parent.mkdir(parents=True, exist_ok=True)
     with args.out.open("w", newline="") as f:

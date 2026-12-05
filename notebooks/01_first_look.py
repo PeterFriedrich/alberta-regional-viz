@@ -213,7 +213,7 @@ corr[["region", "taxation_year", "basis", "core_share", "basis_note"]].assign(
 # ## 2. Provincial transfers per capita, core vs ring
 #
 # Total provincial transfers (operating + capital), 5-year rolling average per capita
-# (bold; starts 2005 because population starts 2001) over the annual value (thin).
+# (bold; starts 2001 because population starts 1997) over the annual value (thin).
 # x-axis is the FIR year. From 2023 FIR splits the lines (01910+01920 → 01912+01922):
 # a reclassification, marked.
 

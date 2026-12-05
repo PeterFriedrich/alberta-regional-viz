@@ -1,4 +1,8 @@
 muni_id,region,role,year,population,population_asof,estimate_status,csd_uid,release
+calgary,calgary,core,1997,814362,813606,modelled: CD share,4806016,17-10-0039 (archived); 2001 Census
+calgary,calgary,core,1998,842136,841380,modelled: CD share,4806016,17-10-0039 (archived); 2001 Census
+calgary,calgary,core,1999,863780,863024,modelled: CD share,4806016,17-10-0039 (archived); 2001 Census
+calgary,calgary,core,2000,884449,883693,modelled: CD share,4806016,17-10-0039 (archived); 2001 Census
 calgary,calgary,core,2001,904583,903827,final intercensal,4806016,2026-01-14
 calgary,calgary,core,2002,929934,929178,final intercensal,4806016,2026-01-14
 calgary,calgary,core,2003,948052,947296,final intercensal,4806016,2026-01-14
@@ -24,6 +28,10 @@ calgary,calgary,core,2022,1395672,1395672,updated postcensal,4806016,2026-01-14
 calgary,calgary,core,2023,1479763,1479763,updated postcensal,4806016,2026-01-14
 calgary,calgary,core,2024,1573009,1573009,updated postcensal,4806016,2026-01-14
 calgary,calgary,core,2025,1612834,1612834,preliminary postcensal,4806016,2026-01-14
+airdrie,calgary,ring,1997,18001,17269,modelled: CD share,4806021,17-10-0039 (archived); 2001 Census
+airdrie,calgary,ring,1998,18991,18259,modelled: CD share,4806021,17-10-0039 (archived); 2001 Census
+airdrie,calgary,ring,1999,19880,19148,modelled: CD share,4806021,17-10-0039 (archived); 2001 Census
+airdrie,calgary,ring,2000,20777,20045,modelled: CD share,4806021,17-10-0039 (archived); 2001 Census
 airdrie,calgary,ring,2001,21657,20925,final intercensal,4806021,2026-01-14
 airdrie,calgary,ring,2002,23394,22662,final intercensal,4806021,2026-01-14
 airdrie,calgary,ring,2003,24971,24264,final intercensal,4806021,2026-01-14
@@ -49,6 +57,10 @@ airdrie,calgary,ring,2022,80168,80168,updated postcensal,4806021,2026-01-14
 airdrie,calgary,ring,2023,83850,83850,updated postcensal,4806021,2026-01-14
 airdrie,calgary,ring,2024,88692,88692,updated postcensal,4806021,2026-01-14
 airdrie,calgary,ring,2025,92544,92544,preliminary postcensal,4806021,2026-01-14
+chestermere,calgary,ring,1997,2572,2213,"modelled: CD share; 2001 census map correction not applied (442 people, Rocky View to Chestermere)",4806017,17-10-0039 (archived); 2001 Census
+chestermere,calgary,ring,1998,2861,2502,"modelled: CD share; 2001 census map correction not applied (442 people, Rocky View to Chestermere)",4806017,17-10-0039 (archived); 2001 Census
+chestermere,calgary,ring,1999,3164,2805,"modelled: CD share; 2001 census map correction not applied (442 people, Rocky View to Chestermere)",4806017,17-10-0039 (archived); 2001 Census
+chestermere,calgary,ring,2000,3499,3140,"modelled: CD share; 2001 census map correction not applied (442 people, Rocky View to Chestermere)",4806017,17-10-0039 (archived); 2001 Census
 chestermere,calgary,ring,2001,4388,4029,final intercensal,4806017,2026-01-14
 chestermere,calgary,ring,2002,5507,5148,final intercensal,4806017,2026-01-14
 chestermere,calgary,ring,2003,6619,6260,final intercensal,4806017,2026-01-14
@@ -74,6 +86,10 @@ chestermere,calgary,ring,2022,24345,24345,updated postcensal,4806017,2026-01-14
 chestermere,calgary,ring,2023,26280,26280,updated postcensal,4806017,2026-01-14
 chestermere,calgary,ring,2024,28997,28997,updated postcensal,4806017,2026-01-14
 chestermere,calgary,ring,2025,31671,31671,preliminary postcensal,4806017,2026-01-14
+cochrane,calgary,ring,1997,8641,8398,modelled: CD share,4806019,17-10-0039 (archived); 2001 Census
+cochrane,calgary,ring,1998,9517,9274,modelled: CD share,4806019,17-10-0039 (archived); 2001 Census
+cochrane,calgary,ring,1999,10402,10159,modelled: CD share,4806019,17-10-0039 (archived); 2001 Census
+cochrane,calgary,ring,2000,11352,11109,modelled: CD share,4806019,17-10-0039 (archived); 2001 Census
 cochrane,calgary,ring,2001,12344,12101,final intercensal,4806019,2026-01-14
 cochrane,calgary,ring,2002,12738,12495,final intercensal,4806019,2026-01-14
 cochrane,calgary,ring,2003,13027,12784,final intercensal,4806019,2026-01-14
@@ -99,6 +115,10 @@ cochrane,calgary,ring,2022,34720,34720,updated postcensal,4806019,2026-01-14
 cochrane,calgary,ring,2023,36327,36327,updated postcensal,4806019,2026-01-14
 cochrane,calgary,ring,2024,38100,38100,updated postcensal,4806019,2026-01-14
 cochrane,calgary,ring,2025,39397,39397,preliminary postcensal,4806019,2026-01-14
+foothills,calgary,ring,1997,14921,15248,modelled: CD share; 1996 count on 2001 boundaries (side totals: ASSUMPTIONS A19),4806001,17-10-0039 (archived); 2001 Census
+foothills,calgary,ring,1998,15511,15838,modelled: CD share; 1996 count on 2001 boundaries (side totals: ASSUMPTIONS A19),4806001,17-10-0039 (archived); 2001 Census
+foothills,calgary,ring,1999,15990,16317,modelled: CD share; 1996 count on 2001 boundaries (side totals: ASSUMPTIONS A19),4806001,17-10-0039 (archived); 2001 Census
+foothills,calgary,ring,2000,16455,16782,modelled: CD share; 1996 count on 2001 boundaries (side totals: ASSUMPTIONS A19),4806001,17-10-0039 (archived); 2001 Census
 foothills,calgary,ring,2001,16864,17191,final intercensal,4806001,2026-01-14
 foothills,calgary,ring,2002,17558,17847,final intercensal,4806001,2026-01-14
 foothills,calgary,ring,2003,18116,18405,final intercensal,4806001,2026-01-14
@@ -124,6 +144,10 @@ foothills,calgary,ring,2022,24122,24122,updated postcensal,4806001,2026-01-14
 foothills,calgary,ring,2023,24568,24568,updated postcensal,4806001,2026-01-14
 foothills,calgary,ring,2024,25212,25212,updated postcensal,4806001,2026-01-14
 foothills,calgary,ring,2025,25789,25789,preliminary postcensal,4806001,2026-01-14
+high_river,calgary,ring,1997,8017,7959,modelled: CD share,4806006,17-10-0039 (archived); 2001 Census
+high_river,calgary,ring,1998,8462,8404,modelled: CD share,4806006,17-10-0039 (archived); 2001 Census
+high_river,calgary,ring,1999,8860,8802,modelled: CD share,4806006,17-10-0039 (archived); 2001 Census
+high_river,calgary,ring,2000,9261,9203,modelled: CD share,4806006,17-10-0039 (archived); 2001 Census
 high_river,calgary,ring,2001,9623,9565,final intercensal,4806006,2026-01-14
 high_river,calgary,ring,2002,9913,9893,final intercensal,4806006,2026-01-14
 high_river,calgary,ring,2003,10136,10116,final intercensal,4806006,2026-01-14
@@ -149,6 +173,10 @@ high_river,calgary,ring,2022,15001,15001,updated postcensal,4806006,2026-01-14
 high_river,calgary,ring,2023,15279,15279,updated postcensal,4806006,2026-01-14
 high_river,calgary,ring,2024,15496,15496,updated postcensal,4806006,2026-01-14
 high_river,calgary,ring,2025,15508,15508,preliminary postcensal,4806006,2026-01-14
+okotoks,calgary,ring,1997,9527,9362,modelled: CD share; 1996 count on 2001 boundaries (side totals: ASSUMPTIONS A19),4806012,17-10-0039 (archived); 2001 Census
+okotoks,calgary,ring,1998,10198,10033,modelled: CD share; 1996 count on 2001 boundaries (side totals: ASSUMPTIONS A19),4806012,17-10-0039 (archived); 2001 Census
+okotoks,calgary,ring,1999,10830,10665,modelled: CD share; 1996 count on 2001 boundaries (side totals: ASSUMPTIONS A19),4806012,17-10-0039 (archived); 2001 Census
+okotoks,calgary,ring,2000,11482,11317,modelled: CD share; 1996 count on 2001 boundaries (side totals: ASSUMPTIONS A19),4806012,17-10-0039 (archived); 2001 Census
 okotoks,calgary,ring,2001,12179,12014,final intercensal,4806012,2026-01-14
 okotoks,calgary,ring,2002,13272,13107,final intercensal,4806012,2026-01-14
 okotoks,calgary,ring,2003,14312,14147,final intercensal,4806012,2026-01-14
@@ -174,6 +202,10 @@ okotoks,calgary,ring,2022,31926,31926,updated postcensal,4806012,2026-01-14
 okotoks,calgary,ring,2023,32529,32529,updated postcensal,4806012,2026-01-14
 okotoks,calgary,ring,2024,33181,33181,updated postcensal,4806012,2026-01-14
 okotoks,calgary,ring,2025,33482,33482,preliminary postcensal,4806012,2026-01-14
+rocky_view,calgary,ring,1997,23382,25408,"modelled: CD share; 2001 census map correction not applied (442 people, Rocky View to Chestermere)",4806014,17-10-0039 (archived); 2001 Census
+rocky_view,calgary,ring,1998,24993,27019,"modelled: CD share; 2001 census map correction not applied (442 people, Rocky View to Chestermere)",4806014,17-10-0039 (archived); 2001 Census
+rocky_view,calgary,ring,1999,26473,28499,"modelled: CD share; 2001 census map correction not applied (442 people, Rocky View to Chestermere)",4806014,17-10-0039 (archived); 2001 Census
+rocky_view,calgary,ring,2000,27981,30007,"modelled: CD share; 2001 census map correction not applied (442 people, Rocky View to Chestermere)",4806014,17-10-0039 (archived); 2001 Census
 rocky_view,calgary,ring,2001,29128,31154,final intercensal,4806014,2026-01-14
 rocky_view,calgary,ring,2002,30091,32112,final intercensal,4806014,2026-01-14
 rocky_view,calgary,ring,2003,30800,32796,final intercensal,4806014,2026-01-14
@@ -199,6 +231,10 @@ rocky_view,calgary,ring,2022,43731,43731,updated postcensal,4806014,2026-01-14
 rocky_view,calgary,ring,2023,45102,45102,updated postcensal,4806014,2026-01-14
 rocky_view,calgary,ring,2024,46706,46706,updated postcensal,4806014,2026-01-14
 rocky_view,calgary,ring,2025,50260,50260,preliminary postcensal,4806014,2026-01-14
+edmonton,edmonton,core,1997,643084,642542,modelled: CD share,4811061,17-10-0039 (archived); 2001 Census
+edmonton,edmonton,core,1998,655655,655113,modelled: CD share,4811061,17-10-0039 (archived); 2001 Census
+edmonton,edmonton,core,1999,666048,665506,modelled: CD share,4811061,17-10-0039 (archived); 2001 Census
+edmonton,edmonton,core,2000,676226,675684,modelled: CD share,4811061,17-10-0039 (archived); 2001 Census
 edmonton,edmonton,core,2001,685188,684646,final intercensal,4811061,2026-01-14
 edmonton,edmonton,core,2002,700266,699724,final intercensal,4811061,2026-01-14
 edmonton,edmonton,core,2003,710998,710456,final intercensal,4811061,2026-01-14
@@ -224,6 +260,10 @@ edmonton,edmonton,core,2022,1074178,1074178,updated postcensal,4811061,2026-01-1
 edmonton,edmonton,core,2023,1127183,1127183,updated postcensal,4811061,2026-01-14
 edmonton,edmonton,core,2024,1197771,1197771,updated postcensal,4811061,2026-01-14
 edmonton,edmonton,core,2025,1238295,1238295,preliminary postcensal,4811061,2026-01-14
+beaumont,edmonton,ring,1997,6276,6215,modelled: CD share; 1996 count on 2001 boundaries (side totals: ASSUMPTIONS A19),4811013,17-10-0039 (archived); 2001 Census
+beaumont,edmonton,ring,1998,6532,6471,modelled: CD share; 1996 count on 2001 boundaries (side totals: ASSUMPTIONS A19),4811013,17-10-0039 (archived); 2001 Census
+beaumont,edmonton,ring,1999,6774,6713,modelled: CD share; 1996 count on 2001 boundaries (side totals: ASSUMPTIONS A19),4811013,17-10-0039 (archived); 2001 Census
+beaumont,edmonton,ring,2000,7021,6960,modelled: CD share; 1996 count on 2001 boundaries (side totals: ASSUMPTIONS A19),4811013,17-10-0039 (archived); 2001 Census
 beaumont,edmonton,ring,2001,7263,7202,final intercensal,4811013,2026-01-14
 beaumont,edmonton,ring,2002,7670,7609,final intercensal,4811013,2026-01-14
 beaumont,edmonton,ring,2003,8034,7973,final intercensal,4811013,2026-01-14
@@ -249,6 +289,10 @@ beaumont,edmonton,ring,2022,22288,22288,updated postcensal,4811013,2026-01-14
 beaumont,edmonton,ring,2023,23261,23261,updated postcensal,4811013,2026-01-14
 beaumont,edmonton,ring,2024,24742,24742,updated postcensal,4811013,2026-01-14
 beaumont,edmonton,ring,2025,26305,26305,preliminary postcensal,4811013,2026-01-14
+devon,edmonton,ring,1997,4718,4708,modelled: CD share,4811018,17-10-0039 (archived); 2001 Census
+devon,edmonton,ring,1998,4832,4822,modelled: CD share,4811018,17-10-0039 (archived); 2001 Census
+devon,edmonton,ring,1999,4930,4920,modelled: CD share,4811018,17-10-0039 (archived); 2001 Census
+devon,edmonton,ring,2000,5028,5018,modelled: CD share,4811018,17-10-0039 (archived); 2001 Census
 devon,edmonton,ring,2001,5120,5110,final intercensal,4811018,2026-01-14
 devon,edmonton,ring,2002,5379,5369,final intercensal,4811018,2026-01-14
 devon,edmonton,ring,2003,5612,5602,final intercensal,4811018,2026-01-14
@@ -274,6 +318,10 @@ devon,edmonton,ring,2022,6787,6787,updated postcensal,4811018,2026-01-14
 devon,edmonton,ring,2023,6786,6786,updated postcensal,4811018,2026-01-14
 devon,edmonton,ring,2024,6865,6865,updated postcensal,4811018,2026-01-14
 devon,edmonton,ring,2025,6965,6965,preliminary postcensal,4811018,2026-01-14
+fort_saskatchewan,edmonton,ring,1997,12900,12880,modelled: CD share,4811056,17-10-0039 (archived); 2001 Census
+fort_saskatchewan,edmonton,ring,1998,13095,13075,modelled: CD share,4811056,17-10-0039 (archived); 2001 Census
+fort_saskatchewan,edmonton,ring,1999,13244,13224,modelled: CD share,4811056,17-10-0039 (archived); 2001 Census
+fort_saskatchewan,edmonton,ring,2000,13388,13368,modelled: CD share,4811056,17-10-0039 (archived); 2001 Census
 fort_saskatchewan,edmonton,ring,2001,13469,13449,final intercensal,4811056,2026-01-14
 fort_saskatchewan,edmonton,ring,2002,13872,13852,final intercensal,4811056,2026-01-14
 fort_saskatchewan,edmonton,ring,2003,14202,14182,final intercensal,4811056,2026-01-14
@@ -299,6 +347,10 @@ fort_saskatchewan,edmonton,ring,2022,28994,28994,updated postcensal,4811056,2026
 fort_saskatchewan,edmonton,ring,2023,29303,29303,updated postcensal,4811056,2026-01-14
 fort_saskatchewan,edmonton,ring,2024,29900,29900,updated postcensal,4811056,2026-01-14
 fort_saskatchewan,edmonton,ring,2025,30575,30575,preliminary postcensal,4811056,2026-01-14
+leduc_city,edmonton,ring,1997,14889,14864,modelled: CD share; 1996 count on 2001 boundaries (side totals: ASSUMPTIONS A19),4811016,17-10-0039 (archived); 2001 Census
+leduc_city,edmonton,ring,1998,15086,15061,modelled: CD share; 1996 count on 2001 boundaries (side totals: ASSUMPTIONS A19),4811016,17-10-0039 (archived); 2001 Census
+leduc_city,edmonton,ring,1999,15231,15206,modelled: CD share; 1996 count on 2001 boundaries (side totals: ASSUMPTIONS A19),4811016,17-10-0039 (archived); 2001 Census
+leduc_city,edmonton,ring,2000,15368,15343,modelled: CD share; 1996 count on 2001 boundaries (side totals: ASSUMPTIONS A19),4811016,17-10-0039 (archived); 2001 Census
 leduc_city,edmonton,ring,2001,15446,15421,final intercensal,4811016,2026-01-14
 leduc_city,edmonton,ring,2002,15865,15840,final intercensal,4811016,2026-01-14
 leduc_city,edmonton,ring,2003,16193,16168,final intercensal,4811016,2026-01-14
@@ -324,6 +376,10 @@ leduc_city,edmonton,ring,2022,36054,36054,updated postcensal,4811016,2026-01-14
 leduc_city,edmonton,ring,2023,37196,37196,updated postcensal,4811016,2026-01-14
 leduc_city,edmonton,ring,2024,38798,38798,updated postcensal,4811016,2026-01-14
 leduc_city,edmonton,ring,2025,39966,39966,preliminary postcensal,4811016,2026-01-14
+leduc_county,edmonton,ring,1997,12401,13039,modelled: CD share; 1996 count on 2001 boundaries (side totals: ASSUMPTIONS A19),4811012,17-10-0039 (archived); 2001 Census
+leduc_county,edmonton,ring,1998,12504,13142,modelled: CD share; 1996 count on 2001 boundaries (side totals: ASSUMPTIONS A19),4811012,17-10-0039 (archived); 2001 Census
+leduc_county,edmonton,ring,1999,12560,13198,modelled: CD share; 1996 count on 2001 boundaries (side totals: ASSUMPTIONS A19),4811012,17-10-0039 (archived); 2001 Census
+leduc_county,edmonton,ring,2000,12609,13247,modelled: CD share; 1996 count on 2001 boundaries (side totals: ASSUMPTIONS A19),4811012,17-10-0039 (archived); 2001 Census
 leduc_county,edmonton,ring,2001,12567,13205,final intercensal,4811012,2026-01-14
 leduc_county,edmonton,ring,2002,12660,13298,final intercensal,4811012,2026-01-14
 leduc_county,edmonton,ring,2003,12684,13322,final intercensal,4811012,2026-01-14
@@ -349,6 +405,10 @@ leduc_county,edmonton,ring,2022,15114,15114,updated postcensal,4811012,2026-01-1
 leduc_county,edmonton,ring,2023,15408,15408,updated postcensal,4811012,2026-01-14
 leduc_county,edmonton,ring,2024,15672,15672,updated postcensal,4811012,2026-01-14
 leduc_county,edmonton,ring,2025,16400,16400,preliminary postcensal,4811012,2026-01-14
+morinville,edmonton,ring,1997,6454,6454,modelled: CD share,4811068,17-10-0039 (archived); 2001 Census
+morinville,edmonton,ring,1998,6543,6543,modelled: CD share,4811068,17-10-0039 (archived); 2001 Census
+morinville,edmonton,ring,1999,6609,6609,modelled: CD share,4811068,17-10-0039 (archived); 2001 Census
+morinville,edmonton,ring,2000,6672,6672,modelled: CD share,4811068,17-10-0039 (archived); 2001 Census
 morinville,edmonton,ring,2001,6691,6691,final intercensal,4811068,2026-01-14
 morinville,edmonton,ring,2002,6753,6753,final intercensal,4811068,2026-01-14
 morinville,edmonton,ring,2003,6775,6775,final intercensal,4811068,2026-01-14
@@ -374,6 +434,10 @@ morinville,edmonton,ring,2022,10762,10762,updated postcensal,4811068,2026-01-14
 morinville,edmonton,ring,2023,10761,10761,updated postcensal,4811068,2026-01-14
 morinville,edmonton,ring,2024,10819,10819,updated postcensal,4811068,2026-01-14
 morinville,edmonton,ring,2025,10763,10763,preliminary postcensal,4811068,2026-01-14
+parkland,edmonton,ring,1997,26826,26948,modelled: CD share; 1996 count on 2001 boundaries (side totals: ASSUMPTIONS A19),4811034,17-10-0039 (archived); 2001 Census
+parkland,edmonton,ring,1998,27333,27455,modelled: CD share; 1996 count on 2001 boundaries (side totals: ASSUMPTIONS A19),4811034,17-10-0039 (archived); 2001 Census
+parkland,edmonton,ring,1999,27748,27870,modelled: CD share; 1996 count on 2001 boundaries (side totals: ASSUMPTIONS A19),4811034,17-10-0039 (archived); 2001 Census
+parkland,edmonton,ring,2000,28153,28275,modelled: CD share; 1996 count on 2001 boundaries (side totals: ASSUMPTIONS A19),4811034,17-10-0039 (archived); 2001 Census
 parkland,edmonton,ring,2001,28367,28489,final intercensal,4811034,2026-01-14
 parkland,edmonton,ring,2002,28866,28988,final intercensal,4811034,2026-01-14
 parkland,edmonton,ring,2003,29199,29321,final intercensal,4811034,2026-01-14
@@ -399,6 +463,10 @@ parkland,edmonton,ring,2022,33312,33312,updated postcensal,4811034,2026-01-14
 parkland,edmonton,ring,2023,33484,33484,updated postcensal,4811034,2026-01-14
 parkland,edmonton,ring,2024,33897,33897,updated postcensal,4811034,2026-01-14
 parkland,edmonton,ring,2025,34286,34286,preliminary postcensal,4811034,2026-01-14
+spruce_grove,edmonton,ring,1997,15072,14985,modelled: CD share,4811049,17-10-0039 (archived); 2001 Census
+spruce_grove,edmonton,ring,1998,15474,15387,modelled: CD share,4811049,17-10-0039 (archived); 2001 Census
+spruce_grove,edmonton,ring,1999,15830,15743,modelled: CD share,4811049,17-10-0039 (archived); 2001 Census
+spruce_grove,edmonton,ring,2000,16185,16098,modelled: CD share,4811049,17-10-0039 (archived); 2001 Census
 spruce_grove,edmonton,ring,2001,16528,16441,final intercensal,4811049,2026-01-14
 spruce_grove,edmonton,ring,2002,17253,17166,final intercensal,4811049,2026-01-14
 spruce_grove,edmonton,ring,2003,17889,17802,final intercensal,4811049,2026-01-14
@@ -424,6 +492,10 @@ spruce_grove,edmonton,ring,2022,40005,40005,updated postcensal,4811049,2026-01-1
 spruce_grove,edmonton,ring,2023,41032,41032,updated postcensal,4811049,2026-01-14
 spruce_grove,edmonton,ring,2024,42794,42794,updated postcensal,4811049,2026-01-14
 spruce_grove,edmonton,ring,2025,44575,44575,preliminary postcensal,4811049,2026-01-14
+st_albert,edmonton,ring,1997,49384,49339,modelled: CD share,4811062,17-10-0039 (archived); 2001 Census
+st_albert,edmonton,ring,1998,50818,50773,modelled: CD share,4811062,17-10-0039 (archived); 2001 Census
+st_albert,edmonton,ring,1999,52104,52059,modelled: CD share,4811062,17-10-0039 (archived); 2001 Census
+st_albert,edmonton,ring,2000,53393,53348,modelled: CD share,4811062,17-10-0039 (archived); 2001 Census
 st_albert,edmonton,ring,2001,54385,54340,final intercensal,4811062,2026-01-14
 st_albert,edmonton,ring,2002,55466,55421,final intercensal,4811062,2026-01-14
 st_albert,edmonton,ring,2003,56241,56196,final intercensal,4811062,2026-01-14
@@ -449,6 +521,10 @@ st_albert,edmonton,ring,2022,70720,70820,updated postcensal,4811062,2026-01-14
 st_albert,edmonton,ring,2023,71859,71959,updated postcensal,4811062,2026-01-14
 st_albert,edmonton,ring,2024,73459,73559,updated postcensal,4811062,2026-01-14
 st_albert,edmonton,ring,2025,74621,74721,preliminary postcensal,4811062,2026-01-14
+stony_plain,edmonton,ring,1997,8782,8747,modelled: CD share,4811048,17-10-0039 (archived); 2001 Census
+stony_plain,edmonton,ring,1998,9079,9044,modelled: CD share,4811048,17-10-0039 (archived); 2001 Census
+stony_plain,edmonton,ring,1999,9352,9317,modelled: CD share,4811048,17-10-0039 (archived); 2001 Census
+stony_plain,edmonton,ring,2000,9627,9592,modelled: CD share,4811048,17-10-0039 (archived); 2001 Census
 stony_plain,edmonton,ring,2001,9893,9858,final intercensal,4811048,2026-01-14
 stony_plain,edmonton,ring,2002,10456,10421,final intercensal,4811048,2026-01-14
 stony_plain,edmonton,ring,2003,10960,10925,final intercensal,4811048,2026-01-14
@@ -474,6 +550,10 @@ stony_plain,edmonton,ring,2022,18749,18749,updated postcensal,4811048,2026-01-14
 stony_plain,edmonton,ring,2023,19081,19081,updated postcensal,4811048,2026-01-14
 stony_plain,edmonton,ring,2024,19424,19424,updated postcensal,4811048,2026-01-14
 stony_plain,edmonton,ring,2025,19662,19662,preliminary postcensal,4811048,2026-01-14
+strathcona,edmonton,ring,1997,67387,67407,modelled: CD share,4811052,17-10-0039 (archived); 2001 Census
+strathcona,edmonton,ring,1998,69218,69238,modelled: CD share,4811052,17-10-0039 (archived); 2001 Census
+strathcona,edmonton,ring,1999,70841,70861,modelled: CD share,4811052,17-10-0039 (archived); 2001 Census
+strathcona,edmonton,ring,2000,72461,72481,modelled: CD share,4811052,17-10-0039 (archived); 2001 Census
 strathcona,edmonton,ring,2001,73807,73827,final intercensal,4811052,2026-01-14
 strathcona,edmonton,ring,2002,76074,76094,final intercensal,4811052,2026-01-14
 strathcona,edmonton,ring,2003,77942,77962,final intercensal,4811052,2026-01-14
@@ -499,6 +579,10 @@ strathcona,edmonton,ring,2022,103259,103259,updated postcensal,4811052,2026-01-1
 strathcona,edmonton,ring,2023,104104,104104,updated postcensal,4811052,2026-01-14
 strathcona,edmonton,ring,2024,105876,105876,updated postcensal,4811052,2026-01-14
 strathcona,edmonton,ring,2025,107345,107345,preliminary postcensal,4811052,2026-01-14
+sturgeon,edmonton,ring,1997,16727,16782,modelled: CD share,4811059,17-10-0039 (archived); 2001 Census
+sturgeon,edmonton,ring,1998,17217,17272,modelled: CD share,4811059,17-10-0039 (archived); 2001 Census
+sturgeon,edmonton,ring,1999,17658,17713,modelled: CD share,4811059,17-10-0039 (archived); 2001 Census
+sturgeon,edmonton,ring,2000,18099,18154,modelled: CD share,4811059,17-10-0039 (archived); 2001 Census
 sturgeon,edmonton,ring,2001,18468,18523,final intercensal,4811059,2026-01-14
 sturgeon,edmonton,ring,2002,18662,18717,final intercensal,4811059,2026-01-14
 sturgeon,edmonton,ring,2003,18730,18785,final intercensal,4811059,2026-01-14

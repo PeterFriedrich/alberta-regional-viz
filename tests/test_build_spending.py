@@ -53,9 +53,9 @@ def test_classification_unstable_series_are_not_built():
         assert ("calgary", unit, "fcss") not in built and ("calgary", unit, "housing") not in built
         assert min(built[("edmonton", "edmonton" if unit == "calgary" else "core", "fcss")]) == 2007
     # The ring and the other functions keep every year.
-    assert min(built[("calgary", "ring", "fcss")]) == min(built[("edmonton", "ring", "fcss")]) == 2001
+    assert min(built[("calgary", "ring", "fcss")]) == min(built[("edmonton", "ring", "fcss")]) == 1997
     assert min(built[("calgary", "ring", "housing")]) == 2009
-    assert min(built[("calgary", "core", "police")]) == 2001
+    assert min(built[("calgary", "core", "police")]) == 1997
     # The Homeward Trust transfer is captioned where Edmonton is counted, and only there.
     noted = {(r["unit"], int(r["year"])) for r in OUT if "Homeward Trust" in r["basis_note"]}
     assert noted == {("edmonton", 2022), ("core", 2022)}
@@ -96,10 +96,10 @@ def test_every_row_matches_an_independent_recompute():
 def test_shape_and_basis():
     members = {r["muni_id"] for r in csv.DictReader((REPO / "data/regions.csv").open())}
     years = {int(r["year"]) for r in OUT}
-    assert years == set(range(2001, max(years) + 1)) and max(years) >= 2025
+    assert years == set(range(1997, max(years) + 1)) and max(years) >= 2025
     assert {r["unit"] for r in OUT if r["level"] == "member"} == members
     # Less the NOT_COMPARABLE series, each on its member row and its core row.
-    dropped = 2 * (len(years) + len([y for y in years if y >= 2009]) + (2007 - 2001))
+    dropped = 2 * (len(years) + len([y for y in years if y >= 2009]) + (2007 - 1997))
     assert len(OUT) == (len(members) + 4) * (3 * len(years) + len([y for y in years if y >= 2009])) - dropped
     assert min(int(r["year"]) for r in OUT if r["function"] == "housing") == 2009
     assert all(r["basis_note"].startswith("nominal dollars; gross operating cost") for r in OUT)
@@ -184,7 +184,8 @@ def fir(y, m, sch, line, value):
 
 
 def test_unexplained_zero_police_fails():
-    pop = [{"year": "2005", "muni_id": "a", "region": "r", "role": "ring", "population": "10", "population_asof": "10"}]
+    pop = [{"year": "2005", "muni_id": "a", "region": "r", "role": "ring", "population": "10", "population_asof": "10",
+           "estimate_status": "final intercensal"}]
     rows = [fir(2005, "a", "C_OP", "01310", "5")]
     with pytest.raises(bs.BuildError, match="no police spending"):
         bs.build(rows, pop)
@@ -194,6 +195,23 @@ def test_unexplained_zero_police_fails():
 
 
 def test_population_without_spending_fails():
-    pop = [{"year": "2001", "muni_id": "a", "region": "r", "role": "core", "population": "10", "population_asof": "10"}]
+    pop = [{"year": "2001", "muni_id": "a", "region": "r", "role": "core", "population": "10", "population_asof": "10",
+           "estimate_status": "final intercensal"}]
     with pytest.raises(bs.BuildError, match="no spending"):
         bs.build([], pop)
+
+
+def test_function_codes_carry_one_line_name_in_every_year():
+    """SPEC_phase1.md §"Phase 2b source": a function's FIR codes mean the same line in
+    every year, so build_spending can concatenate 1994-2025 on fixed codes."""
+    names = {"police": "police", "transit": "public transit",
+             "fcss": "family and community support", "housing": "public housing operations"}
+    seen = defaultdict(lambda: defaultdict(set))
+    for r in FIR:
+        seen[(r["schedule"], r["line_code"])][r["line_name"].strip().lower()].add(int(r["fir_year"]))
+    for fn, (c, e) in bs.FUNCTIONS.items():
+        for sched, code, years in (("C_OP", c, range(1994, 2009)), ("C", c, range(2009, 2026)),
+                                   ("E_AMORT", e, range(2009, 2026)), ("E_UC", e, range(1994, 2026))):
+            got = seen[(sched, code)]
+            assert set(got) == {names[fn]}, (fn, sched, code, dict(got))
+            assert got[names[fn]] == set(years), (fn, sched, code, sorted(set(years) - got[names[fn]]))

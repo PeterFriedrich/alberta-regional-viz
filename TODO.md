@@ -27,7 +27,7 @@ the lines that pass.
 
 ### Waiting on the owner
 
-- [ ] **Owner runs:** `press Sync in the claude.ai Project for data/DATA.md, docs/BRIEF.md, docs/SCOPE_candidates.md, docs/SPEC_phase1.md` — #49, #52, #53, the Chestermere PR, #70, the T-7, T-5 and T-12 PRs changed them, and the web side can't tell its copies are stale · confirm: the Project's file list shows each path's update time after 2026-12-04 · low (before the next Claude web chat) · since 2026-11-26
+- [ ] **Owner runs:** `press Sync in the claude.ai Project for data/DATA.md, docs/BRIEF.md, docs/SCOPE_candidates.md, docs/SPEC_phase1.md` — #49, #52, #53, the Chestermere PR, #70, the T-7, T-5, T-12 and T-13 PRs changed them, and the web side can't tell its copies are stale · confirm: the Project's file list shows each path's update time after 2026-12-05 · low (before the next Claude web chat) · since 2026-11-26
 
 ### Backlog
 
@@ -102,23 +102,6 @@ the lines that pass.
   strict dedup $21.3 B (slightly under). A build-time data task, independent
   of licensing — and a `DATA_ISSUES.md` row whether or not Track A proceeds.
 
-- [ ] **T-13. Population 1997–2000.** 17-10-0155 starts in 2001, so `per_capita_5yr` starts in 2005,
-  although FIR transfers go back to 1994. Look for an older StatCan CSD
-  estimate series. Otherwise, propose linking the 1996 census count to the 2001 estimate by
-  each member's 2001 estimate-to-census ratio. Until then, per-capita series start in 2001.
-  **Use each year's own boundaries** (decided 2026-10-03, audit Q1). The 2001 census adjusted six members'
-  1996 counts for boundary changes (Beaumont, Leduc, Leduc County, Parkland, Foothills,
-  Okotoks), so any back-extension inherits that choice.
-  - **2026-12-04 (S25):** no StatCan CSD estimates exist before 2001. Peter approved **method C**:
-    member share of its CD (census counts, geometric between 1996 and 2001) × the CD's July 1
-    estimate (17-10-0039, spliced to 0152 at 2001). Back-test 2006–16 beats the census-link method
-    (side level ±0.36% Edmonton, ±0.76% Calgary ring, vs −2.28%). Sources and scripts:
-    `/home/opc/research/alberta-regional-viz/t13_population_1997_2000_2026-12-04/`.
-  - **Open, Peter's call:** the original 1996 counts for the six members can't be fetched
-    (www12 403, no Wayback). Options: (1) build with those six member rows on 2001 boundaries,
-    flagged, plus an ASSUMPTIONS row that side totals are unaffected; (2) Peter saves the 1996
-    census CSD page from a browser; (3) side rows only for 1997–2000.
-
 - [ ] **T-14. Phase 4 architecture pass: propose "no runtime third-party dependency"**
   as a DECISIONS row — every file the browser needs is static in the repo (no
   third-party APIs or tile CDNs), guarded by a test that scans built pages for
@@ -127,10 +110,17 @@ the lines that pass.
 
 - [ ] **T-15. Merge gate deps.** `requirements-ci.txt` is pytest-only. Add
   `openpyxl`/`pandas` etc. only when a test needs them; keep it offline.
+- [ ] **T-17. Recheck assumptions against council documents.** `docs/ASSUMPTIONS.md`'s
+  `Council source` column names Edmonton council documents for A1, A11, A12, A13 and A15;
+  all were `not_acquired` on 2026-12-05. `civic-docs-index` queued them as `wanted` that
+  day (its `docs/WANTED.md`); the owner fetches them on the laptop. When each text arrives, re-test the row, update its status and `Last reviewed`.
+  A11's sources also feed T-2.
 
 ## Done
 
 Closed items moved out of `## Open work` live in **`docs/TODO_archive.md`** — one line each below, reasoning there.
+
+- [x] **T-13. Population 1997–2000.** — DONE 2026-12-05 · `docs/TODO_archive.md`
 
 - [x] **T-12. Inflation adjustment for the transfers timeline.** — DONE 2026-12-04 · `docs/TODO_archive.md`
 

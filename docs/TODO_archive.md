@@ -8,6 +8,26 @@ Items are verbatim as they were closed, newest-moved first in the order they app
 
 ---
 
+- [x] **T-13. Population 1997–2000.** — DONE 2026-12-05 · 17-10-0155 starts in 2001, so `per_capita_5yr` starts in 2005,
+  although FIR transfers go back to 1994. Look for an older StatCan CSD
+  estimate series. Otherwise, propose linking the 1996 census count to the 2001 estimate by
+  each member's 2001 estimate-to-census ratio. Until then, per-capita series start in 2001.
+  **Use each year's own boundaries** (decided 2026-10-03, audit Q1). The 2001 census adjusted six members'
+  1996 counts for boundary changes (Beaumont, Leduc, Leduc County, Parkland, Foothills,
+  Okotoks), so any back-extension inherits that choice.
+  - **2026-12-04 (S25):** no StatCan CSD estimates exist before 2001. Peter approved **method C**:
+    member share of its CD (census counts, geometric between 1996 and 2001) × the CD's July 1
+    estimate (17-10-0039, spliced to 0152 at 2001). Back-test 2006–16 beats the census-link method
+    (side level ±0.36% Edmonton, ±0.76% Calgary ring, vs −2.28%). Sources and scripts:
+    `/home/opc/research/alberta-regional-viz/t13_population_1997_2000_2026-12-04/`.
+  - **Open, Peter's call:** the original 1996 counts for the six members can't be fetched
+    (www12 403, no Wayback). Options: (1) build with those six member rows on 2001 boundaries,
+    flagged, plus an ASSUMPTIONS row that side totals are unaffected; (2) Peter saves the 1996
+    census CSD page from a browser; (3) side rows only for 1997–2000.
+  - **2026-12-05 (S27): built with option 1** (Peter). `src/backcast_population.py`; DECISIONS
+    row 2026-12-05; ASSUMPTIONS A19 (side totals) and A20 (back-test transfers to 1996–2001).
+    Chestermere and Rocky View flagged too (2001 map correction). `per_capita_5yr` now starts 2001.
+
 - [x] **T-12. Inflation adjustment for the transfers timeline.** `transfers_per_capita.csv` is
   in nominal dollars (Peter, 2026-10-02). That doesn't matter for comparing core and ring in
   the same year, but a 25-year line overstates growth. Decide on a deflator (Alberta CPI?)

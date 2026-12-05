@@ -337,6 +337,37 @@ value on that year's boundaries (below), and it is what the per-capita builds di
     intercensal years carry revisions between the two vintages, e.g. Calgary +667 in
     2001 with no annexation.
 - Replaces the inactive 17-10-0142 (2016 boundaries).
+- **1997–2000 are modelled, not estimated** (T-13, decided 2026-12-05; no StatCan
+  CSD estimates exist before 2001). `src/backcast_population.py` appends 84 rows;
+  `fetch_population.py` calls it before writing, so a re-fetch keeps them.
+  `population_asof` = the member's share of its census division, geometric
+  between the 1996 and 2001 census counts (census day is mid-May; the shares are
+  used as July 1 values, as in the back-test), × the division's July 1 estimate
+  (17-10-0039, ×17-10-0152/17-10-0039 at 2001 to splice). `population` adds
+  2001's gap between the two columns, which puts it on 2021 boundaries like every
+  other year (no annexation in `data/annexations.csv` took effect before 2002).
+  The splice ratio is 1.0016 in both divisions; it mixes the vintage revision with
+  any 2001→2021 change to the divisions' outer boundaries, which is unchecked. `estimate_status`
+  starts `modelled: CD share`; `release` is `17-10-0039 (archived); 2001 Census`.
+  - Inputs, committed: `data/census_2001_csd.csv` (per member: 2001 count, 1996
+    count on 2001 boundaries, the census's boundary-adjusted flag, census division;
+    plus CD 6 and CD 11 rows; from the 2001 census tables, Wayback copies) and
+    `data/cd_estimates.csv` (CD 6 and 11, 17-10-0039 for 1996–2001 and 17-10-0152
+    for 2001). CD 11's census count excludes incompletely enumerated reserves (†)
+    while its estimate does not, so Edmonton members' shares run high by the reserves'
+    part of the division (bounded at 2001 by the seam below; `docs/ASSUMPTIONS.md` A20).
+    Extraction script and sources: `research/alberta-regional-viz/t13_population_1997_2000_2026-12-04/`.
+  - **Six members' 1997–2000 rows are on 2001 boundaries**, not each year's:
+    the 2001 census adjusted their 1996 counts (Beaumont, Leduc, Leduc County,
+    Parkland, Foothills, Okotoks) and the originals are unreachable (www12 403).
+    Side totals rest on `docs/ASSUMPTIONS.md` A19.
+  - **Chestermere and Rocky View are flagged too**: the 2001 census counts the
+    442-person map correction in Rocky View, the estimates in Chestermere, so the
+    model's 2001 is 12.9% under the estimate for Chestermere and 1.3% over for Rocky View.
+  - Seam at 2001 (model run at 2001 against the estimate): every side within
+    0.34% and every unflagged member within 0.6% as built; the test's bars are
+    0.5% and 1% (`tests/test_backcast_population.py`).
+    The back-test on 2006–16 is in `docs/ASSUMPTIONS.md` A20.
 
 ### StatCan — CPI, table 18-10-0005-01 (fetched 2026-12-04): `src/fetch_cpi.py` → `data/processed/cpi_alberta.csv`
 Annual average CPI, not seasonally adjusted, release 2026-01-19 (StatCan Open
