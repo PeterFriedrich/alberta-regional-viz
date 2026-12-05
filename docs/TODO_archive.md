@@ -8,6 +8,12 @@ Items are verbatim as they were closed, newest-moved first in the order they app
 
 ---
 
+- [x] **T-14. Phase 4 architecture pass: propose "no runtime third-party dependency"** — DONE 2026-12-05 · DECISIONS row 2026-12-05; guard `tests/test_no_runtime_deps.py`; SPEC §"Phase 4 runtime".
+  as a DECISIONS row — every file the browser needs is static in the repo (no
+  third-party APIs or tile CDNs), guarded by a test that scans built pages for
+  external URLs. Include the attribution line (OGL-Alberta, StatCan Open
+  Licence, and OSM if any OSM-derived layer is used). From the retired claude.ai spec.
+
 - [x] **T-13. Population 1997–2000.** — DONE 2026-12-05 · 17-10-0155 starts in 2001, so `per_capita_5yr` starts in 2005,
   although FIR transfers go back to 1994. Look for an older StatCan CSD
   estimate series. Otherwise, propose linking the 1996 census count to the 2001 estimate by
