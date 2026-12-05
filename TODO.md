@@ -56,7 +56,9 @@ the lines that pass.
   538/81 as amended by 1230/81. **O.C. 700/81** (1981-07-29) disapproves LAB Order 9241
   (1977), which the Municipal Affairs index lists as effective 1978-01-01. Don't build the
   1978 boundary from index rows. Still unchecked:
-  the 1979-03-22 filing date, the **1995 RPC dissolution** (no primary source; one source conflicts), the
+  the 1979-03-22 filing date, the exact day of the **1995 RPC dissolution** (the year is ✔: Bill 32
+  1995 s.95/new MGA s.703 winds the RPCs up, and the Planning Act is repealed 1995-09-01, first-reading
+  text; Hansard 1995-05-08 recalls "February 1 or March 1" 1995; the Minister's order for Edmonton is not found), the
   CSKA $397/capita, and the Police Funding Model figures. Primary sources: the
   Board Orders (open.alberta.ca has MGB 050/18) and the Orders in Council.
   **Fiscal figures from the same reports, also unchecked** (carried over from the
