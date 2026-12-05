@@ -39,10 +39,16 @@ the lines that pass.
 - [ ] **T-2. Phase 3 gate: verify the brief's history from primary sources before any
   of it reaches an output.** The research reports cite by
   name, with no URLs. Checked 2026-09-26 against Wikipedia only: 1979 LAB bid,
-  Order 14000, O.C. 538/81, 331.1 → 700.6 km², Nisku retained. Found wrong: the
-  Leduc annexation is 2019 / 8,260 ha, not 2017 / ~9,500 ha. 72→60% is now
-  sourced (UPE01548, 13 EMRB members). Still unchecked: LAB 14000 and O.C.
-  538/81 in primary documents, the 1981 10-year tax-base-loss reimbursement,
+  331.1 → 700.6 km², Nisku retained. Found wrong: the Leduc annexation is
+  2019 / 8,260 ha, not 2017 / ~9,500 ha. 72→60% is now sourced (UPE01548, 13 EMRB
+  members). **Checked 2026-12-05 against the primary documents**
+  (`research/alberta-regional-viz/t2_history_2026-12-05/notes.md`): LAB Order
+  14000 (signed 1980-11-14) annexed all of St. Albert and Strathcona west of
+  Hwy 21, including Sherwood Park and Refinery Row. The reports say it excluded them
+  (✘). Its hearing ran 105 days, not 106 (✘). O.C. 538/81 (1981-06-11, s.20.2 MGA,
+  effective 1982-01-01) left them out. Still unchecked: the 1979-03-22 filing
+  date, the 1981 10-year tax-base-loss reimbursement (not in the O.C.'s OCR text;
+  try Alberta Hansard, June 1981),
   the **1995 RPC dissolution** (no primary source; one source conflicts), the
   CSKA $397/capita, and the Police Funding Model figures. Primary sources: the
   Board Orders (open.alberta.ca has MGB 050/18) and the Orders in Council.

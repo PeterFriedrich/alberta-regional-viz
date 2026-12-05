@@ -73,9 +73,9 @@ name only. Spot-checks 2026-09-26 are marked ✔/✘; everything else is unverif
 
 **Thesis it proposes.** Edmonton's weak share of regional tax base is
 path-dependent: the 1979 bid to annex St. Albert and Strathcona County
-(Refinery Row) was approved by LAB Order 14000 and nullified by the Lougheed
-cabinet ✔; the 1982 annexation (O.C. 538/81) took mostly undeveloped land,
-331.1 → 700.6 km² ✔; the Regional Planning Commission dissolved in 1995; the
+(Refinery Row) was approved by LAB Order 14000 (1980-11-14) and replaced by
+the Lougheed cabinet's own order ✔ (primary documents, 2026-12-05); the 1982 annexation (O.C. 538/81, 1981-06-11)
+took mostly undeveloped land, 331.1 → 700.6 km² ✔; the Regional Planning Commission dissolved in 1995; the
 2019 Leduc County annexation left North Nisku industrial land with the county
 ✔; the EMRB was dissolved 2025-04-01. The claimed original contribution is
 fusing the annexation-fiscal literature with the urban-rural voting literature
@@ -88,6 +88,13 @@ join is ecological inference that must be flagged on the output itself.
   **2019-01-01**: 8,260 ha from Leduc County plus 7 ha of 50 Street road
   allowance from Beaumont (MGB Order 050/18 of 2018-10-03; O.C. 359/2018).
   The application was filed in 2017. Any boundary snapshot is dated 2019.
+- ✘ The 2026-09-18/19 reports say LAB Order 14000 "excluded St. Albert,
+  Sherwood Park, and eastern Strathcona industrial lands". The order itself
+  annexes St. Albert "in its entirety" and most of Strathcona west of Highway 21,
+  including Sherwood Park and Refinery Row. O.C. 538/81 (made under s.20.2 of
+  The Municipal Government Act, effective 1982-01-01) is the order that left them
+  out. Its hearing ran 105 days, not 106. Checked 2026-12-05 against both primary
+  documents (`t2_history_2026-12-05/` in the research folder).
 - The 72% → 60% non-residential share is cited as settled. This doc (Track B)
   already records that two published series don't reconcile; rebuild it from
   primary data before citing it (the brief's own Stage 4 step 9 does this).
@@ -204,7 +211,6 @@ excluding linear and M&E. Landing near 60% would pin the method both reports
 left unstated, and it would also be the pipeline's first acceptance check.
 
 **Still unverified (per the report):**
-- LAB Order 14000 and O.C. 538/81 against primary documents (Wikipedia only)
 - **The 1995 RPC dissolution date.** No primary source was found, and one weak
   source implies the commission was still operating in 1997–98.
 - CMA member lists (Wikipedia; confirm against StatCan)
