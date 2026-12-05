@@ -25,9 +25,10 @@ them on the timeline and map.
 - **Phase 2b source.** FIR Schedules C (revenue) and E (expenses) break out, per
   municipality, the functions *Police*, *Other Protective Services*, *Public
   Transit*, *Family and Community Support* and *Public Housing Operations*
-  (checked in the 2024 workbook only, 2026-09-30). Their line codes across
-  2003–2025 are unverified: build the per-year code dictionary `data/DATA.md`
-  already requires before concatenating. Net-of-own-revenue vs gross spending is
+  (checked in the 2024 workbook only, 2026-09-30). The four built functions' codes
+  carry the same line name in every year 1994–2025, on Schedules C/C Operating
+  and E (`tests/test_build_spending.py::test_function_codes_carry_one_line_name_in_every_year`,
+  2026-12-05). Net-of-own-revenue vs gross spending is
   a Phase 2b spec decision.
 - **Shelter** has no FIR line. FCSS + public housing is the nearest proxy, and
   a chart must say so.
