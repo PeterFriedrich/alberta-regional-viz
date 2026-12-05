@@ -55,20 +55,22 @@ the lines that pass.
   III: annexed farm buildings are assessed as rural farm buildings for 1982-86. The 1982 boundary is
   538/81 as amended by 1230/81. **O.C. 700/81** (1981-07-29) disapproves LAB Order 9241
   (1977), which the Municipal Affairs index lists as effective 1978-01-01. Don't build the
-  1978 boundary from index rows. Still unchecked:
-  the 1979-03-22 filing date, the exact day of the **1995 RPC dissolution** (the year is ✔: Bill 32
-  1995 s.95/new MGA s.703 winds the RPCs up, and the Planning Act is repealed 1995-09-01, first-reading
-  text; Hansard 1995-05-08 recalls "February 1 or March 1" 1995; the Minister's order for Edmonton is not found), the
-  CSKA $397/capita, and the Police Funding Model figures. Primary sources: the
-  Board Orders (open.alberta.ca has MGB 050/18) and the Orders in Council.
-  **Fiscal figures from the same reports, also unchecked** (carried over from the
-  retired claude.ai spec, 2026-10-01). Check any of these before a chart or
-  caption quotes it: the police municipal cost share (one report: 10% → 30% from
-  2020, effectively 19% on 2018 costs, reset to 22% for 2026-27; another: "rose to
-  30% in 2024"); the LGFF opening envelope ($722M vs $724.2M) and the 2026
-  ($800M) / 2027 ($895.3M) envelopes; Calgary's $1.05B downloaded costs and
-  $145M 2027 gap (EC2026-0284); the Paquette ledger (about $718M, mostly not
-  reconciling to FCS02218; only the 32% non-resident road-use share corroborated).
+  1978 boundary from index rows. **Fiscal figures checked 2026-12-05 (S31)**
+  (`research/alberta-regional-viz/t2_fiscal_2026-12-05/notes.md`): CSKA $397/capita ◐ (an
+  average of **gross** spending 2010–2020, PDF p. 79; net is $316, so not "fully
+  self-funded"); police share ✔ (GoA release 2025-12-18: up to 30% under the 2020 model,
+  effectively 19% on 2018 costs, 22% from 2026-27; AR 7/2020 as amended by 301/2025: 22/24/26/28/30%
+  through 2030-31); LGFF ✔ (2024 $724.2M paid = $722M + a one-time $2.2M top-up; 2026 $800M,
+  2027 $895.3M; the 2026 Calgary+Edmonton split is $423M on the program page and $427M in the
+  fact sheet); Calgary EC2026-0284 Attachment 2 ✔ ($1.05B 2016–2026, $145M for 2027; a second,
+  different $145M on p. 4 is financing costs). Still unchecked: the 1979-03-22 filing date (the
+  LAB report gives only the brief's date, 1979-03-20); the exact day of the **1995 RPC
+  dissolution** (the year is ✔: Bill 32 1995 s.95/new MGA s.703, Planning Act repealed
+  1995-09-01, first-reading text; Hansard 1995-05-08 recalls "February 1 or March 1" 1995; the
+  Minister's order for Edmonton is not found); the police share's 2020 start (10%, from an RMA
+  resolution only; the 2020 text of AR 7/2020 not read); the "≈6% tax increase" quote; and the
+  Paquette ledger (about $718M, mostly not reconciling to FCS02218; only the 32% non-resident
+  road-use share corroborated; needs FCS02218 via `civic-docs-index`).
 
 - [ ] **T-3. Pick an audit** from `docs/AUDIT_LEDGER.md` §"Never audited".
   Candidates #3, #4, #6 and #7 ran on 2026-09-28 (`docs/FINDINGS_quick_audits_2026-09-28.md`).
