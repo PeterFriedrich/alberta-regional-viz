@@ -8,6 +8,19 @@ Items are verbatim as they were closed, newest-moved first in the order they app
 
 ---
 
+- [x] **T-9. Caption the NR+linear rise across the 2007–2009 gap.** — DONE 2026-12-05 · caption in `notebooks/01_first_look.py` §1, wording in SPEC §"Chart text"; re-measured 2006 → 2010: +4.0 pp vs +1.0 on nr, 1.2 pp if linear had grown like market value. The 2007–2009 years have been FIR-filled since 2026-10-19, so there is no gap left, only the rise. Edmonton's `nr_linear`
+  share is 67.2% for taxation year 2006 and 71.1% for 2010, while `nr` barely moves
+  (75.3% → 76.2%). Market NR more than doubled in those years, while regulated linear
+  grew about 25%, and linear is a larger share of the ring's base. It is a
+  composition effect, not a data break, but a chart spanning the gap reads as a jump.
+  This belongs to the Phase 4 chart text.
+
+- [x] **T-16. Caption the region definition on every share chart.** — DONE 2026-12-05 · Calgary CMA caption in `notebooks/01_first_look.py` §1 (re-measured: 1.5–2.4 pp, fall 12.1 vs 12.9), wording in SPEC §"Chart text". Besides "2025 board membership
+  applied to all years": Calgary's StatCan CMA, which leaves out Foothills County, Okotoks and
+  High River, would put the core's `nr` share 1.5–2.4 pp higher in every year with about the same
+  fall (`docs/FINDINGS_headline_share_2026-11-13.md` §"Follow-up 2026-12-04: the CMA variant").
+  Phase 4 chart text, with T-9.
+
 - [x] **T-14. Phase 4 architecture pass: propose "no runtime third-party dependency"** — DONE 2026-12-05 · DECISIONS row 2026-12-05; guard `tests/test_no_runtime_deps.py`; SPEC §"Phase 4 runtime".
   as a DECISIONS row — every file the browser needs is static in the repo (no
   third-party APIs or tile CDNs), guarded by a test that scans built pages for

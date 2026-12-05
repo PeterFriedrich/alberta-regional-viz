@@ -450,6 +450,27 @@ Phase 4 app reuses the same text.
   Sturgeon carry most of Edmonton's fall on that basis (about 95% from 1999).
 - **Not built:** a series "excluding the Heartland members" (it moves the `nr`
   fall by 3.5%).
+- **Any `nr_linear` chart of Edmonton that spans 2006–2010** says the rise there
+  is a change in mix (TODO T-9; figures computed in `notebooks/01_first_look.py` §1,
+  2006 → 2010, the PDF years either side of the FIR fill):
+  > nr + linear, Edmonton: the core's share rose 4.0 pp from 2006 to 2010, against
+  > 1.0 pp on nr. Market non-residential value roughly doubled on both sides while
+  > regulated linear property grew 21%, and linear is 38% of the ring's base on
+  > this basis against 8% of the core's. Had linear grown like market value, the
+  > rise would have been 1.2 pp: a change in mix, not a data break.
+
+  The counterfactual grows each side's linear at that side's market-NR rate. The
+  notebook asserts it keeps under half the rise, so the claim fails loudly if the
+  data stops supporting it.
+- **Any chart of Calgary's share level** names the CMA difference (TODO T-16;
+  `docs/FINDINGS_headline_share_2026-11-13.md` §"Follow-up 2026-12-04: the CMA
+  variant"; figures computed in the same cell):
+  > Calgary's StatCan CMA leaves out Foothills County, Okotoks and High River. On
+  > that definition the core's nr share sits 1.5–2.4 pp higher in every year, with
+  > about the same fall (12.1 pp against 12.9, 1999–2025).
+
+  Edmonton's charts carry only "2025 board membership applied to all years": its
+  CMA was not measured.
 
 ## Phase 1b (built 2026-09-28)
 
