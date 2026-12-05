@@ -1,10 +1,11 @@
 """Total provincial transfers per capita, per member and for each region's core
-and ring, 2001 onward.
+and ring, 1997 onward (population for 1997–2000 is modelled, T-13).
 
 Decision 9 as amended 2026-10-01: transfers = FIR 01910+01920 through 2022 and
 01912+01922 from 2023, summed into one total, in nominal dollars. Population =
 `population_asof`, StatCan 17-10-0155 on each year's boundaries (decision
-2026-10-02, audit Q1), which starts in 2001. Absorbed
+2026-10-02, audit Q1), which starts in 2001; 1997–2000 come from
+src/backcast_population.py and the row's basis_note says so. Absorbed
 municipalities' FIR rows are already filed under their member (decision 8).
 The ring's per-capita value is its total transfers over its total population,
 not a mean of members' rates. The 5-year value is five years' transfers over
@@ -23,6 +24,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from jsonlog import event, get_logger  # noqa: E402
+from backcast_population import note as population_note  # noqa: E402
 from parse_fir import TRANSFERS_NEW, TRANSFERS_OLD  # noqa: E402
 
 log = get_logger("build_transfers")
@@ -60,6 +62,7 @@ def member_transfers(fir_rows) -> tuple[dict, dict]:
 def build(fir_rows, pop_rows) -> list[dict]:
     transfers, negative = member_transfers(fir_rows)
     pop = {(int(r["year"]), r["muni_id"]): int(r["population_asof"]) for r in pop_rows}
+    status = {(int(r["year"]), r["muni_id"]): r["estimate_status"] for r in pop_rows}
     info = {r["muni_id"]: (r["region"], r["role"]) for r in pop_rows}
     missing = sorted(k for k in pop if k not in transfers)
     if missing:
@@ -84,8 +87,9 @@ def build(fir_rows, pop_rows) -> list[dict]:
             out.append({"region": region, "level": level, "unit": unit, "role": role, "year": y,
                         "transfers": round(t[y]), "population": p[y],
                         "per_capita": round(t[y] / p[y], 2), "per_capita_5yr": five,
-                        "basis_note": BASIS_NOTE + (f"; negative line kept as printed: {', '.join(neg)}"
-                                                    if neg else "")})
+                        "basis_note": BASIS_NOTE
+                        + population_note({m: status[(y, m)] for m in munis})
+                        + (f"; negative line kept as printed: {', '.join(neg)}" if neg else "")})
     return out
 
 

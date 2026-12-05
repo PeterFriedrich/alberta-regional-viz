@@ -1,6 +1,6 @@
 """Gross operating cost per capita by function (police, transit, FCSS, public
 housing), and the same net of the function's user charges, per member and for
-each region's core and ring, 2001 onward.
+each region's core and ring, 1997 onward (population for 1997–2000 is modelled, T-13).
 
 Phase 2b basis (SPEC_phase1.md, decided 2026-10-02): gross = Schedule C
 operating expenditure through 2008, and Schedule C accrual expense minus
@@ -15,7 +15,8 @@ housing about -25%; SPEC_phase1.md §"The 2009 accrual switch, measured"), so
 there are no housing rows before 2009. Police, transit and FCSS move by at
 most 3% at the switch and run through it.
 Population = `population_asof`: StatCan 17-10-0155 on each year's boundaries
-(audit Q1), matching the FIR dollars. Absorbed municipalities' FIR rows are already
+(audit Q1), matching the FIR dollars; 1997–2000 from src/backcast_population.py,
+named in the row's basis_note. Absorbed municipalities' FIR rows are already
 filed under their member (decision 8). A side's per-capita value is its total
 over its total population, not a mean of members' rates.
 
@@ -43,6 +44,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from jsonlog import event, get_logger  # noqa: E402
+from backcast_population import note as population_note  # noqa: E402
 from parse_fir import ACCRUAL  # noqa: E402
 
 log = get_logger("build_spending")
@@ -118,6 +120,7 @@ def police_excluded(year: int, muni: str) -> bool:
 def build(fir_rows, pop_rows) -> list[dict]:
     gross, charges = member_spending(fir_rows)
     pop = {(int(r["year"]), r["muni_id"]): int(r["population_asof"]) for r in pop_rows}
+    status = {(int(r["year"]), r["muni_id"]): r["estimate_status"] for r in pop_rows}
     info = {r["muni_id"]: (r["region"], r["role"]) for r in pop_rows}
     missing = sorted((y, m) for y, m in pop if (y, m, "police") not in gross)
     if missing:
@@ -149,7 +152,8 @@ def build(fir_rows, pop_rows) -> list[dict]:
                             "gross_per_capita": round(g / p, 2) if p else "",
                             "net_per_capita": round((g - uc) / p, 2) if p else "",
                             "excluded": "|".join(left_out),
-                            "basis_note": BASIS_NOTE + negative_note(y, kept, fn, gross)
+                            "basis_note": BASIS_NOTE + population_note({m: status[(y, m)] for m in kept})
+                            + negative_note(y, kept, fn, gross)
                             + "".join(f"; {ONE_OFF[(y, m, fn)]}" for m in kept if (y, m, fn) in ONE_OFF)})
     return out
 
