@@ -46,10 +46,13 @@ the lines that pass.
   14000 (signed 1980-11-14) annexed all of St. Albert and Strathcona west of
   Hwy 21, including Sherwood Park and Refinery Row. The reports say it excluded them
   (✘). Its hearing ran 105 days, not 106 (✘). O.C. 538/81 (1981-06-11, s.20.2 MGA,
-  effective 1982-01-01) left them out. Still unchecked: the 1979-03-22 filing
-  date, the 1981 10-year tax-base-loss reimbursement (not in the O.C.'s OCR text;
-  try Alberta Hansard, June 1981),
-  the **1995 RPC dissolution** (no primary source; one source conflicts), the
+  effective 1982-01-01) left them out. The 10-year reimbursement is confirmed:
+  *Public Accounts 1982-83* Vol. 2 p. 26.12 (O.C. 680/82, $4.72M) pays "1982 Edmonton
+  annexation transition grants" to Sturgeon, Strathcona and Parkland, after "the
+  decision to compress the payment from ten years to five years". The Municipal
+  Affairs boundary index lists a second Edmonton order, **O.C. 1230/81**, also
+  effective 1982-01-01; read it before drawing the 1982 boundary. Still unchecked:
+  the 1979-03-22 filing date, the **1995 RPC dissolution** (no primary source; one source conflicts), the
   CSKA $397/capita, and the Police Funding Model figures. Primary sources: the
   Board Orders (open.alberta.ca has MGB 050/18) and the Orders in Council.
   **Fiscal figures from the same reports, also unchecked** (carried over from the
