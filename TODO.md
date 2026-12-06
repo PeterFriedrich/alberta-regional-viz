@@ -27,7 +27,7 @@ the lines that pass.
 
 ### Waiting on the owner
 
-- [ ] **Owner runs:** `press Sync in the claude.ai Project for data/DATA.md, docs/BRIEF.md, docs/SCOPE_candidates.md, docs/SPEC_phase1.md` — #49, #52, #53, the Chestermere PR, #70, the T-7, T-5, T-12, T-13, T-14, T-9/T-16 and Phase 4 renderer PRs changed them, and the web side can't tell its copies are stale · confirm: the Project's file list shows each path's update time after 2026-12-05 · low (before the next Claude web chat) · since 2026-11-26
+- [ ] **Owner runs:** `press Sync in the claude.ai Project for data/DATA.md, docs/BRIEF.md, docs/SCOPE_candidates.md, docs/SPEC_phase1.md` — #49, #52, #53, the Chestermere PR, #70, the T-7, T-5, T-12, T-13, T-14, T-9/T-16, Phase 4 renderer and Phase 3 spec PRs changed them, and the web side can't tell its copies are stale · confirm: the Project's file list shows each path's update time after 2026-12-05 · low (before the next Claude web chat) · since 2026-11-26
 
 ### Backlog
 
@@ -77,6 +77,13 @@ the lines that pass.
   all were `not_acquired` on 2026-12-05. `civic-docs-index` queued them as `wanted` that
   day (its `docs/WANTED.md`); the owner fetches them on the laptop. When each text arrives, re-test the row, update its status and `Last reviewed`.
   A15 re-tested 2026-12-06 against FCS00406's report (130904): holds; Beaumont and the OIC's Discovery Lands added to its evidence.
+
+- [ ] **T-19. Phase 3 build: boundaries and events** (`docs/SPEC_phase1.md` §"Phase 3",
+  decided 2026-12-06). Guards first, then `src/fetch_boundaries.py`, `src/build_boundaries.py`
+  and `data/events.csv`. Before committing any city geometry, read and quote the two cities'
+  terms of use (both portals render them in JavaScript; not readable from the box). Explain
+  the 782.1 vs 773.15 km² Edmonton gap. Amend the two 2026-12-06 Phase 3 DECISIONS rows to
+  cite the guards.
 
 ## Done
 
