@@ -12,7 +12,7 @@ they get their own specs.
 | **1** | Region membership table plus a yearly core-vs-ring non-residential assessment share for Edmonton and Calgary, from the equalized assessment reports | This is the backbone metric of the timeline, and it is checkable against the City's own figure |
 | 2 | FIR total provincial transfers and StatCan population, per capita | Decision 9, as amended 2026-10-01. Needs the FIR fetch copied from the Edmonton repo (decision 5) |
 | 2b | FIR spending by function, per capita, core vs ring: Police, Public Transit, Family and Community Support + Public Housing Operations | The "what each side carries" half of the backbone. Same FIR fetch and population as Phase 2 |
-| 3 | Boundary snapshots (AltaLIS 2014+; the 1982 boundary from ATS legal descriptions) and a curated events table | The map layer of the timeline. The history must be verified first (TODO) |
+| 3 | Member polygons for each year, 1997–2025 (core-vs-ring line exact each year, lines inside the ring as of 2025), Edmonton snapshots for 1980 and 1982, and a curated events table (§"Phase 3", decided 2026-12-06) | The map layer of the timeline. The history was verified first (T-2, done 2026-12-05) |
 | 4 | The static map app: timeline with playhead, plus the Edmonton ⇄ Calgary split-screen snapshot | Decision 3. Needs its own architecture pass |
 
 ### The backbone (locked 2026-09-30)
@@ -618,6 +618,95 @@ What happens to the region's pooled non-residential rate if every member keeps i
   2020 window), and Rocky View's 2023–2025 rise is still unchecked (TODO).
 - **Not projected:** residential. Core and ring rates are close, so the region's
   rate moves ≤ 0.05 mills to 2035 in every window.
+
+## Phase 3: boundaries and events (decided 2026-12-06)
+
+The map layer of the timeline: a polygon for every member in every year, and a
+table of dated events to annotate the playhead. Phase 4 draws both.
+
+### Boundary basis: the core-vs-ring line is exact every year
+
+The equalized assessment is on each year's own boundaries (§"Population
+basis"), so the map follows it where it matters: **the core-vs-ring line is
+each year's real line; lines between two ring members are as of 2025.**
+
+- **Core, year T** = the core's 2025 polygon minus every piece it annexed after T.
+- **Ring member, year T** = its 2025 polygon plus every piece it lost to the core
+  after T.
+- Boundaries between two ring members (Beaumont from Leduc County in 2017, say)
+  don't change either side's total, so they stay at 2025's. The map's caption
+  says so: geometry states its basis like any number.
+- Area math is in EPSG:3400; the browser gets EPSG:4326 (GeoJSON).
+- **Rejected:** each year's real boundaries for every member (StatCan's
+  boundary files are 403 to this box, and AltaLIS's archived snapshots start
+  in 2014); the 2025 polygons for every year (puts the 2019 Leduc land inside
+  Edmonton for 1997–2018, against the assessment's basis).
+
+### Sources (checked 2026-12-06)
+
+- **2025 polygons, all 21 members:** Government of Alberta map service
+  `geospatial.alberta.ca/titan/rest/services/boundaries/` (OGL-Alberta, served
+  in EPSG:3400). Cities are `municipal_communities_public` layer 5 and towns
+  layer 3; Strathcona County is `municipal_boundary_public` layer 1
+  (Specialized Municipality); counties are layer 3. Every member matches by its
+  `regions.csv` `fir_code` to exactly one polygon (the `*_CODE` attribute).
+- **Core annexation pieces:** each city's own history layer.
+  - Edmonton, `data.edmonton.ca` c2wd-nyfn "Boundary (Annexation) History": 36
+    dated polygons since 1892, including 1982 (359.23 km²), 2018-06-18 from
+    Sturgeon County (0.16 km²; moved no people, so absent from
+    `annexations.csv`) and 2019-01-01 from Leduc County (83.1 km²). It has no
+    1978 row, consistent with O.C. 700/81 disapproving LAB Order 9241.
+  - Calgary, `data.calgary.ca` g9nd-fuwf "Historic City Annexation": 62
+    polygons, with `year_annexed` and `year_withdrawn` (annexations in 2005,
+    2007, 2011 and 2023 inside the data years; withdrawals in 1993, 2011, 2023).
+  - These replace building the 1982 polygon from the Board Orders' legal
+    descriptions (the plan until 2026-12-06). The Orders become the check.
+- **To check in the build, not yet done:**
+  - Edmonton's GoA polygon is 782.1 km² (the service's area); the city layer's
+    listed areas sum to 773.15 km² through 2019, with three "Separation" rows
+    that a sum cannot net out. Measure the union instead, and explain the gap.
+  - The 1982 union against the 700.6 km² in the T-2 notes, and spot-checks
+    against Schedule B of O.C. 538/81 as amended by O.C. 1230/81.
+  - The city layers' terms of use. Both portals render them in JavaScript, so
+    they could not be read from the box. The licence and the attribution
+    sentence are quoted from the terms before any city geometry is committed;
+    they add a carve-out to `LICENSE` and a sentence to the page
+    (`tests/test_license.py`, `tests/test_no_runtime_deps.py`).
+  - Which member lost each Calgary annexation that `annexations.csv` lacks
+    (no people moved): from the Board Order, not from adjacency.
+
+### Outputs
+
+- `src/fetch_boundaries.py`: the GoA polygons for the 21 members and both city
+  layers into `data/raw/boundaries/`, with the retrieval date.
+- `src/build_boundaries.py`: one GeoJSON per region in `data/processed/`, one
+  feature per member and period: `member_id, side, valid_from, valid_to,
+  basis`. Periods cover 1997–2025, plus Edmonton snapshots for 1980 and 1982
+  (history only; no numbers attach to them). Simplified with shapely's
+  `coverage_simplify`, which keeps shared edges shared (no slivers between
+  neighbours). Adds `shapely` and `pyproj` to `requirements.txt`.
+- **Ring orientation:** d3-geo reads rings in the opposite winding to RFC 7946
+  and draws an RFC-wound polygon as the whole globe minus the polygon. The
+  build writes d3's order, and a test checks it.
+- `data/events.csv`, hand-built: `date, precision, region, kind, title, source`.
+  `precision` is `day`, `month` or `year`, and a date is quoted at the
+  precision its primary source gives (T-2): the annexation filing is `1979-03`
+  (month), the regional planning commission's dissolution `1995` (year).
+  `source` is a primary document. LAB Order 9241 is not an event (disapproved
+  by O.C. 700/81). Events are factual annotations, never claims about why
+  (2026-09-30 row).
+
+### Guards (written before the code they protect)
+
+- Every member has exactly one polygon in every year 1997–2025.
+- Core and ring overlap, and gaps between them, stay under a tolerance sized
+  from the real data before it is set.
+- Each piece a ring member gets back has its annexation polygon's area.
+- Every core annexation in `annexations.csv` has a polygon in its year, and
+  every annexation polygon names the member that lost it.
+- The 1982 Edmonton union against 700.6 km².
+- Ring orientation as d3 reads it.
+- `events.csv`: a source on every row, a valid precision, no Order 9241.
 
 ## Phase 4 runtime: no third-party dependency (decided 2026-12-05)
 

@@ -79,11 +79,13 @@ The Phase 1 pipeline (`src/fetch_equalized.py` → `parse_equalized.py` →
 - **2026-12-05** — **Licence: the `edmonton-tax-viz` split — code MIT, prose CC BY 4.0, data not ours to license** (Peter, 2026-12-05, TODO T-18). … Rejected: one licence over everything (MIT says nothing useful about analysis, and the data is not ours to grant).
 - **2026-12-06** — **Map first: Phase 3 (boundaries and events) and then the map app come next; no charts-only site is built first** (Peter, 2026-12-06). … Rejected: a charts-only site before the map.
 - **2026-12-06** — **The v1 map app draws SVG with one vendored library, d3 7.9.2** (Peter, 2026-12-06). … Rejected: `edmonton-tax-viz`'s MapLibre 4.7.1 + deck.gl stack, `edmonton-civic-map`'s MapLibre 6 native layers, the compare plugin (last release 2021), Observable Plot.
+- **2026-12-06** — **Phase 3 boundaries: the core-vs-ring line is each year's real line; lines inside the ring are as of 2025; the cities' own annexation layers supply the history** (Peter, 2026-12-06). … Rejected: real yearly boundaries for every member (StatCan files 403 here, AltaLIS archives start 2014); 2025 polygons for all years (the 2019 Leduc land inside Edmonton before 2019).
+- **2026-12-06** — **The events table quotes each date at the precision its primary source gives, in a `precision` column** (Peter, 2026-12-06). … Rejected: day precision from secondary sources.
 
 ## Open work
 
 **Waiting on the owner**
-- **Owner runs:** `press Sync in the claude.ai Project for data/DATA.md, docs/BRIEF.md, docs/SCOPE_candidates.md, docs/SPEC_phase1.md` — #49, #52, #53, the Chestermere PR, #70, the T-7, T-5, T-12, T-13, T-14, T-9/T-16 and Phase 4 renderer PRs changed them, and the web side can't …
+- **Owner runs:** `press Sync in the claude.ai Project for data/DATA.md, docs/BRIEF.md, docs/SCOPE_candidates.md, docs/SPEC_phase1.md` — #49, #52, #53, the Chestermere PR, #70, the T-7, T-5, T-12, T-13, T-14, T-9/T-16, Phase 4 renderer and Phase 3 spec PRs changed them, and the …
 
 **Backlog**
 - **T-1. Re-verify every live figure in `docs/SPIKE_regional_lens.md` and `docs/SCOPE_candidates.md` before building on it.** Both are dated 2026-07; the St. Albert service names embed the year and will have rolled; Strathcona publishes a new snapshot yearly. Record retrieval …
@@ -94,6 +96,7 @@ The Phase 1 pipeline (`src/fetch_equalized.py` → `parse_equalized.py` →
 - **T-11. Track A — Strathcona multi-unit dedup rule.** Whole-building value is repeated per unit on some complexes and not others; naive sum $116.8 B, strict dedup $21.3 B (slightly under). A build-time data task, independent of licensing — and a `DATA_ISSUES.md` row whether or …
 - **T-15. Merge gate deps.** `requirements-ci.txt` is pytest-only. Add `openpyxl`/`pandas` etc. only when a test needs them; keep it offline.
 - **T-17. Recheck assumptions against council documents.** `docs/ASSUMPTIONS.md`'s `Council source` column names Edmonton council documents for A1, A11, A12, A13 and A15; all were `not_acquired` on 2026-12-05. `civic-docs-index` queued them as `wanted` that day (its …
+- **T-19. Phase 3 build: boundaries and events** (`docs/SPEC_phase1.md` §"Phase 3", decided 2026-12-06). Guards first, then `src/fetch_boundaries.py`, `src/build_boundaries.py` and `data/events.csv`. Before committing any city geometry, read and quote the two cities' terms of use …
 
 ## Known upstream data defects
 
