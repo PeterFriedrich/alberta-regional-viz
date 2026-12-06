@@ -583,11 +583,17 @@ weight_basis, n_codes, basis_note`. Levels: `member` (the member's own FIR code)
   year's median, with 13 member-years held as explained K(1) artefacts; the output
   reproduces from `fir_long.csv`; the weight switch; the Calgary 2001 residual
   (`tests/test_build_tax_rates.py`).
-- **Leduc-annexed parcels (A15):** land Edmonton annexed from Leduc County in 2019 is
-  taxed at the lower of the two municipalities' rates for 50 years (City reports
-  FCS00021rev, FCS00406). The core rate is applied to the whole core base anyway:
+- **Leduc-annexed parcels (A15):** land Edmonton annexed from Leduc County and the Town
+  of Beaumont in 2019 is taxed at the lower of Leduc County's and Edmonton's rates for
+  50 years, unless the owner subdivides, redistricts, connects to City water or sewer,
+  or gets a permit for certain uses (City reports FCS00021rev, FCS00406; OIC 359/2018
+  ss. 4–5, OCR text). The core rate is applied to the whole core base anyway:
   Leduc County's NR base shows no drop at the annexation (5.37B → 5.47B, 2018 → 2019),
   so the annexed NR base is at most ~0.2B, which moves the core rate by ≤ 0.08 mills.
+  Beaumont's NR base (under 0.2B) also grew that year. The OIC's "Discovery Lands" pay
+  Leduc County's rate outright to 2043, which is the same thing here: Leduc County's
+  NR rate is below Edmonton's in every year 2018–2026 (`tax_rates.csv`). Re-tested
+  2026-12-06 against FCS00406's text (T-17).
 - **Not in this phase:** a forecast of the pooled rate (the scenario below holds rates), and any revenue-sharing
   agreement that a pooled rate would misstate (annexation compensation, ICFs).
 

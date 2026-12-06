@@ -76,7 +76,7 @@ the lines that pass.
   `Council source` column names Edmonton council documents for A1, A11, A12, A13 and A15;
   all were `not_acquired` on 2026-12-05. `civic-docs-index` queued them as `wanted` that
   day (its `docs/WANTED.md`); the owner fetches them on the laptop. When each text arrives, re-test the row, update its status and `Last reviewed`.
-  Arrived since: FCS00406's report (130904, A15) has text as of 2026-12-05; re-test A15 against it.
+  A15 re-tested 2026-12-06 against FCS00406's report (130904): holds; Beaumont and the OIC's Discovery Lands added to its evidence.
 
 ## Done
 
