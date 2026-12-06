@@ -398,6 +398,58 @@ Licence). Decision 2026-12-04 (TODO T-12). The output is committed, 32 rows, 199
 - **Quirk (defect, `docs/DATA_ISSUES.md`):** a CSD that absorbed municipalities carries the **sum** of their mill rates for the years before the merger: Leduc County + New Sarepta to 2010, Parkland + Entwistle + Wabamun to 2020 (e.g. Parkland 1998: 8.353 + 33.152 + 12.000 = 53.505).
 - **Has 2001,** which FIR lacks. Its 2001 values differ from its 2002 values for 20 of 21 members, so they are not the mislabelled 2002 file. Their source is unknown.
 
+### Boundaries, Phase 3 (fetched 2026-12-06): `src/fetch_boundaries.py` → `data/raw/boundaries/` (not committed)
+
+- **2025 member polygons:** Government of Alberta map service
+  `geospatial.alberta.ca/titan/rest/services/boundaries/`, OGL-Alberta, EPSG:3400.
+  Cities `municipal_communities_public` layer 5 (`CITY_CODE`), towns layer 3
+  (`TOWN_CODE`), Strathcona `municipal_boundary_public` layer 1 (`SPMUN_CODE`),
+  counties layer 3 (`MD_CODE`). Each `regions.csv` `fir_code` matches one polygon
+  (guarded by `tests/test_fetch_boundaries.py`).
+- **County polygons have no holes.** A county's polygon encloses every town,
+  village, summer village and First Nations reserve inside it: Airdrie, Chestermere,
+  Cochrane and Tsuut'ina 145 (296 km²) inside Rocky View; Spruce Grove, Stony Plain,
+  Enoch 135 and Paul's Wabamun 133A/B inside Parkland; Alexander 134 inside Sturgeon.
+  The fetch also pulls those layers (cities, towns, villages, summer villages,
+  `federal_indian_reserve` layer 0) within the counties' bounding box, for the build
+  to subtract. Hamlets, urban service areas (Sherwood Park) and the "Settlement"
+  layer (the historic river-lot surveys) belong to their county and are not
+  subtracted.
+- **Edmonton annexation history:** `data.edmonton.ca` c2wd-nyfn (Socrata;
+  `annex_date`, `annex_id`, `annex_description`, `area_km2`), Open Government
+  Licence – City of Edmonton v1.0. 36 rows since 1892; no pieces overlap; the three
+  "Separation" rows (9A, 10B, 10C) lie inside the city when they take effect, and
+  row 19 (1959) re-annexes them. Replayed in date order (add annexations, subtract
+  separations) the union is 768.67 km², against 782.06 for the GoA polygon:
+  **the layer leaves out the North Saskatchewan River bed** (one 12.56 km² strip,
+  about 200 m wide and 63 km long, which splits the union into separate pieces),
+  plus 12 interior holes (0.94 km²) and edge slivers. The listed `area_km2` net of
+  separations is 769.55 km²; the earlier 773.15 counted the separations as gains.
+  1982 union 685.51 km² (river excluded) vs 700.6 in T-2's notes.
+- **Calgary annexation history:** `data.calgary.ca` g9nd-fuwf (`year_annexed`,
+  `year_withdrawn`, `description` naming the Order), Open Government Licence – City
+  of Calgary v2.1; dataset attribution "The City of Calgary". 62 rows; withdrawals
+  are separate rows with no `year_annexed`. Replayed by year (annexations, then
+  withdrawals) the union is 851.34 km² vs the GoA's 851.37; no river gap. The GoA
+  polygon's 4 holes (-114.15, 50.97–51.00; 3.2 km²) are in the city layer too and
+  cover no member.
+- **Pieces inside the data years and who lost them** (shared edge with 2025
+  neighbours, measured): Edmonton 2018-06-18 Sturgeon 0.16 km²; 2019-01-01
+  83.0 km² from Leduc County **and Beaumont** (OIC 359/2018; its Schedule 1 does
+  not say which lands were Beaumont's, so the layer's single polygon cannot be
+  split). Calgary 2005 OIC 52/2005 22.86 km² (Foothills edge only) and OIC
+  486/2004 0.88 km² (Rocky View edge only), matching `annexations.csv`'s two 2005
+  rows; 2007 Board Order 333/2007, four parts, 102.3 km² (Rocky View); 2011 OIC
+  123/2011 +0.71 km² (Foothills edge only) and OIC 43/2011 −0.57 km² (inside
+  Foothills' 2025 polygon); 2023 OIC 364/2021 +4.28 km² (Rocky View edge only) and
+  OIC 210/2023 −0.025 km² (inside Rocky View's 2025 polygon). The 2011 and 2023
+  annexations moved no people, so `annexations.csv` lacks them; their losers are
+  NOT yet read from the Orders.
+- **Licences read 2026-12-06** through the Socrata stories API (both terms pages
+  render in JavaScript); copies in `research/alberta-regional-viz/terms-2026-12-06/`.
+  Default attribution statements: "Contains information licensed under the Open
+  Government Licence – City of Edmonton." and "… – City of Calgary."
+
 ### Candidate sources — UNVERIFIED, not yet used
 Carried over from the retired claude.ai spec (2026-10-01). None has been fetched
 or checked here; verify licence, URL and coverage before adding a full entry above.
