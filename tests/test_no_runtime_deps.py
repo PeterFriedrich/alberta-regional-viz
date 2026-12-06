@@ -13,8 +13,11 @@ to avoid. A new exemption is a decision, not a fix.
 
 Not scanned: `web/vendor/`. A vendored library's own requests are driven by the
 config the page passes it (scanned), but a library that phones home by default
-would get through, so the choice of library is the guard there (MapLibre, which
-has no telemetry; not Mapbox GL).
+would get through, so the choice of library is the guard there. Since
+2026-12-06 that choice is d3 (its `d3.min.js` holds no fetch URL, only XML
+namespaces and its header comment), and `test_vendored_scripts_are_the_chosen_library`
+makes it a check: any other script in `web/vendor/` is a new library, which is
+a decision (deck.gl, for one, loads loaders.gl workers from unpkg by default).
 
 `web/` does not exist yet (Phase 4). Until it does, the fixture tests are the
 proof the scanner fires; the real-tree tests skip and say why.
@@ -38,6 +41,11 @@ WEB = ROOT / "web"
 VENDOR = "vendor"
 
 SCANNED_SUFFIXES = {".html", ".htm", ".js", ".mjs", ".css", ".json", ".svg"}
+
+# The v1 renderer (decided 2026-12-06): d3, vendored with its version in the
+# file name. Fonts and other non-script files in vendor/ are not libraries.
+VENDOR_SCRIPT_SUFFIXES = {".js", ".mjs", ".cjs", ".wasm"}
+ALLOWED_VENDOR_SCRIPT = re.compile(r"^d3-\d+\.\d+\.\d+(?:\.min)?\.js$")
 
 # With a scheme, any host (`mapbox://styles/...` has no dot); without one, a
 # dotted host (`//cdn.example.com/x.js`), so a JS `// comment` is not a URL.
@@ -79,6 +87,20 @@ def scan(web: Path) -> dict[str, list[str]]:
         urls = external_urls(path.read_text(encoding="utf-8", errors="replace"))
         hits[str(rel)] = urls
     return hits
+
+
+def unapproved_vendor_scripts(web: Path) -> list[str]:
+    """Scripts under `web/vendor/` that are not the chosen library."""
+    vendor = web / VENDOR
+    if not vendor.is_dir():
+        return []
+    return [
+        str(path.relative_to(vendor))
+        for path in sorted(vendor.rglob("*"))
+        if path.is_file()
+        and path.suffix.lower() in VENDOR_SCRIPT_SUFFIXES
+        and not ALLOWED_VENDOR_SCRIPT.match(str(path.relative_to(vendor)))
+    ]
 
 
 def missing_attribution(page_html: str) -> list[str]:
@@ -151,6 +173,21 @@ def test_scanner_skips_vendor_and_non_page_files(tmp_path):
     assert scan(tmp_path) == {"app.js": []}
 
 
+def test_vendor_check_flags_any_library_but_versioned_d3(tmp_path):
+    vendor = tmp_path / VENDOR
+    (vendor / "fonts").mkdir(parents=True)
+    for name in ("d3-7.9.2.min.js", "d3-7.9.2.js", "d3-7.9.2.LICENSE.txt",
+                 "fonts/source-sans-3.woff2"):
+        (vendor / name).write_text("x")
+    assert unapproved_vendor_scripts(tmp_path) == []
+    for name in ("maplibre-gl-6.21.0.mjs", "deck.gl-9.4.2.min.js", "d3.min.js",
+                 "d3-geo-3.1.2.min.js", "lib/d3-7.9.2.min.js", "draco_decoder.wasm"):
+        (vendor / name).parent.mkdir(parents=True, exist_ok=True)
+        (vendor / name).write_text("x")
+        assert name in unapproved_vendor_scripts(tmp_path), f"{name} not flagged"
+        (vendor / name).unlink()
+
+
 def test_attribution_check_names_what_is_missing():
     full = (
         f"<footer><p>{OGL_ALBERTA}</p><p>{STATCAN[0]} Population estimates, "
@@ -191,3 +228,12 @@ def test_web_index_carries_the_licence_attributions():
     assert index.is_file(), "web/ exists but has no index.html"
     missing = missing_attribution(index.read_text(encoding="utf-8"))
     assert not missing, f"web/index.html is missing required attribution: {missing}"
+
+
+@needs_web
+def test_vendored_scripts_are_the_chosen_library():
+    bad = unapproved_vendor_scripts(WEB)
+    assert not bad, (
+        "web/vendor/ holds a script that is not d3 (a new library is a decision; "
+        f"docs/SPEC_phase1.md §'Phase 4 renderer'): {bad}"
+    )

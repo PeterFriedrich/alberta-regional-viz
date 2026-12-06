@@ -27,7 +27,7 @@ the lines that pass.
 
 ### Waiting on the owner
 
-- [ ] **Owner runs:** `press Sync in the claude.ai Project for data/DATA.md, docs/BRIEF.md, docs/SCOPE_candidates.md, docs/SPEC_phase1.md` — #49, #52, #53, the Chestermere PR, #70, the T-7, T-5, T-12, T-13, T-14 and T-9/T-16 PRs changed them, and the web side can't tell its copies are stale · confirm: the Project's file list shows each path's update time after 2026-12-05 · low (before the next Claude web chat) · since 2026-11-26
+- [ ] **Owner runs:** `press Sync in the claude.ai Project for data/DATA.md, docs/BRIEF.md, docs/SCOPE_candidates.md, docs/SPEC_phase1.md` — #49, #52, #53, the Chestermere PR, #70, the T-7, T-5, T-12, T-13, T-14, T-9/T-16 and Phase 4 renderer PRs changed them, and the web side can't tell its copies are stale · confirm: the Project's file list shows each path's update time after 2026-12-05 · low (before the next Claude web chat) · since 2026-11-26
 
 ### Backlog
 

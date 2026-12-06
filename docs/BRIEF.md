@@ -75,13 +75,15 @@ The Phase 1 pipeline (`src/fetch_equalized.py` → `parse_equalized.py` →
 - **2026-12-04** — **No StatCan CMA variant of the region; decision 8's fixed board membership is the only region** (Peter, 2026-12-04, TODO T-5). … Rejected: building the variant, which needs a sourced CSD list per CMA and the small towns the member file lacks, for a series that tells the same story.
 - **2026-12-04** — **Dollars are deflated with Alberta all-items CPI into 2025 dollars, at the chart stage; outputs stay nominal** (Peter, 2026-12-04, TODO T-12). … Rejected: a real-dollar column in each output (three schema changes for one factor); Canada CPI (the project is about Alberta prices); a municipal cost index (not searched for: CPI is the measure a …
 - **2026-12-05** — **Population for 1997–2000 is modelled: each member's share of its census division, geometric between the 1996 and 2001 census counts, times the division's July 1 estimate (17-10-0039, spliced to … Rejected: linking the 1996 count by each member's 2001 estimate-to-census ratio (back-test 2006–16: side level down to −2.28%, against ±0.76%), anchoring the 2001 share on the estimate (worse …
-- **2026-12-05** — **The map app loads nothing from a third party at runtime** (Peter, 2026-12-05, TODO T-14). … Rejected: MapLibre from a CDN (a version can change under us, and the CDN logs every visit) and a hosted basemap (keys, usage limits, visits sent to the tile host).
+- **2026-12-05** — AMENDED 2026-12-06 (the library is d3, not MapLibre; see that row). … Rejected: MapLibre from a CDN (a version can change under us, and the CDN logs every visit) and a hosted basemap (keys, usage limits, visits sent to the tile host).
 - **2026-12-05** — **Licence: the `edmonton-tax-viz` split — code MIT, prose CC BY 4.0, data not ours to license** (Peter, 2026-12-05, TODO T-18). … Rejected: one licence over everything (MIT says nothing useful about analysis, and the data is not ours to grant).
+- **2026-12-06** — **Map first: Phase 3 (boundaries and events) and then the map app come next; no charts-only site is built first** (Peter, 2026-12-06). … Rejected: a charts-only site before the map.
+- **2026-12-06** — **The v1 map app draws SVG with one vendored library, d3 7.9.2** (Peter, 2026-12-06). … Rejected: `edmonton-tax-viz`'s MapLibre 4.7.1 + deck.gl stack, `edmonton-civic-map`'s MapLibre 6 native layers, the compare plugin (last release 2021), Observable Plot.
 
 ## Open work
 
 **Waiting on the owner**
-- **Owner runs:** `press Sync in the claude.ai Project for data/DATA.md, docs/BRIEF.md, docs/SCOPE_candidates.md, docs/SPEC_phase1.md` — #49, #52, #53, the Chestermere PR, #70, the T-7, T-5, T-12, T-13, T-14 and T-9/T-16 PRs changed them, and the web side can't tell its copies are …
+- **Owner runs:** `press Sync in the claude.ai Project for data/DATA.md, docs/BRIEF.md, docs/SCOPE_candidates.md, docs/SPEC_phase1.md` — #49, #52, #53, the Chestermere PR, #70, the T-7, T-5, T-12, T-13, T-14, T-9/T-16 and Phase 4 renderer PRs changed them, and the web side can't …
 
 **Backlog**
 - **T-1. Re-verify every live figure in `docs/SPIKE_regional_lens.md` and `docs/SCOPE_candidates.md` before building on it.** Both are dated 2026-07; the St. Albert service names embed the year and will have rolled; Strathcona publishes a new snapshot yearly. Record retrieval …
