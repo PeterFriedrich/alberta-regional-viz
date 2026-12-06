@@ -636,8 +636,9 @@ basemap).
   it is OSM-derived it brings the OSM attribution with it.
 - **Vendored libraries are not scanned.** Their requests are driven by the
   config the page passes them, which is scanned. A library that phones home by
-  default would get through, so the library choice is the guard there: MapLibre
-  (no telemetry), not Mapbox GL.
+  default would get through, so the library choice is the guard there. Since
+  2026-12-06 that choice is d3 (§"Phase 4 renderer" below), and a test holds
+  `web/vendor/` to it.
 - **Attribution.** `web/index.html` carries two sentences, quoted from the
   licences (fetched 2026-12-05):
   - `Contains information licensed under the Open Government Licence – Alberta.`
@@ -664,6 +665,52 @@ basemap).
   and the real-tree tests skip until it does. If a build step later writes a
   separate output directory (`docs/WEB_CACHE_BUSTING.md`), scan that output
   too.
+
+## Phase 4 renderer: SVG with vendored d3 (decided 2026-12-06)
+
+**Map first.** Decision 3's output is the map app, and it comes next: Phase 3
+(boundary snapshots and the events table), then Phase 4. A charts-only site
+first is not built.
+
+**v1 draws SVG with d3**, one vendored file: `web/vendor/d3-7.9.2.min.js` (d3
+7.9.2 UMD, ISC, 281 KB, 92 KB gzipped). d3-geo draws the boundaries, hand-written
+d3 SVG draws the charts, and one playhead (the selected year) drives both.
+Edmonton ⇄ Calgary is two SVG panels built by hand, side by side on a wide
+screen and stacked on a phone. No WebGL, no deck.gl, no `maplibre-gl-compare`.
+MapLibre 6 (ESM) returns only with a later basemap. Hosting stays GitHub Pages.
+
+- **Why.** v1 has no basemap, and the map is about twenty municipal polygons a
+  year (13 EMRB + 8 CMRB members), which SVG draws without a WebGL library. The charts need a library
+  anyway, and d3 covers both, so the page ships one library, not three. The
+  checks behind this (npm registry and unpacked tarballs, 2026-12-06):
+  - d3 7.9.2's `d3.min.js` holds no fetch URL: only XML namespace URIs and its
+    `https://d3js.org` header comment. `d3.json` and friends fetch only what
+    the page passes them, and the page is scanned.
+  - deck.gl 9.4.2's `dist.min.js` (2.09 MB, 580 KB gzipped) defaults to loads
+    from third parties: loaders.gl workers from `unpkg.com`, Draco decoders from
+    `www.gstatic.com`. Keeping it would mean configuring each of those off.
+  - MapLibre 6.21.0 ships only ES modules (`maplibre-gl.mjs` 302 KB + worker
+    150 KB gzipped). Its bundles hold only link-style URLs, no fetch targets.
+  - `@maplibre/maplibre-gl-compare`'s only release is 0.5.0, from 2021.
+  - GitHub Pages answers Range requests (`206`, `accept-ranges: bytes`), so a
+    later PMTiles basemap can be served from Pages.
+- **Rejected:** `edmonton-tax-viz`'s MapLibre 4.7.1 + deck.gl 9.0.38 (WebGL and
+  two libraries to show about twenty polygons, and deck.gl's third-party defaults);
+  `edmonton-civic-map`'s MapLibre 6 native layers (needed only with a basemap);
+  the compare plugin (unmaintained since 2021); Observable Plot for the charts
+  (a second library beside d3).
+- **Guard:** `tests/test_no_runtime_deps.py::test_vendored_scripts_are_the_chosen_library`.
+  Any script in `web/vendor/` (`.js`, `.mjs`, `.cjs`, `.wasm`) other than
+  `d3-<version>.js` / `d3-<version>.min.js` fails, so a new library is a
+  decision, not a file drop. Fonts and licence files are not scripts and pass.
+  It skips until `web/` exists; the fixture test
+  `test_vendor_check_flags_any_library_but_versioned_d3` is the proof it fires.
+- **Licence:** d3 is ISC. Its notice goes with it in `web/vendor/`, and the
+  `LICENSE` carve-out for vendored libraries lands with the first vendored file
+  (2026-12-05 licence row).
+- **Source:** the stack re-check round of 2026-12-06 (prompt, reply and the
+  verification note are in the out-of-repo research folder,
+  `stack_check_2026-12-06/`).
 
 ## Out of scope for Phase 1
 
