@@ -67,7 +67,15 @@ declared now so the map app's data lands inside the carve-out.
     the Standard Geographical Classification) — Statistics Canada Open Licence
     https://www.statcan.gc.ca/en/reference/licence
 
-Both licences permit redistribution of derived works with attribution, which
+  - City of Edmonton annexation history (the map's Edmonton boundaries) —
+    Open Government Licence – City of Edmonton, version 1.0
+    https://data.edmonton.ca/stories/s/msh8-if28
+
+  - City of Calgary annexation history (the map's Calgary boundaries) —
+    Open Government Licence – City of Calgary, version 2.1
+    https://data.calgary.ca/d/Open-Data-Terms/u45n-7awa
+
+All four licences permit redistribution of derived works with attribution, which
 is why these files can be committed here at all. Per-file provenance,
 including which source each derives from, is in `data/DATA.md`.
 

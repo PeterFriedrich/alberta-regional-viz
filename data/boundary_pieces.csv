@@ -1,0 +1,10 @@
+region,layer_key,kind,effective,year,member,area_km2,basis,source
+edmonton,32,annex,2018-06-18,2018,sturgeon,0.161,layer,"c2wd-nyfn row 32 ""Annexation from Sturgeon County""; moved no people, so not in annexations.csv"
+edmonton,33,annex,2019-01-01,2019,leduc_county,83.004,order,"O.C. 359/2018 (eSCRIBE 9739) and annexations.csv; part was Beaumont's, which the Order's Schedule 1 does not map, so the whole piece goes to Leduc County (docs/ASSUMPTIONS.md A21)"
+calgary,Order In Council 52/2005 (Amendment 570/2005),annex,2005-01-01,2005,foothills,22.859,statcan,"annexations.csv (StatCan 92F0009X, 2005-01-01 Foothills to Calgary); Foothills is the only member on its edge"
+calgary,Order In Council 486/2004 (Amendment 169/2005),annex,2005-01-01,2005,rocky_view,0.883,statcan,"annexations.csv (StatCan 92F0009X, 2005-01-01 Rocky View to Calgary); Rocky View is the only member on its edge"
+calgary,Board Order 333/2007,annex,2007-01-01,2007,rocky_view,102.278,statcan,"annexations.csv (StatCan 92F0009X, 2007-01-01 Rocky View to Calgary); City of Calgary annexation property assessment page: OC 333-2007, previous municipality RVC"
+calgary,Order In Council 123/2011,annex,2011-01-01,2011,foothills,0.712,order,"MGB 018/11: effective 2011-01-01, separated from the M.D. of Foothills No. 31 and annexed to Calgary (71.6 ha)"
+calgary,"Withdrawn 2011, Order in Council 43/2011",withdraw,,2011,foothills,0.566,city_record,"City of Calgary Land Use Bylaw 1P2007 amendment 31P2011: ""Order in Council 43/2011 saw lands annexed to The MD of Foothills."""
+calgary,Order in Council 364/2021,annex,,2023,rocky_view,4.277,adjacency,"Order NOT read: Rocky View is the only member on its edge (docs/ASSUMPTIONS.md A22)"
+calgary,"Withdrawn 2023, Order in Council 210/2023",withdraw,,2023,rocky_view,0.025,adjacency,"Order NOT read: lies inside Rocky View's 2025 polygon (docs/ASSUMPTIONS.md A22)"

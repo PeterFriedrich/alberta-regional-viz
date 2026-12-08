@@ -63,6 +63,12 @@ XML_NAMESPACE = re.compile(r"(?i)^http://www\.w3\.org/\d{4}/")
 OGL_ALBERTA = (
     "Contains information licensed under the Open Government Licence – Alberta."
 )
+# The city licences' own attribution statements (read 2026-12-06; copies in
+# research/alberta-regional-viz/terms-2026-12-06/). The boundaries derive from both.
+OGL_CITIES = (
+    "Contains information licensed under the Open Government Licence – City of Edmonton.",
+    "Contains information licensed under the Open Government Licence – City of Calgary.",
+)
 STATCAN = (
     "Adapted from Statistics Canada,",
     "This does not constitute an endorsement by Statistics Canada of this product.",
@@ -108,7 +114,7 @@ def missing_attribution(page_html: str) -> list[str]:
     text = re.sub(r"(?is)<(script|style)\b.*?</\1>", " ", page_html)
     text = html.unescape(re.sub(r"<[^>]+>", " ", text))
     text = re.sub(r"\s+", " ", text)
-    return [s for s in (OGL_ALBERTA, *STATCAN) if s not in text]
+    return [s for s in (OGL_ALBERTA, *OGL_CITIES, *STATCAN) if s not in text]
 
 
 # --- fixtures: the scanner fires on every way a page loads from outside -------
@@ -190,7 +196,8 @@ def test_vendor_check_flags_any_library_but_versioned_d3(tmp_path):
 
 def test_attribution_check_names_what_is_missing():
     full = (
-        f"<footer><p>{OGL_ALBERTA}</p><p>{STATCAN[0]} Population estimates, "
+        f"<footer><p>{OGL_ALBERTA}</p><p>{OGL_CITIES[0]}</p><p>{OGL_CITIES[1]}</p>"
+        f"<p>{STATCAN[0]} Population estimates, "
         f"table 17-10-0155-01, 2025. {STATCAN[1]}</p></footer>"
     )
     assert missing_attribution(full) == []
@@ -200,6 +207,7 @@ def test_attribution_check_names_what_is_missing():
     ) == []
     assert missing_attribution(full.replace(OGL_ALBERTA, "")) == [OGL_ALBERTA]
     assert missing_attribution(full.replace(STATCAN[1], "")) == [STATCAN[1]]
+    assert missing_attribution(full.replace(OGL_CITIES[1], "")) == [OGL_CITIES[1]]
     # Text that only exists inside a script is not shown to the reader.
     assert missing_attribution(f"<script>'{OGL_ALBERTA}'</script>")[0] == OGL_ALBERTA
 

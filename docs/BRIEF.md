@@ -39,6 +39,9 @@ The Phase 1 pipeline (`src/fetch_equalized.py` → `parse_equalized.py` →
 - jupytext==1.19.5
 - nbconvert==7.17.1
 - ipykernel==7.2.0
+- shapely==2.2.0
+- pyproj==3.8.0
+- numpy==2.5.4
 
 ## Locked decisions
 

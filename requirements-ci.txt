@@ -1,3 +1,7 @@
 # What the merge gate installs. Keep it to what tests/ and scripts/check_*.py
 # need; pin exact versions and bump in lockstep with requirements.txt.
 pytest==9.0.3
+# Phase 3 boundaries (src/build_boundaries.py; tests read its committed output).
+shapely==2.2.0
+pyproj==3.8.0
+numpy==2.5.4

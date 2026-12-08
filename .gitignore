@@ -35,6 +35,8 @@ data/processed/*
 !data/processed/spending_per_capita.csv
 # Committed so the merge gate runs tests/test_cpi.py (T-12)
 !data/processed/cpi_alberta.csv
+!data/processed/boundaries_edmonton.geojson
+!data/processed/boundaries_calgary.geojson
 output/*
 !output/.gitkeep
 
