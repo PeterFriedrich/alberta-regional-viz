@@ -84,6 +84,10 @@ the lines that pass.
   terms of use (both portals render them in JavaScript; not readable from the box). Explain
   the 782.1 vs 773.15 km² Edmonton gap. Amend the two 2026-12-06 Phase 3 DECISIONS rows to
   cite the guards.
+  2026-12-08: parts 1–2 done (fetch; `src/build_boundaries.py`, its guards and committed
+  output; the boundaries row cites them; terms quoted, gap explained in `data/DATA.md`).
+  Left: `data/events.csv` and its guards (the events row still `[unverifiable]`); read
+  O.C. 364/2021 and 210/2023 (A22).
 
 ## Done
 

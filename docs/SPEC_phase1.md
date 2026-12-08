@@ -637,6 +637,17 @@ each year's real line; lines between two ring members are as of 2025.**
   don't change either side's total, so they stay at 2025's. The map's caption
   says so: geometry states its basis like any number.
 - Area math is in EPSG:3400; the browser gets EPSG:4326 (GeoJSON).
+- **A county is its polygon minus what it encloses** (found 2026-12-06). The
+  GoA's MD/County and Specialized polygons have no holes, so each county is
+  drawn minus every city, town, village, summer village and First Nations
+  reserve inside it. Hamlets and urban service areas stay in their county.
+- **Who lost each piece** is `data/boundary_pieces.csv`: one row per piece taken
+  after 1997, with its year (the population rule's July 1 year where the date is
+  known), the ring member, its clipped area and the source. Two 2023 Calgary
+  rows rest on adjacency until their Orders are read (A22).
+- **Snapshots are the core only.** The 1982 annexation's losers are not split,
+  so 1980 and 1982 draw Edmonton alone. The city layer leaves out the river bed;
+  1980 keeps the river within 150 m of the 1980 city and drops the rest.
 - **Rejected:** each year's real boundaries for every member (StatCan's
   boundary files are 403 to this box, and AltaLIS's archived snapshots start
   in 2014); the 2025 polygons for every year (puts the 2019 Leduc land inside
@@ -681,10 +692,13 @@ each year's real line; lines between two ring members are as of 2025.**
   layers into `data/raw/boundaries/`, with the retrieval date.
 - `src/build_boundaries.py`: one GeoJSON per region in `data/processed/`, one
   feature per member and period: `member_id, side, valid_from, valid_to,
-  basis`. Periods cover 1997–2025, plus Edmonton snapshots for 1980 and 1982
-  (history only; no numbers attach to them). Simplified with shapely's
-  `coverage_simplify`, which keeps shared edges shared (no slivers between
-  neighbours). Adds `shapely` and `pyproj` to `requirements.txt`.
+  basis` (`year_line` or `snapshot`). Periods cover 1997–2025, plus Edmonton
+  snapshots for 1980 and 1982 (history only; no numbers attach to them).
+  Simplified once with shapely's `coverage_simplify` over faces (each 2025
+  member minus its pieces, and each piece), then each year's members are
+  dissolved from the faces: shared edges stay shared, and a member whose line
+  never moved is one feature. Vertices are rounded to 5 decimals. Adds
+  `shapely` and `pyproj` to `requirements.txt`.
 - **Ring orientation:** d3-geo reads rings in the opposite winding to RFC 7946
   and draws an RFC-wound polygon as the whole globe minus the polygon. The
   build writes d3's order, and a test checks it.
@@ -728,7 +742,7 @@ basemap).
   default would get through, so the library choice is the guard there. Since
   2026-12-06 that choice is d3 (§"Phase 4 renderer" below), and a test holds
   `web/vendor/` to it.
-- **Attribution.** `web/index.html` carries two sentences, quoted from the
+- **Attribution.** `web/index.html` carries these sentences, quoted from the
   licences (fetched 2026-12-05):
   - `Contains information licensed under the Open Government Licence – Alberta.`
     The licence prescribes this statement when information from several
@@ -737,6 +751,9 @@ basemap).
     constitute an endorsement by Statistics Canada of this product.` This is the
     Statistics Canada Open Licence's notice for a value-added product
     ("Acknowledgment of Source" (b)). Population and CPI come from StatCan.
+  - `Contains information licensed under the Open Government Licence – City of
+    Edmonton.` and `… – City of Calgary.`: each city licence's own statement
+    (read 2026-12-06), since the boundaries derive from both cities' layers.
   - OSM: only once an OSM-derived layer is used.
 - **Rejected:** MapLibre from a CDN (a version can change under us, and every
   visit is logged by the CDN); a hosted basemap (keys, usage limits, and every

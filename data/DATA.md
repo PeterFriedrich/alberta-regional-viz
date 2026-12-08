@@ -450,6 +450,19 @@ Licence). Decision 2026-12-04 (TODO T-12). The output is committed, 32 rows, 199
   Default attribution statements: "Contains information licensed under the Open
   Government Licence – City of Edmonton." and "… – City of Calgary."
 
+- **`data/boundary_pieces.csv`** (hand-built 2026-12-08): `region, layer_key,
+  kind (annex|withdraw), effective, year, member, area_km2, basis, source`. One row
+  per core piece after 1997; `basis` is `order`, `statcan` (annexations.csv),
+  `city_record`, `layer` or `adjacency`. Orders read: MGB 018/11 (= O.C. 123/2011,
+  Foothills, effective 2011-01-01, 71.6 ha); O.C. 43/2011 went to Foothills per the
+  City's Land Use Bylaw amendment 31P2011. O.C. 364/2021 and 210/2023 are NOT read
+  (the Municipal Affairs boundary document search errors from the box). Copies:
+  `research/alberta-regional-viz/orders-2026-12-08/`.
+- **`data/processed/boundaries_{edmonton,calgary}.geojson`** (`src/build_boundaries.py`):
+  one feature per member and period, EPSG:4326, d3 ring order. Edmonton's 1982
+  snapshot is 699.0 km² (T-2's notes: 700.6); 1980 is 334.4 km². Coverage: overlap
+  ≤ 11 m², union drift ≤ 1,688 m² (slivers under 100 m² dropped after rounding).
+
 ### Candidate sources — UNVERIFIED, not yet used
 Carried over from the retired claude.ai spec (2026-10-01). None has been fetched
 or checked here; verify licence, URL and coverage before adding a full entry above.
