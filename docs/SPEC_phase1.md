@@ -702,7 +702,12 @@ each year's real line; lines between two ring members are as of 2025.**
 - **Ring orientation:** d3-geo reads rings in the opposite winding to RFC 7946
   and draws an RFC-wound polygon as the whole globe minus the polygon. The
   build writes d3's order, and a test checks it.
-- `data/events.csv`, hand-built: `date, precision, region, kind, title, source`.
+- `data/events.csv`, hand-built: `date, precision, region, kind, title, source`,
+  in date order. `region` is `edmonton`, `calgary` or `both` (a province-wide
+  event, drawn in both panels); `kind` is `filing`, `order`, `annexation`,
+  `withdrawal`, `planning` or `funding`. Every core piece in
+  `data/boundary_pieces.csv` has its `annexation` or `withdrawal` event, on its
+  effective date when the table has one, else in its year.
   `precision` is `day`, `month` or `year`, and a date is quoted at the
   precision its primary source gives (T-2): the annexation filing is `1979-03`
   (month), the regional planning commission's dissolution `1995` (year).
@@ -720,7 +725,9 @@ each year's real line; lines between two ring members are as of 2025.**
   every annexation polygon names the member that lost it.
 - The 1982 Edmonton union against 700.6 km².
 - Ring orientation as d3 reads it.
-- `events.csv`: a source on every row, a valid precision, no Order 9241.
+- `events.csv`: a source on every row, a valid precision that matches the
+  date's form, no Order 9241, and an event for every core piece
+  (`tests/test_events.py`).
 
 ## Phase 4 runtime: no third-party dependency (decided 2026-12-05)
 
