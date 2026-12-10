@@ -463,6 +463,17 @@ Licence). Decision 2026-12-04 (TODO T-12). The output is committed, 32 rows, 199
   snapshot is 699.0 km² (T-2's notes: 700.6); 1980 is 334.4 km². Coverage: overlap
   ≤ 11 m², union drift ≤ 1,688 m² (slivers under 100 m² dropped after rounding).
 
+- **`data/events.csv`** (hand-built 2026-12-10): `date, precision, region, kind,
+  title, source`; 16 rows, 1979–2024. Each date is quoted at the precision of its
+  primary source (decision 2026-12-06): the 1979 filing is a month (brief dated
+  1979-03-20), the 1995 commission dissolution a year, and the 2011 withdrawal and
+  both 2023 Calgary rows a year (layer years; their Orders are not read, A22).
+  Sources are the documents in `research/alberta-regional-viz/t2_history_2026-12-05/`,
+  `t2_fiscal_2026-12-05/` and `orders-2026-12-08/`, the two city layers, and StatCan
+  92F0009X (`annexations.csv`). LAB Order 9241 is left out (O.C. 700/81 disapproved it).
+  Not included, because no primary source for them has been read here: the Capital
+  Region Board, the Edmonton and Calgary Metropolitan Region Boards, and the start of MSI.
+
 ### Candidate sources — UNVERIFIED, not yet used
 Carried over from the retired claude.ai spec (2026-10-01). None has been fetched
 or checked here; verify licence, URL and coverage before adding a full entry above.

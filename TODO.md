@@ -88,6 +88,8 @@ the lines that pass.
   output; the boundaries row cites them; terms quoted, gap explained in `data/DATA.md`).
   Left: `data/events.csv` and its guards (the events row still `[unverifiable]`); read
   O.C. 364/2021 and 210/2023 (A22).
+  2026-12-10: `data/events.csv` (16 rows) and `tests/test_events.py`; the events row cites
+  them. Left: O.C. 364/2021 and 210/2023 (A22).
 
 ## Done
 
