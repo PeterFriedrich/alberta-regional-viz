@@ -77,6 +77,7 @@ the lines that pass.
   all were `not_acquired` on 2026-12-05. `civic-docs-index` queued them as `wanted` that
   day (its `docs/WANTED.md`); the owner fetches them on the laptop. When each text arrives, re-test the row, update its status and `Last reviewed`.
   A15 re-tested 2026-12-06 against FCS00406's report (130904): holds; Beaumont and the OIC's Discovery Lands added to its evidence.
+  A13 re-tested 2026-12-15 against `edmonton-historical-tax-rates-2026`: it covers 2022–2026 only (not the pre-2014 gap); Edmonton residential and NR agree in all five years, now `test_edmonton_rates_match_the_city_rate_table`.
 
 - [ ] **T-19. Phase 3 build: boundaries and events** (`docs/SPEC_phase1.md` §"Phase 3",
   decided 2026-12-06). Guards first, then `src/fetch_boundaries.py`, `src/build_boundaries.py`

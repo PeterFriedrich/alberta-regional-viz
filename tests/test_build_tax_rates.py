@@ -232,3 +232,24 @@ def test_residential_rate_matches_fir_k1_levy_over_base():
         hits |= {(m, year) for m, g in gap.items() if abs(g - med) > K1_BAND}
     assert not missing, f"no K(1) residential or EA base: {missing}"
     assert hits == K1_EXPLAINED
+
+
+# The City's own rate table (Assessment and Taxation, "City of Edmonton Tax Rates",
+# COE_Historical_Tax_Rates.pdf, civic-docs-index id edmonton-historical-tax-rates-2026),
+# municipal row, x1000. Independent of FIR Schedule MR and of the Regional Dashboard,
+# and it covers the last year, which the spike check cannot see. The table starts at 2022.
+EDMONTON_CITY_TABLE = {
+    2022: {"residential": 6.9072, "nr": 21.0786},
+    2023: {"residential": 7.0081, "nr": 20.8591},
+    2024: {"residential": 7.6648, "nr": 22.6627},
+    2025: {"residential": 7.6254, "nr": 24.2229},
+    2026: {"residential": 7.7419, "nr": 25.2216},
+}
+
+
+def test_edmonton_rates_match_the_city_rate_table():
+    got = {(int(r["taxation_year"]), r["class"]): float(r["mill_rate"]) for r in OUT
+           if r["level"] == "member" and r["unit"] == "edmonton"}
+    for year, rates in EDMONTON_CITY_TABLE.items():
+        for cls, want in rates.items():
+            assert abs(got[(year, cls)] - want) < 5e-5, (year, cls, got[(year, cls)], want)
