@@ -5,6 +5,7 @@ blank line between them (tax-viz). Closing an item must leave exactly one blank
 line wherever there was one, in either layout.
 """
 
+import datetime
 import sys
 from pathlib import Path
 
@@ -37,3 +38,27 @@ def test_closing_a_blank_separated_item_leaves_one_blank_not_two(tmp_path, monke
                     "### A\n\n- [ ] one\n\n- [x] two\n  detail\n\n- [ ] three\n\n"
                     "- [x] last\n\n### B\n\n- [ ] keep b\n")
     assert "- [ ] one\n\n- [ ] three\n\n### B\n" in body
+
+
+# done_marker (2026-12-05, edmonton-civic-map). With no DONE/SHIPPED marker it
+# took the first bare date in the item's head: the title's date, or the open
+# date. Either one in `## Done` reads as the close date.
+def test_an_unmarked_item_gets_the_archive_date_not_a_date_from_its_text():
+    block = ["- [x] **T-99. Re-check the ward report filed 2026-11-13**, closed with the answer.",
+             "  (opened 2026-11-20, S07.) Detail."]
+    assert todo_archive.done_marker(block, "2026-12-08") == "archived 2026-12-08"
+
+
+def test_a_marked_item_keeps_its_close_date():
+    block = ["- [x] **T-5. Fix the loader.** (opened 2026-11-01) DONE 2026-11-30, PR #9."]
+    assert todo_archive.done_marker(block, "2026-12-08") == "DONE 2026-11-30"
+
+
+def test_the_done_line_of_an_unmarked_item_says_archived(tmp_path, monkeypatch):
+    _archive(tmp_path, monkeypatch,
+             "- [x] **T-99. Re-check the ward report filed 2026-11-13**\n"
+             "  (opened 2026-11-20)\n- [ ] keep\n")
+    done = (tmp_path / "TODO.md").read_text(encoding="utf-8").split("## Done")[1]
+    line = next(l for l in done.splitlines() if l.startswith("- [x] **T-99."))
+    today = datetime.date.today().isoformat()
+    assert line.split("** — ")[1].startswith(f"archived {today} ")

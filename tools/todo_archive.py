@@ -16,6 +16,7 @@ Verifies that no line is lost before writing anything, and REFUSES to archive a
 closed item that still has unchecked children (`--allow-open-children` to
 override) — those are live work, and the archive is where nobody looks for it.
 """
+import datetime
 import pathlib
 import re
 import sys
@@ -50,15 +51,21 @@ def title_of(block):
     return t[:150]
 
 
-def done_marker(block):
-    """Pull a 'DONE <date>' / 'SHIPPED <date>' style marker if present."""
+def done_marker(block, today):
+    """A 'DONE <date>' / 'SHIPPED <date>' style marker, else 'archived <today>'.
+
+    No bare-date fallback: the first date in an unmarked item is its title's or
+    its open date, and in `## Done` it read as the close date (edmonton-civic-map,
+    2026-12-05). The archive run's date is labelled so it can't be taken for one.
+    A close date written with no marker word (`~~**T-5. Fix**~~ 2026-11-30`) is
+    dropped too: nothing tells it apart from a title or open date.
+    """
     head = " ".join(l.strip() for l in block[:6])
     m = re.search(r"(✅\s*)?\b(DONE|COMPLETE|SHIPPED|LOCKED|EXECUTED|CLOSED|DECIDED|BUILT)\b"
                   r"[^.|]{0,40}?(\d{4}-\d{2}-\d{2})", head, re.I)
     if m:
         return f"{m.group(2).upper()} {m.group(3)}"
-    m = re.search(r"(\d{4}-\d{2}-\d{2})", head)
-    return m.group(1) if m else ""
+    return f"archived {today}"
 
 
 def main(allow_open_children=False):
@@ -181,10 +188,9 @@ def main(allow_open_children=False):
 
     # --- one-line entries for TODO.md's ## Done ---
     stubs = []
+    today = datetime.date.today().isoformat()
     for b in closed:
-        t = title_of(b)
-        d = done_marker(b)
-        stubs.append(f"- [x] **{t}**" + (f" — {d}" if d else "") +
+        stubs.append(f"- [x] **{title_of(b)}** — {done_marker(b, today)}"
                      " · `docs/TODO_archive.md`")
 
     # Exactly ONE banner, always. This used to be prepended unconditionally while
