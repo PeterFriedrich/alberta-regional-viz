@@ -20,6 +20,9 @@ per-capita police/transit/social spending (Phases 2–2b), ending in a static ma
 The Phase 1 pipeline (`src/fetch_equalized.py` → `parse_equalized.py` →
 `build_share_series.py`) is built. Use `.venv/bin/python` — system `python` is 3.8.
 
+- **Who it's for:** Albertans following regional tax and annexation debates who want sourced numbers.
+- **What it answers:** How has the regional non-residential tax base split between the core city and its ring since 1997, and what does each side carry?
+
 ## Out of scope — don't recommend back
 
 - **Citing the City's published non-residential share figures as the series** (UPE01548's 72% → 60%, CR_3019's 76% → 72%). Neither publishes its method, and the two are different series, not one continued. They serve as a reproduction check only (`test_reproduces_upe01548`); the series is rebuilt from the equalized-assessment reports. `docs/SCOPE_candidates.md` §"Research reply (2026-09-26)".
@@ -88,7 +91,7 @@ The Phase 1 pipeline (`src/fetch_equalized.py` → `parse_equalized.py` →
 ## Open work
 
 **Waiting on the owner**
-- **Owner runs:** `press Sync in the claude.ai Project for data/DATA.md, docs/BRIEF.md, docs/SCOPE_candidates.md, docs/SPEC_phase1.md` — #49, #52, #53, the Chestermere PR, #70, the T-7, T-5, T-12, T-13, T-14, T-9/T-16, Phase 4 renderer and Phase 3 spec PRs changed them, and the …
+- **Owner runs:** `press Sync in the claude.ai Project for data/DATA.md, docs/BRIEF.md, docs/SCOPE_candidates.md, docs/SPEC_phase1.md` — #49, #52, #53, the Chestermere PR, #70, the T-7, T-5, T-12, T-13, T-14, T-9/T-16, Phase 4 renderer, Phase 3 spec and template-update …
 
 **Backlog**
 - **T-1. Re-verify every live figure in `docs/SPIKE_regional_lens.md` and `docs/SCOPE_candidates.md` before building on it.** Both are dated 2026-07; the St. Albert service names embed the year and will have rolled; Strathcona publishes a new snapshot yearly. Record retrieval …
@@ -122,7 +125,7 @@ The Phase 1 pipeline (`src/fetch_equalized.py` → `parse_equalized.py` →
 
 ## Where things live
 
-- `TODO.md` — living backlog and **the source of truth for progress**
+- `TODO.md` — living backlog and the source of truth for progress
 - `docs/SPEC_phase1.md` — the pipeline's spec: bases, year semantics (`taxation_year = report_year − 1`), parser approach, Phase 1b
 - `docs/SCOPE_candidates.md` — the two data tracks (Track A per-parcel peers, dropped by decision 1; Track B province-wide aggregates) and the reasoning behind the locked decisions; also distils the 2026-09-26 core-vs-ring timeline brief (Calgary, map app, timeline mode, mandate register)
 - `docs/SPIKE_regional_lens.md` — **history (Track A, dropped by decision 1)**: the 2026-07-17 per-parcel feasibility spike on St. Albert and Strathcona County
@@ -135,10 +138,10 @@ The Phase 1 pipeline (`src/fetch_equalized.py` → `parse_equalized.py` →
 - `data/DATA.md` — data source details, column names, known quirks
 - `docs/REMOTE_VM.md` — **read FIRST in a Claude Code web/remote VM session**: network-policy constraints, environment setup
 - `docs/WEB_CACHE_BUSTING.md` — **read when the project first ships a web page**, or before touching the build step that stamps asset URLs
-- `docs/CLAUDE_WEB.md` — **read before a Claude web research chat**: the generated brief (`scripts/make_brief.py`), claude.ai Project sync, the reply format
+- `docs/CLAUDE_WEB.md` — **read before a Claude web research chat**, and when the owner asks what to sync (answer with repo paths, one per line)
 - `docs/COPIER.md` — **read before pulling template changes** (`copier update`) or starting a project from the template
 - `notebooks/` — internal report notebooks, paired `.py` (edit this) + executed `.ipynb`
-- `session-summary/` — session handoff notes
+- `session-summary/` — session handoffs
 
 ## Reply format
 
