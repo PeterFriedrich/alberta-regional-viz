@@ -8,6 +8,20 @@ Items are verbatim as they were closed, newest-moved first in the order they app
 
 ---
 
+- [x] **T-19. Phase 3 build: boundaries and events** (`docs/SPEC_phase1.md` §"Phase 3",
+  decided 2026-12-06). Guards first, then `src/fetch_boundaries.py`, `src/build_boundaries.py`
+  and `data/events.csv`. Before committing any city geometry, read and quote the two cities'
+  terms of use (both portals render them in JavaScript; not readable from the box). Explain
+  the 782.1 vs 773.15 km² Edmonton gap. Amend the two 2026-12-06 Phase 3 DECISIONS rows to
+  cite the guards.
+  2026-12-08: parts 1–2 done (fetch; `src/build_boundaries.py`, its guards and committed
+  output; the boundaries row cites them; terms quoted, gap explained in `data/DATA.md`).
+  Left: `data/events.csv` and its guards (the events row still `[unverifiable]`); read
+  O.C. 364/2021 and 210/2023 (A22).
+  2026-12-10: `data/events.csv` (16 rows) and `tests/test_events.py`; the events row cites
+  them. Left: O.C. 364/2021 and 210/2023 (A22).
+  DONE 2026-12-22: everything built. O.C. 364/2021 and 210/2023 stay unread; `docs/ASSUMPTIONS.md` A22 holds them, pinned by an adjacency test.
+
 - [x] **T-2. Phase 3 gate: verify the brief's history from primary sources before any
   of it reaches an output.** The research reports cite by
   name, with no URLs. Checked 2026-09-26 against Wikipedia only: 1979 LAB bid,
