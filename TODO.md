@@ -79,22 +79,18 @@ the lines that pass.
   A15 re-tested 2026-12-06 against FCS00406's report (130904): holds; Beaumont and the OIC's Discovery Lands added to its evidence.
   A13 re-tested 2026-12-15 against `edmonton-historical-tax-rates-2026`: it covers 2022–2026 only (not the pre-2014 gap); Edmonton residential and NR agree in all five years, now `test_edmonton_rates_match_the_city_rate_table`.
 
-- [ ] **T-19. Phase 3 build: boundaries and events** (`docs/SPEC_phase1.md` §"Phase 3",
-  decided 2026-12-06). Guards first, then `src/fetch_boundaries.py`, `src/build_boundaries.py`
-  and `data/events.csv`. Before committing any city geometry, read and quote the two cities'
-  terms of use (both portals render them in JavaScript; not readable from the box). Explain
-  the 782.1 vs 773.15 km² Edmonton gap. Amend the two 2026-12-06 Phase 3 DECISIONS rows to
-  cite the guards.
-  2026-12-08: parts 1–2 done (fetch; `src/build_boundaries.py`, its guards and committed
-  output; the boundaries row cites them; terms quoted, gap explained in `data/DATA.md`).
-  Left: `data/events.csv` and its guards (the events row still `[unverifiable]`); read
-  O.C. 364/2021 and 210/2023 (A22).
-  2026-12-10: `data/events.csv` (16 rows) and `tests/test_events.py`; the events row cites
-  them. Left: O.C. 364/2021 and 210/2023 (A22).
+- [ ] **T-20. Phase 4 build: the v1 map app** (`docs/SPEC_phase1.md` §"Phase 4 build",
+  decided 2026-12-22). One PR per step, guards first:
+  1. `src/build_web_data.py` and `web/data/`.
+  2. The page, with d3 vendored.
+  3. The GitHub Pages deploy; publishing waits for Peter's go-ahead.
+  Also open there: the hand-built tables' licence and the two `funding` events (Peter).
 
 ## Done
 
 Closed items moved out of `## Open work` live in **`docs/TODO_archive.md`** — one line each below, reasoning there.
+
+- [x] **T-19. Phase 3 build: boundaries and events** — DONE 2026-12-22 · `docs/TODO_archive.md`
 
 - [x] **T-2. Phase 3 gate: verify the brief's history from primary sources before any of it reaches an output.** — 2026-09-26 · `docs/TODO_archive.md`
 

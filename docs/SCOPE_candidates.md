@@ -278,7 +278,7 @@ Code was scratch only; nothing was committed.
 6. **DECIDED 2026-09-26: the timeline is the main scope** (`DECISIONS.md`). Was: *fiscal comparison or core-vs-ring timeline narrative?* The
    2026-09-26 brief (above) makes the annexation history the spine. That brings
    a map app, Calgary and a voting overlay, each a scope expansion.
-7. **DECIDED 2026-09-26: yes, as a split-screen snapshot comparison of the two regions; a Calgary timeline is optional later.** Was: *is Calgary in scope?* It is the brief's headline peer; this repo's scope
+7. **AMENDED 2026-12-22: both regions share one year slider (`docs/DECISIONS.md`). DECIDED 2026-09-26: yes, as a split-screen snapshot comparison of the two regions; a Calgary timeline is optional later.** Was: *is Calgary in scope?* It is the brief's headline peer; this repo's scope
    says capital-region first.
 8. **What counts as the "Edmonton region"?** *(DECIDED 2026-09-26, see `DECISIONS.md`. fixed 13 EMRB / 8 CMRB membership; see the §"Research reply" above.)* StatCan CMA (2021), the former
    13-member EMRB (frozen since 2025-04-01), or a custom list. This replaces

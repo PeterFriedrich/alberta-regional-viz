@@ -13,7 +13,7 @@ they get their own specs.
 | 2 | FIR total provincial transfers and StatCan population, per capita | Decision 9, as amended 2026-10-01. Needs the FIR fetch copied from the Edmonton repo (decision 5) |
 | 2b | FIR spending by function, per capita, core vs ring: Police, Public Transit, Family and Community Support + Public Housing Operations | The "what each side carries" half of the backbone. Same FIR fetch and population as Phase 2 |
 | 3 | Member polygons for each year, 1997–2025 (core-vs-ring line exact each year, lines inside the ring as of 2025), Edmonton snapshots for 1980 and 1982, and a curated events table (§"Phase 3", decided 2026-12-06) | The map layer of the timeline. The history was verified first (T-2, done 2026-12-05) |
-| 4 | The static map app: timeline with playhead, plus the Edmonton ⇄ Calgary split-screen snapshot | Decision 3. Needs its own architecture pass |
+| 4 | The static map app: timeline with playhead, Edmonton ⇄ Calgary side by side | Decision 3, amended 2026-12-22. §"Phase 4 build" |
 
 ### The backbone (locked 2026-09-30)
 
@@ -824,6 +824,101 @@ MapLibre 6 (ESM) returns only with a later basemap. Hosting stays GitHub Pages.
 - **Source:** the stack re-check round of 2026-12-06 (prompt, reply and the
   verification note are in the out-of-repo research folder,
   `stack_check_2026-12-06/`).
+
+## Phase 4 build: the v1 map app (decided 2026-12-22)
+
+One static page: Edmonton's region and Calgary's side by side, one year slider
+driving both. Each panel is a map with the core's share of the region's
+non-residential assessment charted under it. Runtime and renderer are the two
+sections above.
+
+### What v1 shows
+
+- **v1 is the map, the headline share and the events.** The share is the `nr`
+  basis of `core_ring_share.csv`. Transfers, spending, tax rates, the scenario
+  and the companion views in §"Chart text" wait for a later version; the caveat
+  and the Calgary CMA note in that section are required from v1.
+- **The map colours the two sides, core and ring, in two hues, and encodes no
+  number.** The share is on the chart. In 2025 the core holds 61% of Edmonton's
+  base and 83% of Calgary's, which leaves 39% and 17% spread over 12 and 7 ring
+  members: a share choropleth would be one dark polygon among pale ones, and it
+  would invite a member-by-member reading when the question has two sides.
+  Rejected: a choropleth of member share.
+- **Member names stay reachable**, since the colours don't carry them: hover, tap
+  or keyboard focus names a member, and each panel lists its members as text.
+- **Both panels share the one slider**, every year 1997–2025. This amends
+  decision 7 (a single-point-in-time split screen): Calgary's boundaries and
+  share now cover every year on the same basis as Edmonton's, so freezing it
+  would hide data we have. The two share charts use one y scale, labelled, so
+  the levels compare by eye.
+- **1997 and 1998 are selectable, but marked "capped"** and drawn apart from the
+  line, which starts at 1999 (DECISIONS 2026-11-25).
+
+### The slider and its events
+
+- **Stops:** `Before 1997`, then 1997 to 2025. It opens on 2025. A native range
+  input, so the keyboard works, with the stop's name as its spoken value; a play
+  button steps from 1997 to 2025 and skips `Before 1997`. It never starts by itself.
+- **`Before 1997`** holds the 6 of 16 events dated 1979 to 1995, among them the
+  1982 annexation that is decision 6's backbone. Edmonton's panel draws the
+  1980 city inside the 1982 one (the two core-only snapshots). Calgary's
+  has no boundary before 1997 and says so. Neither panel shows a share: the
+  assessment series starts at 1997, and the page says that instead of leaving a gap.
+- **Ticks mark the years that have events**, one per year per panel (Calgary has
+  two events in each of 2011 and 2023). **Selecting a year lists its events as
+  text** under that panel, each with its source and its date at the table's
+  precision. A tick is a mark, not a button: at 390 px a year is about 12 px wide, under a
+  44 px tap target.
+- **Events say what happened, never why the share moved** (2026-09-30 row).
+- **Prior art** (looked up 2026-12-19): video seek bars put chapter marks on the
+  track (YouTube, Brightcove, THEOplayer), and Highcharts Stock puts event flags
+  on a time axis. Map time sliders (Our World in Data, amCharts) showed no event
+  marks. No product was found that combines a map, a year slider and event marks.
+- **Rejected:** starting the slider in 1979. It would add 18 stops with no
+  share and no yearly boundaries.
+
+### Data the page loads
+
+`src/build_web_data.py` writes `web/data/` from committed files only. Its output
+is committed, so CI can rebuild and compare it.
+
+| File | Holds |
+|---|---|
+| `web/data/boundaries_edmonton.json`, `web/data/boundaries_calgary.json` | the features of the committed boundary files, unchanged |
+| `web/data/panels.json` | per region: members (`muni_id`, `name`, `role`), the `nr` rows (`taxation_year`, `core_value`, `ring_value`, `core_share`, `capped`, `source`, `basis_note`), the figures the caveat quotes, and the events (`region` = that region or `both`) |
+
+Every number in the page's text is read from `panels.json`, not typed into the HTML.
+
+### Guards (written before the code they protect)
+
+- `web/data/` equals a fresh build from the committed inputs.
+- Every region has 29 `nr` rows, 1997–2025, equal to `core_ring_share.csv`, and
+  exactly 1997 and 1998 are `capped`.
+- Every year 1997–2025 selects one polygon per member; `Before 1997` selects
+  Edmonton's two snapshots and none for Calgary.
+- Every event the build is told to draw reaches its panel, and a `both` event
+  reaches both; every event left out is counted in the build's log.
+- The page carries the share caveat, the Calgary CMA note and "2025 board
+  membership applied to all years".
+- The existing `tests/test_no_runtime_deps.py` and `tests/test_license.py`, which stop
+  skipping once `web/` exists.
+
+### Order of work
+
+1. `src/build_web_data.py`, `web/data/` and their guards.
+2. The page (`web/index.html`, its script and styles), d3 in `web/vendor/` with its
+   notice and `LICENSE` carve-out. Checked at 390 px and wide, by keyboard, with
+   reduced motion.
+3. The GitHub Pages deploy, stamping asset URLs (`docs/WEB_CACHE_BUSTING.md`).
+   Publishing the site waits for Peter's go-ahead.
+
+### Open
+
+- **Licence of the hand-built tables** (`annexations.csv`, `boundary_pieces.csv`,
+  `events.csv`): they stay in `LICENSE` carve-out 2 unless Peter says otherwise.
+- **The two `funding` events** (2020 policing regulation, 2024 LGFF): they stay in
+  `events.csv`, and v1 doesn't draw them, because it charts neither policing nor
+  transfers. Peter to confirm, or strike them.
 
 ## Out of scope for Phase 1
 
