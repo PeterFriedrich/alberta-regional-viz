@@ -906,7 +906,10 @@ Every number in the page's text is read from `panels.json`, not typed into the H
   membership applied to all years".
 - The existing `tests/test_no_runtime_deps.py` and `tests/test_license.py`.
 
-The first four are in `tests/test_build_web_data.py`; the build also stops when the
+The first four are in `tests/test_build_web_data.py`, and `tests/test_page_model.py`
+checks the page: it runs `web/model.js` in Node, stop by stop, compares the caveat and the
+CMA note with §"Chart text for the core share (decided 2026-11-25)", and fails on a
+number typed into the HTML; the build also stops when the
 caveat's wording is no longer true of the data (the core fell and the ring rose in
 dollars after 2015, and most of the share's fall came after it).
 
@@ -914,9 +917,12 @@ dollars after 2015, and most of the share's fall came after it).
 
 1. `src/build_web_data.py`, `web/data/` and their guards. Built 2026-12-23, with a
    placeholder `web/index.html` that holds only the licence attributions.
-2. The page (`web/index.html`, its script and styles), d3 in `web/vendor/` with its
-   notice and `LICENSE` carve-out. Checked at 390 px and wide, by keyboard, with
-   reduced motion.
+2. The page, built 2026-12-23: `web/index.html` (all the text), `web/model.js` (what a
+   stop shows, no DOM), `web/app.js` (drawing), `web/styles.css`, and d3 in
+   `web/vendor/` with its notice and `LICENSE` carve-out 3. Event ticks sit on each
+   panel's chart, on the same years as its line. Both maps share one scale. Checked in
+   headless Chromium at 390 px and 1200 px, by keyboard, with reduced motion; no
+   committed test drives a browser.
 3. The GitHub Pages deploy, stamping asset URLs (`docs/WEB_CACHE_BUSTING.md`).
    Publishing the site waits for Peter's go-ahead.
 

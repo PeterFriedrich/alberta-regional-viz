@@ -83,7 +83,7 @@ the lines that pass.
 - [ ] **T-20. Phase 4 build: the v1 map app** (`docs/SPEC_phase1.md` §"Phase 4 build",
   decided 2026-12-22). One PR per step, guards first:
   1. `src/build_web_data.py` and `web/data/`: built 2026-12-23, with the Calgary CMA note's figures.
-  2. The page, with d3 vendored.
+  2. The page, with d3 vendored: built 2026-12-23.
   3. The GitHub Pages deploy; publishing waits for Peter's go-ahead.
 
 ## Done

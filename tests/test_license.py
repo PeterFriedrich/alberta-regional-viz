@@ -148,3 +148,14 @@ def test_no_data_file_outside_the_carve_out(licence_text):
         "carve-out 2 in LICENSE. If they are genuinely ours, add them to the "
         "MIT-covered list and say so here."
     )
+
+
+def test_every_vendored_script_has_its_notice_and_carve_out(licence_text):
+    """ISC and the like require the notice to travel with the copy."""
+    assert "web/vendor/" in CARVE_OUT_PATH.findall(licence_text)
+    scripts = [f for f in tracked_files() if f.startswith("web/vendor/") and f.endswith(".js")]
+    assert scripts
+    for f in scripts:
+        notice = ROOT / (re.sub(r"(\.min)?\.js$", "", f) + ".LICENSE.txt")
+        assert notice.is_file(), f"{f} has no {notice.name}"
+        assert Path(f).name in licence_text, f"{f} is not named in LICENSE"

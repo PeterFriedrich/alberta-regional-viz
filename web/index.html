@@ -4,17 +4,47 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Alberta regional fiscal lens</title>
+<meta name="description" content="How the non-residential tax base splits between Edmonton, Calgary and the municipalities around them, year by year.">
+<link rel="stylesheet" href="styles.css">
 </head>
 <body>
+<header>
+<h1>Who holds the region’s non-residential tax base?</h1>
+<p>Edmonton and Calgary each share a region with the municipalities around them, their ring. The charts show the core city’s share of the region’s non-residential (nr) assessment. Move the slider to see each year’s boundaries, share and events.</p>
+</header>
 <main>
-<h1>Alberta regional fiscal lens</h1>
-<p>The map is not built yet. Its data files are in <code>data/</code>.</p>
+<p id="status" role="status">Loading the data…</p>
+<noscript><p>This page needs JavaScript to draw its maps and charts.</p></noscript>
+<div id="app" hidden>
+<div id="controls">
+<button type="button" id="play">Play</button>
+<label for="year">Year</label>
+<input type="range" id="year" min="0" step="1">
+<output id="year-name" for="year"></output>
+</div>
+<div id="panels">
+<section class="panel" id="edmonton" aria-labelledby="edmonton-title"><h2 id="edmonton-title">Edmonton’s region</h2></section>
+<section class="panel" id="calgary" aria-labelledby="calgary-title"><h2 id="calgary-title">Calgary’s region</h2></section>
+</div>
+<section id="notes" aria-labelledby="notes-title">
+<h2 id="notes-title">How to read this</h2>
+<p id="caveat">Share of assessed value, not of buildings or businesses. It falls when ring property gains value faster than core property, through new construction or through revaluation. Most of the fall came after <span data-fig="caveat-from"></span>, when the core’s non-residential assessment fell in dollar terms in both cities (Edmonton <span data-fig="edmonton-core-change"></span>, Calgary <span data-fig="calgary-core-change"></span>, <span data-fig="caveat-from"></span>–<span data-fig="caveat-to"></span>) while the ring’s rose.</p>
+<p id="cma-note">Calgary’s StatCan <abbr title="census metropolitan area">CMA</abbr> leaves out Foothills County, Okotoks and High River. Without those three the core’s nr share sits <span data-fig="cma-lift-min"></span>–<span data-fig="cma-lift-max"></span> <abbr title="percentage points">pp</abbr> higher in every year, with about the same fall (<span data-fig="cma-fall"></span> pp against <span data-fig="board-fall"></span>, <span data-fig="headline-start"></span>–<span data-fig="last-year"></span>).</p>
+<p id="basis">Basis: equalized non-residential assessment, without linear property or machinery and equipment, in each year’s dollars; 2025 board membership applied to all years. The line between core and ring is each year’s own; lines inside the ring are as of 2025. Both maps are drawn to one scale, and their gaps are places that were not board members.</p>
+<p id="capped-note">The hollow points, <span data-fig="first-year"></span> and <span data-fig="last-capped-year"></span>, are from reports marked “capped”. They are not on the later years’ basis and understate the core, so the line starts at <span data-fig="headline-start"></span>.</p>
+<p>The events say what happened. They are not offered as the reason a share moved.</p>
+</section>
+</div>
 </main>
 <footer>
-<p>Contains information licensed under the Open Government Licence – Alberta.</p>
-<p>Contains information licensed under the Open Government Licence – City of Edmonton.</p>
-<p>Contains information licensed under the Open Government Licence – City of Calgary.</p>
-<p>Adapted from Statistics Canada, Interim List of Changes to Municipal Boundaries, Status and Names (92F0009X), changes effective 2005-01-01 and 2007-01-01. This does not constitute an endorsement by Statistics Canada of this product.</p>
+<p>Contains information licensed under the <a href="https://open.alberta.ca/licence">Open Government Licence – Alberta.</a></p>
+<p>Contains information licensed under the <a href="https://data.edmonton.ca/stories/s/msh8-if28">Open Government Licence – City of Edmonton.</a></p>
+<p>Contains information licensed under the <a href="https://data.calgary.ca/d/Open-Data-Terms/u45n-7awa">Open Government Licence – City of Calgary.</a></p>
+<p>Adapted from Statistics Canada, Interim List of Changes to Municipal Boundaries, Status and Names (92F0009X), changes effective 2005-01-01 and 2007-01-01; and Focus on Geography Series, 2021 Census, Calgary (census metropolitan area). This does not constitute an endorsement by Statistics Canada of this product.</p>
+<p>An independent project, not affiliated with any government. <a href="https://github.com/PeterFriedrich/alberta-regional-viz">Code, data and method</a>.</p>
 </footer>
+<script src="vendor/d3-7.9.2.min.js"></script>
+<script src="model.js"></script>
+<script src="app.js"></script>
 </body>
 </html>
