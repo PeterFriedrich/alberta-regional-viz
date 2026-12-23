@@ -172,6 +172,19 @@ def test_reproduces_upe01548():
     assert errors[2] <= 0.006, errors
 
 
+def test_2024_report_matches_the_city_table_to_the_dollar():
+    """City of Edmonton FCS02483 Attachment 1, Table 2 (2024-06-19, eSCRIBE 226115), labelled
+    "2022 Assessment Year" and sourced to the 2024 Equalized Assessment Report. So the City's
+    "2022" is report year - 2, and its non-residential class includes linear property."""
+    s = _series()
+    city = {"nr_linear": (40_883_637_167, 27_027_300_480),
+            "nr_all": (41_754_489_481, 45_455_700_670)}
+    for basis, (edmonton, rest_of_region) in city.items():
+        r = s[("edmonton", 2024, basis)]
+        assert (int(r["core_value"]), int(r["ring_value"])) == (edmonton, rest_of_region), basis
+        assert int(r["taxation_year"]) == 2023
+
+
 def test_only_the_scanned_years_are_filled_from_fir():
     """Report years 2008-2010 come from FIR's EA schedule and say so; every other
     year is the PDF. A filled row's values are FIR's own."""

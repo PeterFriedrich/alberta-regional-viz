@@ -80,13 +80,17 @@ the lines that pass.
   A13 re-tested 2026-12-15 against `edmonton-historical-tax-rates-2026`: it covers 2022–2026 only (not the pre-2014 gap); Edmonton residential and NR agree in all five years, now `test_edmonton_rates_match_the_city_rate_table`.
   A1: 226107 (UPE01548 update, 2024-06-19) arrived 2026-12-23, and its Attachment 1 (226108) the same day. Re-tested 2026-12-23: neither says what kind of year
   the 72% and 60% are, so A1 stays SUPPORTED. The attachment's rate ratios (2010, 2022) are now a guard on A13.
+  A1 again the same day, against FCS02483's tables (226115): the City's 2022 is the assessment year, and its 2024-report totals match ours to the dollar
+  (`test_2024_report_matches_the_city_table_to_the_dollar`).
+  A12: test the City's real-growth estimate in FCS02483 (226114, text held) against our series, then ask the City for the yearly figures by municipality.
 
 - [ ] **T-20. Phase 4 build: the v1 map app** (`docs/SPEC_phase1.md` §"Phase 4 build",
   decided 2026-12-22). One PR per step, guards first:
   1. `src/build_web_data.py` and `web/data/`: built 2026-12-23, with the Calgary CMA note's figures.
   2. The page, with d3 vendored: built 2026-12-23.
-  3. The GitHub Pages deploy: built 2026-12-23, started by hand. Publishing waits for
-     Peter's go-ahead; then decide whether a push to `master` publishes by itself.
+  3. The GitHub Pages deploy: built and first published 2026-12-23 (Peter's go-ahead), started by
+     hand: https://peterfriedrich.github.io/alberta-regional-viz/. Still open, Peter's call: whether a
+     push to `master` publishes by itself.
 
 ## Done
 

@@ -253,7 +253,8 @@ Code was scratch only; nothing was committed.
 - **Reading.** The City's UPE01548 "72% (2008) → 60% (2022)" fits **NR + linear,
   excluding M&E**. The 2016 "76%" fits **NR only**. The two published series are
   probably different class definitions, not a contradiction. This is an inference from
-  the fit: the City's method is still unpublished.
+  the fit: the City's method is still unpublished. *(Confirmed 2026-12-23 for the 60%: FCS02483
+  Attachment 1, Table 2 uses the 2024 report on NR + linear, and matches ours to the dollar.)*
 - **Tension with decision 10.** Our headline (NR excluding linear and M&E) is *not* the
   City's basis. The pipeline must publish both, and the chart must say which one it
   shows.
