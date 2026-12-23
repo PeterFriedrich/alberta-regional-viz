@@ -62,6 +62,7 @@ svg { display: block; width: 100%; height: auto; }
 
 .chart { cursor: pointer; touch-action: pan-y; }
 .chart text { font-size: 12px; font-variant-numeric: tabular-nums; }
+@media (max-width: 480px) { .chart text { font-size: 15px; } }
 .chart .grid { stroke: var(--rule); }
 .chart .line { fill: none; stroke: var(--core); stroke-width: 2; stroke-linejoin: round; }
 .chart .capped { fill: var(--surface); stroke: var(--core); stroke-width: 1.5; }

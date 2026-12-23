@@ -83,7 +83,8 @@
     const y = d3.scaleLinear(yDomain, [height - bottom, top]);
     const base = height - bottom;
 
-    section.append("p").attr("class", "chart-title").text("Core’s share of the region’s non-residential assessment");
+    section.append("p").attr("class", "chart-title")
+      .text(`Core’s share of the region’s non-residential assessment (axis starts at ${d3.format(".0%")(yDomain[0])})`);
     // The slider is the keyboard's way to every value, and the table below holds them all.
     const svg = section.append("svg").attr("class", "chart").attr("viewBox", `0 0 ${width} ${height}`)
       .attr("role", "img").attr("aria-label", "Line chart of the share by year. The table below has every value.");
@@ -95,8 +96,8 @@
     for (const t of stops.filter((s) => s !== model.BEFORE && s % 5 === 0)) {
       svg.append("text").attr("x", x(t)).attr("y", base + 26).attr("text-anchor", "middle").text(t);
     }
-    svg.append("text").attr("x", left).attr("y", base + 26).text("Before");
-    svg.append("text").attr("x", left).attr("y", base + 42).text("▲ year with events, listed below when selected");
+    svg.append("text").attr("x", left - 12).attr("y", base + 26).text("Before");
+    svg.append("text").attr("x", left - 12).attr("y", base + 42).text("▲ year with events, listed below when selected");
 
     // Marks, not buttons: a year is too narrow to tap.
     const eventStops = [...new Set(panels.regions[region].events.map((e) => model.eventStop(panels, e)))];

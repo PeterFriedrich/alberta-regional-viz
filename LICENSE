@@ -26,10 +26,10 @@ SCOPE — WHAT THIS LICENCE DOES AND DOES NOT COVER
 
 The MIT grant above covers the code and configuration in this repository: the
 Python pipeline in `src/`, `scripts/` and `tools/`, the notebook sources in
-`notebooks/`, the tests, and the CI workflows.
+`notebooks/`, the map page in `web/`, the tests, and the CI workflows.
 
-It does NOT cover the two carve-outs below. One is not mine to license, and
-the other is licensed separately on purpose.
+It does NOT cover the three carve-outs below. Two are not mine to license, and
+one is licensed separately on purpose.
 
 --------------------------------------------------------------------------------
 CARVE-OUT 1 — PROSE AND ANALYSIS: CC BY 4.0
@@ -81,8 +81,17 @@ including which source each derives from, is in `data/DATA.md`.
 If you reuse this data you inherit the attribution obligation directly from
 those licences — it does not pass through me.
 
-When third-party libraries are vendored for the map app (`web/vendor/`), they
-join this list as a third carve-out under their own upstream licences.
+--------------------------------------------------------------------------------
+CARVE-OUT 3 — VENDORED LIBRARIES: UNDER THEIR OWN LICENCES
+--------------------------------------------------------------------------------
+
+    web/vendor/
+
+Third-party libraries the map app loads, copied unmodified. Each keeps its
+upstream licence, in a `.LICENSE.txt` file beside it:
+
+  - d3 7.9.2 (`d3-7.9.2.min.js`) — ISC, Copyright Mike Bostock
+    `web/vendor/d3-7.9.2.LICENSE.txt`
 
 ================================================================================
 
