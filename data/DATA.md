@@ -477,7 +477,7 @@ Licence). Decision 2026-12-04 (TODO T-12). The output is committed, 32 rows, 199
 - **`web/data/`** (`src/build_web_data.py`): what the map app loads, built from the
   committed files above. The two boundary files are byte copies; `panels.json` holds each
   region's members, `nr` share rows, caveat figures and events (the `funding` events are
-  left out and logged). Rebuild and commit it whenever one of its inputs changes:
+  left out and logged), and Calgary's CMA note figures, from `member_assessment.csv`. Rebuild and commit it whenever one of its inputs changes:
   `tests/test_build_web_data.py` fails until then.
 
 ### Candidate sources — UNVERIFIED, not yet used
