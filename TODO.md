@@ -84,7 +84,8 @@ the lines that pass.
   (`test_2024_report_matches_the_city_table_to_the_dollar`).
   A12: tested 2026-12-23 against FCS02483's real-growth estimate (226114); stays UNVERIFIED (`docs/FINDINGS_real_growth_2026-12-23.md`).
   FCS02218 Attachment 1 (236515) then showed Edmonton's existing property lost value over 2014–2023, so revaluation is part of the fall; the ring's half has no source.
-  Next: ask the City for its yearly market shifts, whether they differ by municipality, and real growth by year and municipality.
+  Its slides (226116) then showed the City applied Edmonton's market shift to the ring, so its estimate can't test A12; they also verified A1.
+  Next: ask the ring municipalities for assessment change split into growth and market value.
 
 - [ ] **T-20. Phase 4 build: the v1 map app** (`docs/SPEC_phase1.md` §"Phase 4 build",
   decided 2026-12-22). One PR per step, guards first:
