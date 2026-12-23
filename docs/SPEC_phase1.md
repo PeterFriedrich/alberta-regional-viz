@@ -329,9 +329,9 @@ step 2 is the guard for placement.
    `eq_aliases` and writes `data/processed/core_ring_share.csv`, one row per
    `(region, report_year, basis)`, with columns `core_value, ring_value,
    core_share, n_members_found, n_members_expected`. It also writes a
-   per-municipality file for the later stacked layer. `core_ring_share.csv` is committed
-   (the one tracked file in `data/processed/`) so CI runs the reproduction test
-   against it; a rebuild that moves a share shows up as a diff.
+   per-municipality file, `member_assessment.csv`. Both are committed: the first so CI
+   runs the reproduction test against it, the second as the source of the Calgary CMA
+   note (DECISIONS 2026-12-23). A rebuild that moves a value shows up as a diff.
    Before writing, `check_continuity` fails the build on a ring member whose
    basis value spikes and reverts (at least 40% off its neighbours' midpoint, with
    the neighbours agreeing within 30%), drops to zero, or jumps at least 40% in the
@@ -465,9 +465,13 @@ Phase 4 app reuses the same text.
 - **Any chart of Calgary's share level** names the CMA difference (TODO T-16;
   `docs/FINDINGS_headline_share_2026-11-13.md` §"Follow-up 2026-12-04: the CMA
   variant"; figures computed in the same cell):
-  > Calgary's StatCan CMA leaves out Foothills County, Okotoks and High River. On
-  > that definition the core's nr share sits 1.5–2.4 pp higher in every year, with
+  > Calgary's StatCan CMA leaves out Foothills County, Okotoks and High River.
+  > Without those three the core's nr share sits 1.5–2.4 pp higher in every year, with
   > about the same fall (12.1 pp against 12.9, 1999–2025).
+
+  Reworded 2026-12-23 from "On that definition": the CMA also takes in Crossfield,
+  Irricana and Beiseker, which the figures don't, and with them the lift is
+  1.2–2.1 pp (FINDINGS, same section).
 
   Edmonton's charts carry only "2025 board membership applied to all years": its
   CMA was not measured.
@@ -885,7 +889,7 @@ is committed, so CI can rebuild and compare it.
 | File | Holds |
 |---|---|
 | `web/data/boundaries_edmonton.json`, `web/data/boundaries_calgary.json` | the features of the committed boundary files, unchanged |
-| `web/data/panels.json` | per region: members (`muni_id`, `name`, `role`), the `nr` rows (`taxation_year`, `core_value`, `ring_value`, `core_share`, `capped`, `source`, `basis_note`), the figures the caveat quotes, and the events (`region` = that region or `both`) |
+| `web/data/panels.json` | per region: members (`muni_id`, `name`, `role`), the `nr` rows (`taxation_year`, `core_value`, `ring_value`, `core_share`, `capped`, `source`, `basis_note`), the figures the caveat quotes, Calgary's CMA note figures (`cma`), and the events (`region` = that region or `both`) |
 
 Every number in the page's text is read from `panels.json`, not typed into the HTML.
 
@@ -902,7 +906,10 @@ Every number in the page's text is read from `panels.json`, not typed into the H
   membership applied to all years".
 - The existing `tests/test_no_runtime_deps.py` and `tests/test_license.py`.
 
-The first four are in `tests/test_build_web_data.py`; the build also stops when the
+The first four are in `tests/test_build_web_data.py`, and `tests/test_page_model.py`
+checks the page: it runs `web/model.js` in Node, stop by stop, compares the caveat and the
+CMA note with §"Chart text for the core share (decided 2026-11-25)", and fails on a
+number typed into the HTML; the build also stops when the
 caveat's wording is no longer true of the data (the core fell and the ring rose in
 dollars after 2015, and most of the share's fall came after it).
 
@@ -910,24 +917,25 @@ dollars after 2015, and most of the share's fall came after it).
 
 1. `src/build_web_data.py`, `web/data/` and their guards. Built 2026-12-23, with a
    placeholder `web/index.html` that holds only the licence attributions.
-2. The page (`web/index.html`, its script and styles), d3 in `web/vendor/` with its
-   notice and `LICENSE` carve-out. Checked at 390 px and wide, by keyboard, with
-   reduced motion.
+2. The page, built 2026-12-23: `web/index.html` (all the text), `web/model.js` (what a
+   stop shows, no DOM), `web/app.js` (drawing), `web/styles.css`, and d3 in
+   `web/vendor/` with its notice and `LICENSE` carve-out 3. Event ticks sit on each
+   panel's chart, on the same years as its line. Both maps share one scale. Checked in
+   headless Chromium at 390 px and 1200 px, by keyboard, with reduced motion; no
+   committed test drives a browser.
 3. The GitHub Pages deploy, stamping asset URLs (`docs/WEB_CACHE_BUSTING.md`).
    Publishing the site waits for Peter's go-ahead.
 
-### Open
+### Settled 2026-12-23 (Peter)
 
-- **The Calgary CMA note's figures have no committed source** (found 2026-12-23).
-  They need each member's `nr` value, which only the gitignored
-  `member_assessment.csv` (209 KB) holds through 2025, and the page may not hold
-  typed-in numbers. Proposed: commit that file, which amends the 2026-09-27 row that
-  keeps it out, and add the figures to `panels.json`. Peter to decide before step 2.
-- **Licence of the hand-built tables** (`annexations.csv`, `boundary_pieces.csv`,
-  `events.csv`): they stay in `LICENSE` carve-out 2 unless Peter says otherwise.
-- **The two `funding` events** (2020 policing regulation, 2024 LGFF): they stay in
-  `events.csv`, and v1 doesn't draw them, because it charts neither policing nor
-  transfers. Peter to confirm, or strike them.
+- **The Calgary CMA note's figures come from `member_assessment.csv`, now committed.**
+  The note needs each member's `nr` value through 2025 and the page may not hold
+  typed-in numbers. The build stops if the members stop summing to the share series, or
+  if "higher in every year" or "about the same fall" (within 1 pp) stops being true.
+- **The hand-built tables** (`annexations.csv`, `boundary_pieces.csv`, `events.csv`)
+  stay in `LICENSE` carve-out 2.
+- **The two `funding` events** (2020 policing regulation, 2024 LGFF) stay in
+  `events.csv`, and v1 doesn't draw them: it charts neither policing nor transfers.
 
 ## Out of scope for Phase 1
 

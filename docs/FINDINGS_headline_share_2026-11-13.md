@@ -315,6 +315,12 @@ which would pull the level back slightly, and Edmonton's CMA, which the
 2026-09-26 research reply puts at about the EMRB's fiscal weight. The CSD
 lists were never confirmed against StatCan.
 
+**Update 2026-12-23.** The three small towns are now measured, from
+`equalized_long.csv` (no values for 2007–2009). With them in the ring, the core's
+`nr` share sits 1.2–2.1 pp above the published one instead of 1.5–2.4, and the fall is
+12.1 pp either way. Calgary's CSD list is confirmed against StatCan's 2021 list, as
+quoted by a web search (`docs/ASSUMPTIONS.md` A23); Edmonton's is not.
+
 ## Sources
 
 Retrieved 2026-11-13 unless noted.

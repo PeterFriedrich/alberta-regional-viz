@@ -1,0 +1,90 @@
+:root {
+  color-scheme: light;
+  --surface: #ffffff;
+  --text: #191919;
+  --muted: #5c5c5c;
+  --rule: #d9d9d9;
+  --core: #257de0;
+  --ring: #f47230;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --surface: #191919;
+    --text: #efefef;
+    --muted: #a8a8a8;
+    --rule: #3d3d3d;
+    --core: #338ced;
+    --ring: #e76624;
+  }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0 auto; max-width: 72rem; padding: 0 1rem 2rem;
+  background: var(--surface); color: var(--text);
+  font: 1rem/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+[hidden] { display: none !important; }
+h1 { font-size: 1.6rem; line-height: 1.25; margin: 1.5rem 0 .5rem; }
+h2 { font-size: 1.15rem; margin: 0 0 .25rem; }
+header p, #notes p { max-width: 46rem; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--text); outline-offset: 2px; }
+
+#controls {
+  position: sticky; top: 0; z-index: 1; display: flex; align-items: center; gap: .75rem;
+  padding: .5rem 0; background: var(--surface); border-bottom: 1px solid var(--rule);
+}
+#controls label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+#play {
+  min-width: 4.5rem; min-height: 44px; font: inherit; color: var(--text);
+  background: var(--surface); border: 1px solid var(--muted); border-radius: 6px; cursor: pointer;
+}
+#year { flex: 1; min-width: 0; height: 44px; margin: 0; accent-color: var(--text); }
+#year-name { min-width: 6.5rem; font-size: 1.15rem; font-weight: 600; text-align: right; font-variant-numeric: tabular-nums; }
+
+#panels { display: grid; gap: 2rem; margin: 1rem 0 2rem; }
+@media (min-width: 800px) { #panels { grid-template-columns: 1fr 1fr; } }
+.panel { min-width: 0; }
+.legend { display: flex; flex-wrap: wrap; gap: .1rem 1rem; margin: 0; padding: 0; list-style: none; font-size: .9rem; }
+.swatch { display: inline-block; width: .8rem; height: .8rem; margin-right: .4rem; border-radius: 2px; vertical-align: -1px; }
+.core { background: var(--core); fill: var(--core); }
+.ring { background: var(--ring); fill: var(--ring); }
+.later { opacity: .45; }
+svg { display: block; width: 100%; height: auto; }
+.map path { stroke: var(--surface); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.map path:hover, .map path:focus { stroke: var(--text); stroke-width: 2.5; outline: none; }
+.map .empty, .chart text { fill: var(--muted); }
+.map .empty { font-size: 16px; text-anchor: middle; }
+.named { min-height: 1.5em; margin: 0; font-size: .9rem; color: var(--muted); }
+.reading { min-height: 4.6em; margin: .5rem 0 0; }
+.reading strong { font-size: 1.3rem; }
+
+.chart { cursor: pointer; touch-action: pan-y; }
+.chart text { font-size: 12px; font-variant-numeric: tabular-nums; }
+@media (max-width: 480px) { .chart text { font-size: 15px; } }
+.chart .grid { stroke: var(--rule); }
+.chart .line { fill: none; stroke: var(--core); stroke-width: 2; stroke-linejoin: round; }
+.chart .capped { fill: var(--surface); stroke: var(--core); stroke-width: 1.5; }
+.chart .playhead { stroke: var(--text); }
+.chart .now { fill: var(--core); stroke: var(--surface); stroke-width: 2; }
+.chart .hover line { stroke: var(--muted); stroke-dasharray: 3 3; }
+.chart .hover text { fill: var(--text); paint-order: stroke; stroke: var(--surface); stroke-width: 4px; }
+.chart .tick { fill: var(--muted); }
+.chart .tick.on { fill: var(--text); }
+.chart-title { margin: .75rem 0 0; font-size: .9rem; font-weight: 600; }
+
+.events { margin: .5rem 0; }
+.events h3 { margin: 0; font-size: 1rem; }
+.events ul { margin: .25rem 0; padding-left: 1.1rem; }
+.events li { margin-bottom: .5rem; }
+.source { display: block; font-size: .85rem; color: var(--muted); overflow-wrap: anywhere; }
+.members { font-size: .9rem; }
+details { margin: .5rem 0; }
+summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; text-decoration: underline; }
+.table { overflow-x: auto; }
+table { border-collapse: collapse; font-size: .85rem; font-variant-numeric: tabular-nums; }
+th, td { padding: .25rem .6rem .25rem 0; text-align: right; vertical-align: top; border-bottom: 1px solid var(--rule); }
+th:last-child, td:last-child { text-align: left; min-width: 16rem; }
+footer { border-top: 1px solid var(--rule); font-size: .85rem; color: var(--muted); }
+footer p { margin: .5rem 0; }

@@ -54,7 +54,7 @@ The Phase 1 pipeline (`src/fetch_equalized.py` → `parse_equalized.py` →
 - **2026-09-26** — AMENDED 2026-12-04 (CMA variant dropped; see that row). … Rejected: as-of-year membership, which introduces membership jumps (CRB 25→24→13; CMRB lost Wheatland and Strathmore) unrelated to the argument being tested.
 - **2026-09-26** — AMENDED 2026-10-02 (population basis only; see that row). … Rejected: raw FIR levels across municipalities, and an all-non-residential share (Edmonton levies no M&E tax, and linear/M&E move with provincial policy).
 - **2026-09-26** — AMENDED 2026-12-22 (part 3: the split screen moves through the years, not a snapshot).
-- **2026-09-27** — **`data/processed/core_ring_share.csv` is committed** (the only tracked processed output) so the merge gate runs `test_reproduces_upe01548`, and its `skipif` is removed: a missing file now fails … Rejected: fetching the PDFs in CI, since the gate is deliberately offline.
+- **2026-09-27** — AMENDED 2026-12-23 (`member_assessment.csv` is committed too; see that row). … Rejected: fetching the PDFs in CI, since the gate is deliberately offline.
 - **2026-09-28** — **For the 1998–2004 reports, the headline `nr` basis is NR *including railway*, flagged in `basis_note`** (Peter, 2026-09-28). … Rejected: leaving `nr` empty before taxation year 2004, which would start the headline 7 years later for a sub-0.1 pp purity gain.
 - **2026-09-28** — **The 1998 "City of Calgary (Part II)" row is summed into Calgary**, through an explicit `+` alias in `regions.csv` rather than by loosening the matched-twice guard.
 - **2026-09-29** — **The build fails on a new ring-member continuity anomaly** unless it is listed in `KNOWN_ANOMALIES` (Peter, 2026-09-29). … Rejected: a log-only warning (a guard nobody reads), and checking the core (its movement is the metric; a flat pp threshold flagged Edmonton's normal 5–10% moves).
@@ -90,6 +90,8 @@ The Phase 1 pipeline (`src/fetch_equalized.py` → `parse_equalized.py` →
 - **2026-12-22** — **Edmonton's and Calgary's panels share one year slider, 1997–2025** (Peter, 2026-12-22). … Rejected: keeping Calgary frozen at one year.
 - **2026-12-22** — **v1 of the map app is the map, the headline share and the events; the map colours core and ring in two hues and encodes no number** (Peter, 2026-12-22). … Rejected: a choropleth of member share (in 2025 the core holds 61% and 83%, so it would show one dark polygon among pale ones).
 - **2026-12-22** — **Events before 1997 sit at one `Before 1997` stop at the slider's left end; event ticks are marks, and selecting a year lists its events** (Peter, 2026-12-22). … Rejected: a slider from 1979 (18 stops with no share and no yearly boundaries); ticks as buttons (about 12 px a year at 390 px).
+- **2026-12-23** — **`data/processed/member_assessment.csv` is committed** (209 KB), as the source of the map app's Calgary CMA note (Peter, 2026-12-23). … Rejected: typing the figures into the page; committing `equalized_long.csv` (2.7 MB).
+- **2026-12-23** — **The hand-built tables stay in `LICENSE` carve-out 2, and the two `funding` events stay in `events.csv` but undrawn in v1** (Peter, 2026-12-23). … Rejected: licensing the tables separately; striking the events.
 
 ## Open work
 
@@ -105,7 +107,7 @@ The Phase 1 pipeline (`src/fetch_equalized.py` → `parse_equalized.py` →
 - **T-11. Track A — Strathcona multi-unit dedup rule.** Whole-building value is repeated per unit on some complexes and not others; naive sum $116.8 B, strict dedup $21.3 B (slightly under). A build-time data task, independent of licensing — and a `DATA_ISSUES.md` row whether or …
 - **T-15. Merge gate deps.** `requirements-ci.txt` is pytest-only. Add `openpyxl`/`pandas` etc. only when a test needs them; keep it offline.
 - **T-17. Recheck assumptions against council documents.** `docs/ASSUMPTIONS.md`'s `Council source` column names Edmonton council documents for A1, A11, A12, A13 and A15; all were `not_acquired` on 2026-12-05. `civic-docs-index` queued them as `wanted` that day (its …
-- **T-20. Phase 4 build: the v1 map app** (`docs/SPEC_phase1.md` §"Phase 4 build", decided 2026-12-22). One PR per step, guards first: 1. `src/build_web_data.py` and `web/data/`: built 2026-12-23. 2. The page, with d3 vendored. 3. The GitHub Pages deploy; publishing waits for …
+- **T-20. Phase 4 build: the v1 map app** (`docs/SPEC_phase1.md` §"Phase 4 build", decided 2026-12-22). One PR per step, guards first: 1. `src/build_web_data.py` and `web/data/`: built 2026-12-23, with the Calgary CMA note's figures. 2. The page, with d3 vendored: built …
 
 ## Known upstream data defects
 

@@ -19,6 +19,8 @@ data/processed/*
 !data/processed/.gitkeep
 # Committed so the merge gate runs test_reproduces_upe01548 (DECISIONS.md 2026-09-27)
 !data/processed/core_ring_share.csv
+# Committed as the source of the Calgary CMA note's figures (DECISIONS.md 2026-12-23)
+!data/processed/member_assessment.csv
 # Committed so the merge gate runs the FIR cross-checks in tests/test_parse_fir.py
 !data/processed/fir_long.csv
 # Committed so the merge gate runs the dashboard cross-check in tests/test_parse_fir.py

@@ -78,14 +78,13 @@ the lines that pass.
   day (its `docs/WANTED.md`); the owner fetches them on the laptop. When each text arrives, re-test the row, update its status and `Last reviewed`.
   A15 re-tested 2026-12-06 against FCS00406's report (130904): holds; Beaumont and the OIC's Discovery Lands added to its evidence.
   A13 re-tested 2026-12-15 against `edmonton-historical-tax-rates-2026`: it covers 2022–2026 only (not the pre-2014 gap); Edmonton residential and NR agree in all five years, now `test_edmonton_rates_match_the_city_rate_table`.
+  A1: 226107 (UPE01548 update, 2024-06-19) arrived 2026-12-23, `civic-docs-index` text `226107.txt`; its Attachment 1 (226108) is still to come. Not re-tested yet.
 
 - [ ] **T-20. Phase 4 build: the v1 map app** (`docs/SPEC_phase1.md` §"Phase 4 build",
   decided 2026-12-22). One PR per step, guards first:
-  1. `src/build_web_data.py` and `web/data/`: built 2026-12-23.
-  2. The page, with d3 vendored.
+  1. `src/build_web_data.py` and `web/data/`: built 2026-12-23, with the Calgary CMA note's figures.
+  2. The page, with d3 vendored: built 2026-12-23.
   3. The GitHub Pages deploy; publishing waits for Peter's go-ahead.
-  Also open there (Peter): committing `member_assessment.csv` for the Calgary CMA note
-  (needed by step 2), the hand-built tables' licence and the two `funding` events.
 
 ## Done
 

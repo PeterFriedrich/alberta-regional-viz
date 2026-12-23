@@ -5,10 +5,10 @@ docs/SPEC_phase1.md §"Phase 4 build" (decided 2026-12-22). Writes to `web/data/
 - `boundaries_edmonton.json`, `boundaries_calgary.json`: the committed boundary files,
   byte for byte.
 - `panels.json`: per region, its members, its `nr` share rows for 1997–2025, the
-  figures the share caveat quotes, and the events its panel draws.
+  figures the share caveat and the Calgary CMA note quote, and the events its panel draws.
 
 The build stops when a stop on the slider would have nothing or too much to draw, or
-when the caveat's wording is no longer true of the data. Events left out are logged.
+when the caveat's or the note's wording is no longer true of the data. Events left out are logged.
 
 Usage:
     python src/build_web_data.py [--out web/data]
@@ -30,6 +30,10 @@ BASIS = "nr"
 HEADLINE_START = 1999
 CAVEAT_FROM, CAVEAT_TO = 2015, 2025
 MEMBERSHIP = "2025 board membership applied to all years"
+# The board members outside the region's StatCan CMA (docs/SPEC_phase1.md §"Chart text for
+# the core share (decided 2026-11-25)"). Edmonton's CMA was not measured, so it has no note.
+CMA_LEAVES_OUT = {"calgary": ("foothills", "okotoks", "high_river")}
+NR_CLASSES = {"nr", "nr_incl_railway"}  # reports 1998-2004 print railway inside NR
 # v1 charts neither policing nor transfers, so it doesn't draw their events.
 NOT_DRAWN_KINDS = {"funding"}
 
@@ -80,6 +84,39 @@ def caveat_figures(rows: list[dict]) -> dict:
     return {"core_change": round(core, 6), "ring_change": round(ring, 6)}
 
 
+def cma_figures(rows: list[dict], assessment: list[dict], leaves_out: tuple) -> dict:
+    """What the CMA note quotes, in share points: how far the core's share rises without
+    `leaves_out`, and both falls. Checked from the headline start, once its claims hold."""
+    left_out, by_side = {}, {}
+    for a in assessment:
+        if a["class"] not in NR_CLASSES:
+            continue
+        year, value = int(a["taxation_year"]), int(a["value"])
+        by_side[year, a["role"]] = by_side.get((year, a["role"]), 0) + value
+        if a["muni_id"] in leaves_out:
+            left_out.setdefault(year, {})[a["muni_id"]] = value
+    board, cma = {}, {}
+    for r in rows:
+        year, core, ring = r["taxation_year"], r["core_value"], r["ring_value"]
+        sums = (by_side.get((year, "core")), by_side.get((year, "ring")))
+        if sums != (core, ring):
+            raise BuildError(f"cma {year}: members sum to {sums}, the share series has {(core, ring)}")
+        if set(left_out.get(year, {})) != set(leaves_out):
+            raise BuildError(f"cma {year}: no value for some of {leaves_out}")
+        if year >= HEADLINE_START:
+            board[year] = core / (core + ring)
+            cma[year] = core / (core + ring - sum(left_out[year].values()))
+    lift = [cma[y] - board[y] for y in board]
+    falls = [s[HEADLINE_START] - s[LAST_YEAR] for s in (board, cma)]
+    if not min(lift) > 0:
+        raise BuildError(f"cma: the share is higher in every year is false: {min(lift):+.4f}")
+    if not abs(falls[0] - falls[1]) < 0.01:
+        raise BuildError(f"cma: about the same fall is false: {falls[0]:.4f}, {falls[1]:.4f}")
+    return {"leaves_out": list(leaves_out), "lift_min": round(min(lift), 6),
+            "lift_max": round(max(lift), 6), "fall_board": round(falls[0], 6),
+            "fall_cma": round(falls[1], 6)}
+
+
 def check_boundaries(features: list[dict], members: set[str], snapshots: tuple) -> None:
     """One polygon per member in every year, and exactly the expected snapshots."""
     props = [f["properties"] for f in features]
@@ -118,6 +155,8 @@ def _read(path: Path) -> list[dict]:
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--share", type=Path, default=REPO / "data/processed/core_ring_share.csv")
+    ap.add_argument("--assessment", type=Path,
+                    default=REPO / "data/processed/member_assessment.csv")
     ap.add_argument("--regions", type=Path, default=REPO / "data/regions.csv")
     ap.add_argument("--events", type=Path, default=REPO / "data/events.csv")
     ap.add_argument("--boundaries", type=Path, default=REPO / "data/processed")
@@ -132,6 +171,7 @@ def main(argv=None):
                     args.out / "boundaries_calgary.json"),
     }
     share, regions = _read(args.share), _read(args.regions)
+    assessment = _read(args.assessment)
     events, left_out = split_events(_read(args.events), boundaries)
 
     panels, files = {}, {}
@@ -145,6 +185,9 @@ def main(argv=None):
         rows = nr_rows(share, region)
         panels[region] = {"members": members, "nr": rows, "caveat": caveat_figures(rows),
                           "events": events[region]}
+        if region in CMA_LEAVES_OUT:
+            panels[region]["cma"] = cma_figures(
+                rows, [a for a in assessment if a["region"] == region], CMA_LEAVES_OUT[region])
     files[args.out / "panels.json"] = (json.dumps({
         "first_year": FIRST_YEAR, "last_year": LAST_YEAR, "headline_start": HEADLINE_START,
         "caveat_years": [CAVEAT_FROM, CAVEAT_TO], "regions": panels,

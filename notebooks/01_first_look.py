@@ -41,7 +41,7 @@ import pandas as pd
 ROOT = Path.cwd().parent if Path.cwd().name == "notebooks" else Path.cwd()
 PROC = ROOT / "data" / "processed"
 share = pd.read_csv(PROC / "core_ring_share.csv")
-members = pd.read_csv(PROC / "member_assessment.csv")  # gitignored: rebuild with src/ first
+members = pd.read_csv(PROC / "member_assessment.csv")
 transfers = pd.read_csv(PROC / "transfers_per_capita.csv")
 spending = pd.read_csv(PROC / "spending_per_capita.csv")
 annex = pd.read_csv(ROOT / "data" / "annexations.csv", parse_dates=["effective"])
@@ -147,8 +147,8 @@ assert (board - ref.loc[HEAD:2025]).abs().max() < 1e-5
 lift = (cma - board) * 100
 falls = {k: (s[HEAD] - s[2025]) * 100 for k, s in (("board", board), ("cma", cma))}
 assert lift.min() > 0 and abs(falls["board"] - falls["cma"]) < 1, (lift.min(), falls)
-CMA = (f"Calgary's StatCan CMA leaves out Foothills County, Okotoks and High River. On that "
-       f"definition the core's nr share sits {lift.min():.1f}–{lift.max():.1f} pp higher in every "
+CMA = (f"Calgary's StatCan CMA leaves out Foothills County, Okotoks and High River. Without "
+       f"those three the core's nr share sits {lift.min():.1f}–{lift.max():.1f} pp higher in every "
        f"year, with about the same fall ({falls['cma']:.1f} pp against {falls['board']:.1f}, "
        f"{HEAD}–2025).")
 STYLE = {"nr": ("-", 2.0, "nr (headline)"), "nr_linear": ("--", 1.4, "nr + linear"),

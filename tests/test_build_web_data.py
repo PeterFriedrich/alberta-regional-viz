@@ -85,6 +85,39 @@ def test_a_caveat_the_data_no_longer_supports_stops_the_build(core, ring):
         bw.caveat_figures(bw.nr_rows(share_rows(core, ring), "r"))
 
 
+def assessment(drop=(), **values):
+    """share_rows() by member: a (left out of the CMA) and b make up the ring."""
+    out = []
+    for r in share_rows():
+        y, ring = int(r["taxation_year"]), int(r["ring_value"])
+        a = values.get("a", {}).get(y, 10)
+        cls = "nr_incl_railway" if y < 2004 else "nr"
+        for muni, role, v in (("city", "core", r["core_value"]), ("a", "ring", a), ("b", "ring", ring - a)):
+            if (muni, y) not in drop:
+                out.append({"muni_id": muni, "role": role, "taxation_year": str(y), "class": cls, "value": str(v)})
+        out.append({"muni_id": "a", "role": "ring", "taxation_year": str(y), "class": "nr_linear", "value": "9"})
+    return out
+
+
+def test_cma_figures_drop_the_left_out_members_from_the_ring():
+    got = bw.cma_figures(bw.nr_rows(share_rows(), "r"), assessment(a={1998: 5, 2025: 20}), ("a",))
+    # Lift: least in 2016 (700/1000 -> 700/990), most in 2025 (700/980). The capped
+    # 1998 (800/995) would be lower still and must not count.
+    assert got == {"leaves_out": ["a"], "lift_min": 0.007071, "lift_max": 0.014286,
+                   "fall_board": 0.1, "fall_cma": 0.093795}
+
+
+@pytest.mark.parametrize("rows, leaves_out, msg", [
+    (assessment(drop={("b", 2010)}), ("a",), "sum to"),                 # the two files disagree
+    (assessment(), ("a", "zz"), "no value"),                            # a member with no rows
+    (assessment(a={2010: 0}), ("a",), "higher in every year"),
+    (assessment(a={2025: 300}), ("a",), "same fall"),
+])
+def test_each_cma_check_fires(rows, leaves_out, msg):
+    with pytest.raises(bw.BuildError, match=f"cma.*{msg}"):
+        bw.cma_figures(bw.nr_rows(share_rows(), "r"), rows, leaves_out)
+
+
 GOOD = [feature("city", side="core"), feature("county", 1997, 2018), feature("county", 2019, 2025)]
 
 
@@ -171,6 +204,27 @@ def test_each_stop_selects_the_right_polygons(panels, region, snapshots):
                 if p["basis"] == "year_line" and p["valid_from"] <= y <= p["valid_to"]]
         assert sorted(hits) == members, y
     assert sorted(p["valid_from"] for p in feats if p["basis"] == "snapshot") == snapshots
+
+
+def test_cma_figures_equal_the_member_file(panels):
+    """Calgary's note, recomputed from the committed member file; Edmonton has none."""
+    out = {"foothills", "okotoks", "high_river"}
+    core, ring, cut = {}, {}, {}
+    for r in load(DATA / "processed" / "member_assessment.csv"):
+        if r["region"] == "calgary" and r["class"] in ("nr", "nr_incl_railway"):
+            y, v = int(r["taxation_year"]), int(r["value"])
+            side = core if r["role"] == "core" else ring
+            side[y] = side.get(y, 0) + v
+            cut[y] = cut.get(y, 0) + (v if r["muni_id"] in out else 0)
+    board = {y: core[y] / (core[y] + ring[y]) for y in YEARS[2:]}
+    cma = {y: core[y] / (core[y] + ring[y] - cut[y]) for y in YEARS[2:]}
+    lift = [cma[y] - board[y] for y in YEARS[2:]]
+    got = panels["regions"]["calgary"]["cma"]
+    assert set(got.pop("leaves_out")) == out
+    assert got == pytest.approx({"lift_min": min(lift), "lift_max": max(lift),
+                                 "fall_board": board[1999] - board[2025],
+                                 "fall_cma": cma[1999] - cma[2025]}, abs=1e-6)
+    assert "cma" not in panels["regions"]["edmonton"]
 
 
 def test_every_event_is_in_its_panel_or_named_as_left_out(panels, tmp_path, monkeypatch):

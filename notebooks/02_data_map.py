@@ -54,9 +54,8 @@ import data_map as dm  # noqa: E402
 # ## Pipeline
 #
 # Read left to right: publishers, the fetch steps, raw downloads, parse and build steps,
-# processed tables. `equalized_long.csv` and `member_assessment.csv` are gitignored, so a
-# fresh clone has to run `fetch_equalized` → `parse_equalized` → `build_share_series`
-# to get them; everything else under `processed/` is committed.
+# processed tables. `equalized_long.csv` is gitignored, so a fresh clone has to run
+# `fetch_equalized` → `parse_equalized` to get it; everything else under `processed/` is committed.
 
 # %%
 dm.draw(dm.pipeline_graph())
