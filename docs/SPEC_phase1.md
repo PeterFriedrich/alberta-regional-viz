@@ -921,10 +921,12 @@ dollars after 2015, and most of the share's fall came after it).
    stop shows, no DOM), `web/app.js` (drawing), `web/styles.css`, and d3 in
    `web/vendor/` with its notice and `LICENSE` carve-out 3. Event ticks sit on each
    panel's chart, on the same years as its line. Both maps share one scale. Checked in
-   headless Chromium at 390 px and 1200 px, by keyboard, with reduced motion; no
-   committed test drives a browser.
-3. The GitHub Pages deploy, stamping asset URLs (`docs/WEB_CACHE_BUSTING.md`).
-   Publishing the site waits for Peter's go-ahead.
+   headless Chromium at 390 px and 1200 px, by keyboard, with reduced motion.
+3. The GitHub Pages deploy, built 2026-12-23: `scripts/build_site.py` stamps the script
+   and stylesheet URLs (`docs/WEB_CACHE_BUSTING.md`), `tools/verify_page/verify.js` drives
+   the built page in Chromium and WebKit, and `.github/workflows/deploy.yml` publishes it.
+   The workflow publishes only when started by hand, and that waits for Peter's
+   go-ahead; on a PR that touches the page it builds and checks, and publishes nothing.
 
 ### Settled 2026-12-23 (Peter)
 

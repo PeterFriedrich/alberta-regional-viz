@@ -3,12 +3,12 @@
 (function () {
   const REGIONS = ["edmonton", "calgary"];
   const MAP = { width: 480, height: 440, pad: 6 };
-  const CHART = { width: 480, height: 230, left: 40, right: 14, top: 14, bottom: 46 };
+  const CHART = { width: 480, height: 230, left: 50, right: 24, top: 14, bottom: 46 };
   const STEP_MS = 700;
   // Central meridian of 10-TM (Forest), the projection the boundaries were built in.
   const projection = () => d3.geoTransverseMercator().rotate([115, 0]);
 
-  const load = (name) => fetch(`data/${name}.json`).then((r) => {
+  const load = (name) => fetch(`data/${name}.json`, { cache: "no-cache" }).then((r) => {
     if (!r.ok) throw new Error(`${name}: HTTP ${r.status}`);
     return r.json();
   });
