@@ -1,0 +1,65 @@
+name: Deploy site
+
+# Publishes web/ to GitHub Pages, only when someone starts it by hand (Actions →
+# Deploy site → Run workflow). A PR that touches the page runs the build job alone,
+# which publishes nothing. The data is committed, so nothing is downloaded or rebuilt.
+# The browser check runs before the upload, so a red run leaves the last good site live.
+
+on:
+  workflow_dispatch: {}
+  pull_request:
+    paths:
+      - 'web/**'
+      - 'scripts/build_site.py'
+      - 'tools/verify_page/**'
+      - '.github/workflows/deploy.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
+
+      - name: Build the site with stamped asset URLs
+        run: python3 scripts/build_site.py --out _site
+
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version: '22'
+
+      - name: Install the browsers
+        working-directory: tools/verify_page
+        run: |
+          npm ci
+          npx playwright install --with-deps chromium webkit
+
+      - name: Check the built page in a browser
+        run: |
+          node tools/verify_page/verify.js _site --stamped
+          node tools/verify_page/verify.js _site --stamped --webkit
+
+      - if: github.event_name == 'workflow_dispatch'
+        uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        with:
+          path: _site
+
+  deploy:
+    if: github.event_name == 'workflow_dispatch'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

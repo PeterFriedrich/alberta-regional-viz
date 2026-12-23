@@ -84,7 +84,8 @@ the lines that pass.
   decided 2026-12-22). One PR per step, guards first:
   1. `src/build_web_data.py` and `web/data/`: built 2026-12-23, with the Calgary CMA note's figures.
   2. The page, with d3 vendored: built 2026-12-23.
-  3. The GitHub Pages deploy; publishing waits for Peter's go-ahead.
+  3. The GitHub Pages deploy: built 2026-12-23, started by hand. Publishing waits for
+     Peter's go-ahead; then decide whether a push to `master` publishes by itself.
 
 ## Done
 
