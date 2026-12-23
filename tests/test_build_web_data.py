@@ -100,8 +100,9 @@ def assessment(drop=(), **values):
 
 
 def test_cma_figures_drop_the_left_out_members_from_the_ring():
-    got = bw.cma_figures(bw.nr_rows(share_rows(), "r"), assessment(a={2025: 20}), ("a",))
-    # Lift: least in 2016 (700/1000 -> 700/990), most in 2025 (700/980). 1999 is 800/990.
+    got = bw.cma_figures(bw.nr_rows(share_rows(), "r"), assessment(a={1998: 5, 2025: 20}), ("a",))
+    # Lift: least in 2016 (700/1000 -> 700/990), most in 2025 (700/980). The capped
+    # 1998 (800/995) would be lower still and must not count.
     assert got == {"leaves_out": ["a"], "lift_min": 0.007071, "lift_max": 0.014286,
                    "fall_board": 0.1, "fall_cma": 0.093795}
 
