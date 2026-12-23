@@ -78,7 +78,8 @@ the lines that pass.
   day (its `docs/WANTED.md`); the owner fetches them on the laptop. When each text arrives, re-test the row, update its status and `Last reviewed`.
   A15 re-tested 2026-12-06 against FCS00406's report (130904): holds; Beaumont and the OIC's Discovery Lands added to its evidence.
   A13 re-tested 2026-12-15 against `edmonton-historical-tax-rates-2026`: it covers 2022–2026 only (not the pre-2014 gap); Edmonton residential and NR agree in all five years, now `test_edmonton_rates_match_the_city_rate_table`.
-  A1: 226107 (UPE01548 update, 2024-06-19) arrived 2026-12-23, `civic-docs-index` text `226107.txt`; its Attachment 1 (226108) is still to come. Not re-tested yet.
+  A1: 226107 (UPE01548 update, 2024-06-19) arrived 2026-12-23, and its Attachment 1 (226108) the same day. Re-tested 2026-12-23: neither says what kind of year
+  the 72% and 60% are, so A1 stays SUPPORTED. The attachment's rate ratios (2010, 2022) are now a guard on A13.
 
 - [ ] **T-20. Phase 4 build: the v1 map app** (`docs/SPEC_phase1.md` §"Phase 4 build",
   decided 2026-12-22). One PR per step, guards first:
