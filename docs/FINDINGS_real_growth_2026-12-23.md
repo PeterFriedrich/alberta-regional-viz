@@ -61,9 +61,8 @@ Share of real growth in Edmonton, with the total forced to the City's:
   Edmonton property losing 0.3 to 0.5 points a year more than the ring's.
 - The test can fail: over 2010–2022, revaluing the ring one point a year faster
   than Edmonton would give 48%, and one point slower 34%.
-- The City does not say how many changes it summed. Its per-capita figures fit
-  neither count exactly ($997 / $3,583 with 13, $1,068 / $3,847 with 12, on our
-  population series, against its $1,023 / $3,859).
+- FCS02483 does not say how many changes it summed. The Fiscal Gap report does
+  (236515, below): its source is equalized reports 2012–2024, so 12 changes.
 - On `nr` (without linear) the long window gives 45.0% to 45.8% and fails, as
   expected if the City worked from the table basis, `nr_linear`.
 
@@ -96,6 +95,32 @@ are weak evidence: self-reported construction cost, with no demolitions or land,
 and industrial permits include machinery that `nr_linear` excludes. One
 untraced value moves the share by 25 points.
 
+## Added the same day: the City's Fiscal Gap report (236515)
+
+FCS02218 Attachment 1 (2024-10-09), text held since 2026-11-27 and missed by the
+run above. It repeats the $29.9B estimate and adds three things.
+
+1. **Edmonton's own real growth**, sourced to the City and not to the equalized
+   reports: $8.6B over 2014–2023, 2024 dollars (p. 101). Annual growth fell from
+   $1,600 per capita in 2015 to $365 in 2023 (p. 94, smoothed over three years).
+2. **The regional estimate's source**: equalized reports 2012–2024 (p. 95).
+3. **Unequal revaluation, in the City's words** (p. 98): office fell from 21% of
+   Edmonton's non-residential assessment in 2010 to 10% in 2024, and Edmonton
+   held most of the region's office space.
+
+Set against the core's `nr_linear`, with the $8.6B spread evenly in real terms:
+
+| If "2014–2023" means | Core value | Real growth, nominal | Property already there |
+|---|---|---|---|
+| assessment years | $41.23B → $41.32B | $7.33B | −$7.24B (−17.6%) |
+| tax years (assessment 2013–2022) | $37.96B → $40.88B | $7.15B | −$4.22B (−11.1%) |
+
+So existing non-residential property in Edmonton lost value over the decade in
+which most of the share's fall happened. The core half of A12 is answered:
+revaluation was part of the fall. The ring half is not: no source here splits
+the ring's rise, so how much of the fall is revaluation stays unknown. The even
+spread and the match between the City's roll and equalized values are assumptions.
+
 ## What would settle it
 
 From the City: the yearly market shifts it used, whether they differ by
@@ -108,4 +133,4 @@ share falls "through new construction or through revaluation", stays right as
 written. The $29.9B figures should not go on the page without the method.
 
 Scripts: `/home/opc/research/alberta-regional-viz/real_growth_2026-12-23/`
-(`real_growth.py`, then `followup.py`).
+(`real_growth.py`, `followup.py`, `own_roll.py`).
