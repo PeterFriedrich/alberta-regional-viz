@@ -776,7 +776,18 @@
      "title": "Land withdrawn from Calgary to Rocky View (O.C. 210/2023)",
      "source": "City of Calgary layer g9nd-fuwf (year_withdrawn 2023); the Order is not read (docs/ASSUMPTIONS.md A22)"
     }
-   ]
+   ],
+   "cma": {
+    "leaves_out": [
+     "foothills",
+     "okotoks",
+     "high_river"
+    ],
+    "lift_min": 0.014725,
+    "lift_max": 0.023685,
+    "fall_board": 0.128904,
+    "fall_cma": 0.12067
+   }
   }
  }
 }

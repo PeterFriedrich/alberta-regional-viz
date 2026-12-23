@@ -405,6 +405,22 @@ def test_every_vanished_municipality_is_classified():
     assert vanished_names(rows, regions) == NOT_MEMBER
 
 
+def test_the_member_file_sums_to_the_share_series():
+    """Both committed outputs come from one build: every side, year and basis."""
+    proc = REPO / "data/processed"
+    sums = {}
+    for r in csv.DictReader((proc / "member_assessment.csv").open()):
+        for basis in bss.BASES:
+            if r["class"] in bss.BASES[basis] + bss.OLD_BASES[basis]:
+                k = (r["region"], r["report_year"], basis, r["role"])
+                sums[k] = sums.get(k, 0) + int(r["value"])
+    want = {}
+    for r in csv.DictReader((proc / "core_ring_share.csv").open()):
+        for side in ("core", "ring"):
+            want[(r["region"], r["report_year"], r["basis"], side)] = int(r[f"{side}_value"])
+    assert sums == want
+
+
 def test_absorbed_villages_are_parts_of_their_member_and_in_the_crosswalk():
     regions = bss.load_regions(REPO / "data/regions.csv")
     by_id = {r["muni_id"]: r for r in regions}
