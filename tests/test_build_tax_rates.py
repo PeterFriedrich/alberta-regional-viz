@@ -253,3 +253,20 @@ def test_edmonton_rates_match_the_city_rate_table():
     for year, rates in EDMONTON_CITY_TABLE.items():
         for cls, want in rates.items():
             assert abs(got[(year, cls)] - want) < 5e-5, (year, cls, got[(year, cls)], want)
+
+
+def test_edmonton_to_ring_nr_rate_ratio_matches_upe01548():
+    """UPE01548 Attachment 1 (2024-06-19, Attachment 6, W14): Edmonton's non-residential
+    rate was 1.5 times the average rate of surrounding municipalities in 2010 and 2.3 times
+    in 2022, "the average of all EMRB municipalities excluding Edmonton". A simple mean
+    reproduces both only when the City's years are taxation years."""
+    def ratio(year):
+        rates = [(r["role"], float(r["mill_rate"])) for r in OUT
+                 if r["region"] == "edmonton" and r["level"] == "member" and r["class"] == "nr"
+                 and int(r["taxation_year"]) == year]
+        ring = [rate for role, rate in rates if role == "ring"]
+        assert len(ring) == 12, year
+        return round(dict(rates)["core"] / statistics.mean(ring), 1)
+
+    fits = [k for k in (-2, -1, 0, 1, 2) if (ratio(2010 + k), ratio(2022 + k)) == (1.5, 2.3)]
+    assert fits == [0]
