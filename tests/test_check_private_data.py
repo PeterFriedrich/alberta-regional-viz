@@ -425,3 +425,272 @@ def test_a_leak_already_removed_from_the_remote_is_not_pushed_back(repo):
                    env=repo.env, check=True)
     code, out = repo.push()
     assert code != 0 and "a.txt:1: matches a private amount" in out, out
+
+
+# Gaps found by the two reviews after the merge (docs/FINDINGS_private_data_check.md, R1-R20).
+
+@pytest.mark.parametrize("text", [
+    "2026-03-04 48213.77\n", "2026-03-04 48,213.77\n", "219 500 48,213.77\n", "73 190 500\n",
+    "[7,61.25]\n", "48,213.77CR\n", "48213.77CADtotal\n", "totalCAD48213.77\n", "48213.77EUR\n", "48213.77cad\n", "73190km\n",
+    "48\u2009213.77\n", "48'213.77\n", "48213.770000000004\n", "48213.769999999997\n",
+    '"Cash\\t48213.77"\n', '"total\\n48213.77"\n', '"48\\u00a0213.77"\n',
+    '"print(\\"a\\\\t48213.77\\")"\n', "48&nbsp;213.77\n", "?x=%2048213.77\n"])
+def test_an_amount_is_read_every_plausible_way(repo, text):
+    repo.write("a.txt", text)
+    code, out = repo.commit()
+    assert code != 0 and "a.txt:1: matches a private amount" in out, out
+
+
+@pytest.mark.parametrize("text", [
+    "a3f73190bc91\n", "v73190\n", "1.2.73190\n", "0x73190ff\n", "73190abcde\n", "148213.77\n",
+    "9" * 5000 + "\n"])
+def test_a_number_inside_something_else_goes_through(repo, text):
+    repo.write("a.txt", text)
+    code, out = repo.commit()
+    assert code == 0, out
+
+
+@pytest.mark.parametrize("name, private, public", [
+    ("s.md", "paid 2026-03-04 219.36\n", "219.36\n"),
+    ("s.json", "[7,219.36]\n", "219.36\n"),
+    ("s.json", "[7,219.36, 5]\n", "219.36\n"),
+    ("s.json", '"Cash\\t90817.26"\n', "90817.26\n"),
+    ("s.csv", '"stray quote\n7,219.36\n', "219.36\n")])
+def test_a_private_amount_beside_another_number_is_collected(repo, name, private, public):
+    repo.write("data/raw/private/" + name, private)
+    repo.write("a.txt", public)
+    assert repo.commit()[0] != 0
+
+
+@pytest.mark.parametrize("cell", ['"-90,817.26"', '"CAD 90,817.26"', '"$90,817.26"', '"90,817.26"'])
+def test_a_quoted_private_cell_is_one_amount(repo, cell):
+    repo.write("data/raw/private/s.csv", "x," + cell + ",y\n")
+    repo.write("a.txt", "817.26\n")
+    code, out = repo.commit()
+    assert code == 0, out
+    repo.write("a.txt", "90817.26\n")
+    assert repo.commit()[0] != 0
+
+
+@pytest.mark.parametrize("term, text", [
+    ("Qu\u00e9bec Trust", "Que\u0301bec Trust"), ("Qu\u00e9bec Trust", "Quebec Trust"),
+    ("Qu\u00e9bec Trust", '"Qu\\u00e9bec Trust"'), ("O'Dell Bank", "O\u2019Dell Bank"),
+    ("Fern & Wick", "Fern &amp; Wick"), ("Fernwick Mutual", "Fernwick%20Mutual"),
+    ("Fernwick Mutual", "Fernwick, Mutual"), ("Fernwick Mutual", "Fernwick.Mutual"),
+    ("Fernwick Mutual", "# at Fernwick\n# Mutual"), ("Fernwick Mutual", '"at\\tFernwick Mutual"'),
+    ("Fernwick, Ann", "Fernwick Ann"), ("St. Albert Trust", "St Albert Trust"),
+    ("St. Albert Trust", "St. Albert Trust"), ("Fernwick Inc.", "Fernwick Inc")])
+def test_a_name_written_another_way_is_refused(repo, term, text):
+    repo.write("data/raw/private/leak_terms.txt", term + "\n")
+    repo.write("a.txt", text + "\n")
+    code, out = repo.commit()
+    assert code != 0 and "a.txt:1: matches a private name" in out, out
+
+
+def test_a_name_is_not_joined_across_a_sentence_end(repo):
+    repo.write("a.txt", "We like Fernwick. Mutual respect matters.\n")
+    assert repo.commit()[0] == 0
+
+
+def private_git(repo):
+    for a in (("init", "-q"), ("config", "user.email", "t@example.com"),
+              ("config", "user.name", "T"), ("add", "-A"), ("commit", "-qm", "a")):
+        repo.git(*a, cwd=repo.private)
+
+
+@pytest.mark.parametrize("attributes", ["", "*.md -diff\n"])
+def test_a_private_amount_since_overwritten_is_still_private(repo, attributes):
+    repo.write("data/raw/private/.gitattributes", attributes)
+    private_git(repo)
+    repo.write("data/raw/private/ledger.md", "balance 50111.22\n")
+    repo.git("commit", "-qam", "b", cwd=repo.private)
+    repo.write("a.txt", "48213.77\n")
+    code, out = repo.commit()
+    assert code != 0 and "a.txt:1: matches a private amount" in out, out
+    repo.write("a.txt", LEDGER)  # the whole old file
+    code, out = repo.commit()
+    assert "a.txt: matches a private file" in out, out
+    repo.write("a.txt", "fine\n")
+    assert repo.commit()[0] == 0
+    code, out = repo.push()
+    assert code == 0 and "NOT compared" not in out, out
+
+
+def test_a_worktree_reads_the_private_history_not_its_own(repo):
+    # In a worktree's hook git sets GIT_DIR, which would send the log to the public repo.
+    private_git(repo)
+    repo.write("data/raw/private/ledger.md", "balance 50111.22\n")
+    repo.git("commit", "-qam", "b", cwd=repo.private)
+    wt = repo.tmp / "wt"
+    repo.git("worktree", "add", "-q", "-b", "side", str(wt))
+    (wt / "a.txt").write_text("48213.77\n")
+    code, out = repo.commit(cwd=wt)
+    assert code != 0 and "a.txt:1: matches a private amount" in out, out
+
+
+def test_an_amount_the_allow_list_or_an_old_term_list_held_is_not_private_history(repo):
+    repo.write("data/raw/private/leak_allow.txt", "90817.26  # public\n")
+    private_git(repo)
+    (repo.private / "leak_allow.txt").unlink()
+    repo.git("commit", "-qam", "b", cwd=repo.private)
+    repo.write("a.txt", "90817.26\n")
+    assert repo.commit()[0] == 0
+
+
+def test_a_private_folder_without_history_is_reported_at_push(repo):
+    repo.write("a.txt", "fine\n")
+    repo.commit()
+    code, out = repo.push()
+    assert code == 0 and "isn't a git clone" in out, out
+
+
+def test_the_push_url_is_asked_what_is_public(repo):
+    public = repo.tmp / "public.git"
+    repo.git("clone", "-q", "--bare", str(repo.origin), str(public))
+    repo.leak("a.txt", "48213.77\n")
+    repo.git("push", "-q", "--no-verify", "origin", "feat")  # the fetch side only
+    repo.git("remote", "set-url", "--push", "origin", str(public))
+    assert repo.push()[0] != 0
+
+
+def test_a_remote_that_moved_on_does_not_make_old_commits_look_new(repo):
+    repo.leak("old.txt", "48213.77\n")
+    repo.git("push", "-q", "--no-verify", "origin", "feat:master")
+    other = repo.tmp / "other"
+    repo.git("clone", "-q", str(repo.origin), str(other))
+    for a in (("config", "user.email", "t@example.com"), ("config", "user.name", "T"),
+              ("commit", "-q", "--allow-empty", "-m", "x"), ("push", "-q", "origin", "master")):
+        repo.git(*a, cwd=other)
+    repo.write("b.txt", "fine\n")
+    assert repo.commit()[0] == 0
+    refs = repo.git("for-each-ref").stdout
+    code, out = repo.push()
+    assert code == 0, out
+    assert [r for r in repo.git("for-each-ref").stdout.splitlines()
+            if not r.endswith("refs/remotes/origin/feat")] == [
+                r for r in refs.splitlines() if not r.endswith("refs/remotes/origin/feat")]
+
+
+def test_a_link_that_leads_nowhere_refuses(repo):
+    (repo.private / "gone").symlink_to(repo.tmp / "nowhere")
+    repo.write("a.txt", "fine\n")
+    code, out = repo.commit()
+    assert code != 0 and "a link in the private clone leads nowhere" in out, out
+
+
+@pytest.mark.parametrize("link_first", [True, False])
+def test_a_linked_folders_files_are_allowed_by_their_real_path(repo, link_first):
+    prose = "ordinary prose, long enough to count as a copy\n"
+    if link_first:  # some filesystems list in creation order
+        (repo.private / "alink").symlink_to(repo.private / "real")
+    repo.write("data/raw/private/real/f.md", prose)
+    if not link_first:
+        (repo.private / "alink").symlink_to(repo.private / "real")
+    repo.write("data/raw/private/leak_allow.txt", "real/f.md  # published\n")
+    repo.write("a.txt", prose)
+    code, out = repo.commit()
+    assert code == 0 and "clear nothing" not in out, out
+
+
+def test_a_link_into_the_public_repo_makes_nothing_private(repo):
+    repo.write("docs/p.md", "population 91234\n")
+    assert repo.commit()[0] == 0
+    (repo.private / "back").symlink_to(repo.work / "docs")
+    repo.write("a.txt", "population 91234\n")
+    assert repo.commit()[0] != 0  # not on the trunk yet, so not public yet
+    repo.git("push", "-q", "--no-verify", "origin", "feat:master")
+    code, out = repo.commit()
+    assert code == 0, out
+
+
+@pytest.mark.parametrize("entry", ["CAD 73,190", "73,190 CAD", "-73190", "($73,190)", "C$73190"])
+def test_an_allow_entry_may_carry_a_sign_or_a_currency(repo, entry):
+    repo.write("data/raw/private/leak_allow.txt", entry + "  # fine\n")
+    repo.write("a.txt", "73190\n")
+    code, out = repo.commit()
+    assert code == 0 and "clear nothing" not in out, out
+
+
+def test_an_allow_entry_that_clears_nothing_is_reported_by_line(repo):
+    repo.write("data/raw/private/leak_allow.txt",
+               "zq  # a term\nledger.md  # a file\nabout 73190  # neither\n")
+    repo.write("a.txt", "fine\n")
+    code, out = repo.commit()
+    assert code == 0 and "line(s) 3 clear nothing" in out, out
+
+
+def test_a_private_name_as_author_is_refused_at_push(repo):
+    repo.write("a.txt", "fine\n")
+    repo.commit("work", "-q", "--author", "Fernwick Mutual <x@example.com>")
+    code, out = repo.push()
+    assert code != 0 and "author: matches a private name" in out, out
+
+
+def test_a_hash_line_is_checked_when_git_will_keep_it(repo):
+    repo.write("a.txt", "fine\n")
+    code, out = repo.commit("work\n\n#48213.77 x")
+    assert code != 0 and "commit message:3: matches a private amount" in out, out
+
+
+# Gaps found by /code-review on the fix.
+
+def test_a_first_push_to_an_empty_remote_works(repo):
+    empty = repo.tmp / "empty.git"
+    repo.git("init", "-q", "--bare", str(empty))
+    repo.git("remote", "add", "new", str(empty))
+    code, out = repo.say(repo.git("push", "new", "feat", check=False))
+    assert code == 0, out
+
+
+def test_a_binary_file_in_the_private_history_adds_no_amounts(repo):
+    repo.write("data/raw/private/s.pdf", b"%PDF \0\1\n0000081234 00000 n\n")
+    private_git(repo)
+    repo.write("a.txt", "81234\n")
+    assert repo.commit()[0] == 0
+
+
+def test_an_old_utf16_file_is_read(repo):
+    repo.write("data/raw/private/s.txt", "90817.26\n".encode("utf-16"))
+    private_git(repo)
+    (repo.private / "s.txt").unlink()
+    repo.write("a.txt", "90817.26\n")
+    assert repo.commit()[0] != 0
+
+
+def test_padding_zeros_do_not_make_a_number_distinctive(repo):
+    repo.write("data/raw/private/s.csv", "0.00000012,1.00000001,0.00000,1.500000\n")
+    repo.write("a.txt", "0.00000 0.00000034 1.000000 1.500000\n")
+    code, out = repo.commit()
+    assert code == 0, out
+
+
+def test_a_public_file_with_private_edits_not_yet_pushed_is_private(repo):
+    repo.write("docs/l.md", "placeholder\n")
+    repo.commit()
+    repo.git("push", "-q", "--no-verify", "origin", "feat:master")
+    (repo.private / "l.md").symlink_to(repo.work / "docs/l.md")
+    repo.write("docs/l.md", "balance 90817.26\n")
+    assert repo.commit()[0] != 0
+
+
+def test_an_allow_entry_with_float_noise_clears_it(repo):
+    repo.write("data/raw/private/s.md", "51234.680000000004\n")
+    repo.write("data/raw/private/leak_allow.txt", "51234.680000000004  # public\n")
+    repo.write("a.txt", "51234.680000000004 and 51234.68\n")
+    code, out = repo.commit()
+    assert code == 0, out
+
+
+def test_a_name_in_a_windows_1252_file_is_refused(repo):
+    repo.write("data/raw/private/leak_terms.txt", "Qu\u00e9bec Trust\n")
+    repo.write("a.csv", "Qu\u00e9bec Trust,1\n".encode("cp1252"))
+    assert repo.commit()[0] != 0
+    repo.write("a.csv", "Qu\u00e9bec Trust,\u20ac\n".encode("cp1252") + "Qu\u00e9bec\n".encode())
+    code, out = repo.commit()
+    assert code != 0 and "a.csv:1:" in out, out
+
+
+def test_a_short_term_with_full_stops_keeps_its_case(repo):
+    repo.write("data/raw/private/leak_terms.txt", "U.S.\n")
+    repo.write("a.txt", "tell us\n")
+    assert repo.commit()[0] == 0

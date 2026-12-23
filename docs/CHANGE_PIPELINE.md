@@ -32,6 +32,9 @@ own copy; `copier update` keeps that edit.
      that this exists. Offer it; don't make it unasked.
 2. **Reproduce before you fix.** An open TODO item can be stale: re-measure
    its stated cause first.
+   - **A bug fix ships with a test that reproduces the bug:** red before the
+     fix, green after. If a test isn't practical, say why on the `Tested:`
+     line.
    - **Search `docs/DECISIONS.md` before changing a behaviour or a number**,
      for the file, function or term you're about to change. Say what it found
      in the plan or the description, or "no decision found". Checking "when
