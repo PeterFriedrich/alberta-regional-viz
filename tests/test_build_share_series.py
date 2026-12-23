@@ -185,6 +185,15 @@ def test_2024_report_matches_the_city_table_to_the_dollar():
         assert int(r["taxation_year"]) == 2023
 
 
+def test_every_year_matches_the_citys_share_slide():
+    """City of Edmonton FCS02483 presentation, slide 19 (2024-06-19, eSCRIBE 226116): Edmonton's
+    share of regional non-residential assessment, as printed, by assessment year (report - 2)."""
+    s = _series()
+    printed = dict(zip(range(2008, 2023), (72, 71, 71, 68, 69, 68, 66, 65, 64, 63, 63, 62, 61, 60, 60)))
+    ours = {y: round(100 * float(s[("edmonton", y + 2, "nr_linear")]["core_share"])) for y in printed}
+    assert ours == printed
+
+
 def test_only_the_scanned_years_are_filled_from_fir():
     """Report years 2008-2010 come from FIR's EA schedule and say so; every other
     year is the PDF. A filled row's values are FIR's own."""

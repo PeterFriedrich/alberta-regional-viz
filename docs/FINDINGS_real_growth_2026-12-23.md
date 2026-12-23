@@ -37,6 +37,10 @@ Either way the estimate says nothing about 2023–2025 or about Calgary.
 
 ## Verdict: A12 stays UNVERIFIED
 
+**Settled by the slides, last section:** the City's estimate applies Edmonton's
+own yearly market shift to the ring. It assumes what A12 asks and cannot test it.
+The sections between are the run in the order it happened.
+
 Criterion R holds for 2010–2022 and is borderline for 2018–2022, so it is not
 met as written. The fallback rule then reads "supports A12 for 2010–2022".
 A12's status does not move on that, for two reasons: the estimate behaves
@@ -61,8 +65,8 @@ Share of real growth in Edmonton, with the total forced to the City's:
   Edmonton property losing 0.3 to 0.5 points a year more than the ring's.
 - The test can fail: over 2010–2022, revaluing the ring one point a year faster
   than Edmonton would give 48%, and one point slower 34%.
-- FCS02483 does not say how many changes it summed. The Fiscal Gap report does
-  (236515, below): its source is equalized reports 2012–2024, so 12 changes.
+- FCS02483 does not say how many changes it summed. Its slide 22 shows 13 yearly
+  values, 2010 to 2022.
 - On `nr` (without linear) the long window gives 45.0% to 45.8% and fails, as
   expected if the City worked from the table basis, `nr_linear`.
 
@@ -103,7 +107,7 @@ run above. It repeats the $29.9B estimate and adds three things.
 1. **Edmonton's own real growth**, sourced to the City and not to the equalized
    reports: $8.6B over 2014–2023, 2024 dollars (p. 101). Annual growth fell from
    $1,600 per capita in 2015 to $365 in 2023 (p. 94, smoothed over three years).
-2. **The regional estimate's source**: equalized reports 2012–2024 (p. 95).
+2. **The regional estimate's source**: equalized reports, cited as 2012–2024 (p. 95).
 3. **Unequal revaluation, in the City's words** (p. 98): office fell from 21% of
    Edmonton's non-residential assessment in 2010 to 10% in 2024, and Edmonton
    held most of the region's office space.
@@ -121,11 +125,46 @@ revaluation was part of the fall. The ring half is not: no source here splits
 the ring's rise, so how much of the fall is revaluation stays unknown. The even
 spread and the match between the City's roll and equalized values are assumptions.
 
+## Added the same day: the slides (226116) show the method
+
+Slide 22 charts real growth per capita by year for Edmonton and for the other 12,
+2010 to 2022. The bars were measured from the PDF (gridlines as the scale) and
+turned into dollars with our population series, then scaled to the City's totals.
+
+For each year, take the market shift implied by Edmonton's own bar and our
+Edmonton values, apply it to the ring's values, and compare the growth that
+leaves with the City's ring bar:
+
+| Shift applied to the ring | Correlation, 13 years | RMS error |
+|---|---|---|
+| Edmonton's own, same year | 0.98 | $0.18B |
+| None | 0.39 | $1.00B |
+| CPI | 0.48 | $1.16B |
+| Edmonton's 13-year mean | 0.39 | $0.99B |
+| Edmonton's own, one year early or late (unscaled) | −0.10, 0.01 | $1.2B, $1.3B |
+
+Shuffling Edmonton's shifts across years 5,000 times never got below $0.50B.
+The largest gap is 2022, where the method gives −$0.43B and the ring's bar sits
+at zero. So "common assumptions" means Edmonton's market shift for everyone.
+This is inferred from the figures; the City has not said it.
+
+What that leaves: the 41% / 59% split is right only if ring property was
+revalued like Edmonton's, office buildings included. If the ring's property held
+its value better, the City overstates the ring's growth.
+
+CR_8017 (88576, 2021, p. 3) adds a City-only statement: over the five years to
+2020 the non-residential base fell by $2.6B, because existing property "dropped
+more in value than it has gained in new construction". That agrees with the
+table above for Edmonton.
+
+Slide 19 prints Edmonton's share for 2008–2022. All 15 values match our
+`nr_linear` series at report year − 2 (`test_every_year_matches_the_citys_share_slide`),
+which closes the gap A1 had left.
+
 ## What would settle it
 
-From the City: the yearly market shifts it used, whether they differ by
-municipality, and real growth by year and municipality. From the ring
-municipalities: assessment change split into growth and market value, which
+From the City: confirmation of the method above; its own yearly growth is on the
+slides. From the ring municipalities, which now matter most: assessment change split into growth and market value, which
 their assessors calculate from the roll.
 
 No published number rests on the City's estimate. The page's caveat, that the
@@ -133,4 +172,5 @@ share falls "through new construction or through revaluation", stays right as
 written. The $29.9B figures should not go on the page without the method.
 
 Scripts: `/home/opc/research/alberta-regional-viz/real_growth_2026-12-23/`
-(`real_growth.py`, `followup.py`, `own_roll.py`).
+(`real_growth.py`, `followup.py`, `own_roll.py`,
+`slides_digitize.py`, `yearly.py`).
