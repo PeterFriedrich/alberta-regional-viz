@@ -83,6 +83,7 @@ the lines that pass.
   A1 again the same day, against FCS02483's tables (226115): the City's 2022 is the assessment year, and its 2024-report totals match ours to the dollar
   (`test_2024_report_matches_the_city_table_to_the_dollar`).
   A12: tested 2026-12-23 against FCS02483's real-growth estimate (226114); stays UNVERIFIED (`docs/FINDINGS_real_growth_2026-12-23.md`).
+  FCS02218 Attachment 1 (236515) then showed Edmonton's existing property lost value over 2014–2023, so revaluation is part of the fall; the ring's half has no source.
   Next: ask the City for its yearly market shifts, whether they differ by municipality, and real growth by year and municipality.
 
 - [ ] **T-20. Phase 4 build: the v1 map app** (`docs/SPEC_phase1.md` §"Phase 4 build",
