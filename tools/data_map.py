@@ -54,11 +54,16 @@ def _module_io(path: Path) -> dict:
     # A directory argument joined to a literal (`args.out_dir / "x.csv"`) names the real files.
     joined = defaultdict(list)
     for n in ast.walk(tree):
-        if (isinstance(n, ast.BinOp) and isinstance(n.op, ast.Div) and isinstance(n.right, ast.Constant)
+        if (isinstance(n, ast.BinOp) and isinstance(n.op, ast.Div)
                 and isinstance(n.left, ast.Attribute) and isinstance(n.left.value, ast.Name)
                 and n.left.value.id == "args" and n.left.attr in args):
-            if n.right.value != "manifest.json":  # bookkeeping inside a raw dir, not a dataset
-                joined[n.left.attr].append(n.right.value)
+            rel = args[n.left.attr]
+            # f"boundaries_{region}.geojson": the files it matches; a raw dir stays one node
+            if isinstance(n.right, ast.JoinedStr) and not rel.startswith("data/raw"):
+                pattern = "".join(v.value if isinstance(v, ast.Constant) else "*" for v in n.right.values)
+                joined[n.left.attr] += sorted(f.name for f in (REPO / rel).glob(pattern))
+            elif isinstance(n.right, ast.Constant) and n.right.value != "manifest.json":
+                joined[n.left.attr].append(n.right.value)  # a manifest is bookkeeping, not a dataset
     fetch = path.stem.startswith("fetch_")
     inputs, outputs = [], []
     for name, rel in args.items():
@@ -71,7 +76,7 @@ def _module_io(path: Path) -> dict:
 
 
 def _tracked() -> set[str]:
-    out = subprocess.run(["git", "ls-files", "data"], cwd=REPO, capture_output=True, text=True).stdout
+    out = subprocess.run(["git", "ls-files", "data", "web/data"], cwd=REPO, capture_output=True, text=True).stdout
     return set(out.split())
 
 

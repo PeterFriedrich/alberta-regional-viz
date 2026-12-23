@@ -1,0 +1,782 @@
+{
+ "first_year": 1997,
+ "last_year": 2025,
+ "headline_start": 1999,
+ "caveat_years": [
+  2015,
+  2025
+ ],
+ "regions": {
+  "edmonton": {
+   "members": [
+    {
+     "muni_id": "edmonton",
+     "name": "City of Edmonton",
+     "role": "core"
+    },
+    {
+     "muni_id": "beaumont",
+     "name": "City of Beaumont",
+     "role": "ring"
+    },
+    {
+     "muni_id": "fort_saskatchewan",
+     "name": "City of Fort Saskatchewan",
+     "role": "ring"
+    },
+    {
+     "muni_id": "leduc_city",
+     "name": "City of Leduc",
+     "role": "ring"
+    },
+    {
+     "muni_id": "st_albert",
+     "name": "City of St. Albert",
+     "role": "ring"
+    },
+    {
+     "muni_id": "spruce_grove",
+     "name": "City of Spruce Grove",
+     "role": "ring"
+    },
+    {
+     "muni_id": "strathcona",
+     "name": "Strathcona County",
+     "role": "ring"
+    },
+    {
+     "muni_id": "leduc_county",
+     "name": "Leduc County",
+     "role": "ring"
+    },
+    {
+     "muni_id": "parkland",
+     "name": "Parkland County",
+     "role": "ring"
+    },
+    {
+     "muni_id": "sturgeon",
+     "name": "Sturgeon County",
+     "role": "ring"
+    },
+    {
+     "muni_id": "devon",
+     "name": "Town of Devon",
+     "role": "ring"
+    },
+    {
+     "muni_id": "morinville",
+     "name": "Town of Morinville",
+     "role": "ring"
+    },
+    {
+     "muni_id": "stony_plain",
+     "name": "Town of Stony Plain",
+     "role": "ring"
+    }
+   ],
+   "nr": [
+    {
+     "taxation_year": 1997,
+     "core_value": 7334447179,
+     "ring_value": 2189964061,
+     "core_share": 0.770068,
+     "capped": true,
+     "source": "pdf",
+     "basis_note": "equalized assessment; 2025 board membership applied to all years; NR includes railway (1998-2004 reports print them together); capped (1998-1999 reports): not on the 2000+ basis, understates the core; headline starts at taxation 1999"
+    },
+    {
+     "taxation_year": 1998,
+     "core_value": 7281643026,
+     "ring_value": 2352821577,
+     "core_share": 0.755791,
+     "capped": true,
+     "source": "pdf",
+     "basis_note": "equalized assessment; 2025 board membership applied to all years; NR includes railway (1998-2004 reports print them together); capped (1998-1999 reports): not on the 2000+ basis, understates the core; headline starts at taxation 1999; corrected from FIR EA: devon nr_incl_railway (printed 99,815,242)"
+    },
+    {
+     "taxation_year": 1999,
+     "core_value": 8717757040,
+     "ring_value": 2565544102,
+     "core_share": 0.772625,
+     "capped": false,
+     "source": "pdf",
+     "basis_note": "equalized assessment; 2025 board membership applied to all years; NR includes railway (1998-2004 reports print them together)"
+    },
+    {
+     "taxation_year": 2000,
+     "core_value": 8414713342,
+     "ring_value": 2656109874,
+     "core_share": 0.76008,
+     "capped": false,
+     "source": "pdf",
+     "basis_note": "equalized assessment; 2025 board membership applied to all years; NR includes railway (1998-2004 reports print them together); corrected from FIR EA: sturgeon nr_incl_railway (printed 647,603,090)"
+    },
+    {
+     "taxation_year": 2001,
+     "core_value": 9617199291,
+     "ring_value": 2868259897,
+     "core_share": 0.770272,
+     "capped": false,
+     "source": "pdf",
+     "basis_note": "equalized assessment; 2025 board membership applied to all years; NR includes railway (1998-2004 reports print them together)"
+    },
+    {
+     "taxation_year": 2002,
+     "core_value": 10072875475,
+     "ring_value": 3146521841,
+     "core_share": 0.761977,
+     "capped": false,
+     "source": "pdf",
+     "basis_note": "equalized assessment; 2025 board membership applied to all years; NR includes railway (1998-2004 reports print them together)"
+    },
+    {
+     "taxation_year": 2003,
+     "core_value": 10947916773,
+     "ring_value": 3418418674,
+     "core_share": 0.762054,
+     "capped": false,
+     "source": "pdf",
+     "basis_note": "equalized assessment; 2025 board membership applied to all years; NR includes railway (1998-2004 reports print them together)"
+    },
+    {
+     "taxation_year": 2004,
+     "core_value": 11018983086,
+     "ring_value": 3720409957,
+     "core_share": 0.747587,
+     "capped": false,
+     "source": "pdf",
+     "basis_note": "equalized assessment; 2025 board membership applied to all years"
+    },
+    {
+     "taxation_year": 2005,
+     "core_value": 12552629343,
+     "ring_value": 4097854729,
+     "core_share": 0.75389,
+     "capped": false,
+     "source": "pdf",
+     "basis_note": "equalized assessment; 2025 board membership applied to all years"
+    },
+    {
+     "taxation_year": 2006,
+     "core_value": 14521653976,
+     "ring_value": 4800604737,
+     "core_share": 0.751551,
+     "capped": false,
+     "source": "pdf",
+     "basis_note": "equalized assessment; 2025 board membership applied to all years"
+    },
+    {
+     "taxation_year": 2007,
+     "core_value": 17279395111,
+     "ring_value": 6075863923,
+     "core_share": 0.73985,
+     "capped": false,
+     "source": "fir_ea",
+     "basis_note": "equalized assessment; 2025 board membership applied to all years; from FIR EA schedule (revised vintage; the report is a scanned PDF)"
+    },
+    {
+     "taxation_year": 2008,
+     "core_value": 24670964912,
+     "ring_value": 8551638765,
+     "core_share": 0.742596,
+     "capped": false,
+     "source": "fir_ea",
+     "basis_note": "equalized assessment; 2025 board membership applied to all years; from FIR EA schedule (revised vintage; the report is a scanned PDF)"
+    },
+    {
+     "taxation_year": 2009,
+     "core_value": 33034158557,
+     "ring_value": 9975714370,
+     "core_share": 0.76806,
+     "capped": false,
+     "source": "fir_ea",
+     "basis_note": "equalized assessment; 2025 board membership applied to all years; from FIR EA schedule (revised vintage; the report is a scanned PDF)"
+    },
+    {
+     "taxation_year": 2010,
+     "core_value": 31121956103,
+     "ring_value": 9751187577,
+     "core_share": 0.761428,
+     "capped": false,
+     "source": "pdf",
+     "basis_note": "equalized assessment; 2025 board membership applied to all years"
+    },
+    {
+     "taxation_year": 2011,
+     "core_value": 32450697063,
+     "ring_value": 10458012429,
+     "core_share": 0.756273,
+     "capped": false,
+     "source": "pdf",
+     "basis_note": "equalized assessment; 2025 board membership applied to all years"
+    },
+    {
+     "taxation_year": 2012,
+     "core_value": 32830444961,
+     "ring_value": 11613005202,
+     "core_share": 0.738702,
+     "capped": false,
+     "source": "pdf",
+     "basis_note": "equalized assessment; 2025 board membership applied to all years"
+    },
+    {
+     "taxation_year": 2013,
+     "core_value": 36214974092,
+     "ring_value": 13003758232,
+     "core_share": 0.735797,
+     "capped": false,
+     "source": "pdf",
+     "basis_note": "equalized assessment; 2025 board membership applied to all years"
+    },
+    {
+     "taxation_year": 2014,
+     "core_value": 39441227543,
+     "ring_value": 14867203690,
+     "core_share": 0.726245,
+     "capped": false,
+     "source": "pdf",
+     "basis_note": "equalized assessment; 2025 board membership applied to all years"
+    },
+    {
+     "taxation_year": 2015,
+     "core_value": 41412161225,
+     "ring_value": 17094178502,
+     "core_share": 0.707823,
+     "capped": false,
+     "source": "pdf",
+     "basis_note": "equalized assessment; 2025 board membership applied to all years"
+    },
+    {
+     "taxation_year": 2016,
+     "core_value": 42099286091,
+     "ring_value": 18812210138,
+     "core_share": 0.691155,
+     "capped": false,
+     "source": "pdf",
+     "basis_note": "equalized assessment; 2025 board membership applied to all years"
+    },
+    {
+     "taxation_year": 2017,
+     "core_value": 40413232411,
+     "ring_value": 19040945809,
+     "core_share": 0.679737,
+     "capped": false,
+     "source": "pdf",
+     "basis_note": "equalized assessment; 2025 board membership applied to all years"
+    },
+    {
+     "taxation_year": 2018,
+     "core_value": 40694074934,
+     "ring_value": 19463115073,
+     "core_share": 0.676462,
+     "capped": false,
+     "source": "pdf",
+     "basis_note": "equalized assessment; 2025 board membership applied to all years"
+    },
+    {
+     "taxation_year": 2019,
+     "core_value": 41105248987,
+     "ring_value": 19949926350,
+     "core_share": 0.673248,
+     "capped": false,
+     "source": "pdf",
+     "basis_note": "equalized assessment; 2025 board membership applied to all years"
+    },
+    {
+     "taxation_year": 2020,
+     "core_value": 40549602023,
+     "ring_value": 20754665149,
+     "core_share": 0.661448,
+     "capped": false,
+     "source": "pdf",
+     "basis_note": "equalized assessment; 2025 board membership applied to all years"
+    },
+    {
+     "taxation_year": 2021,
+     "core_value": 37373229594,
+     "ring_value": 20592210124,
+     "core_share": 0.64475,
+     "capped": false,
+     "source": "pdf",
+     "basis_note": "equalized assessment; 2025 board membership applied to all years"
+    },
+    {
+     "taxation_year": 2022,
+     "core_value": 36220924846,
+     "ring_value": 21012640447,
+     "core_share": 0.632862,
+     "capped": false,
+     "source": "pdf",
+     "basis_note": "equalized assessment; 2025 board membership applied to all years"
+    },
+    {
+     "taxation_year": 2023,
+     "core_value": 38716648097,
+     "ring_value": 22183139920,
+     "core_share": 0.635744,
+     "capped": false,
+     "source": "pdf",
+     "basis_note": "equalized assessment; 2025 board membership applied to all years"
+    },
+    {
+     "taxation_year": 2024,
+     "core_value": 39034724437,
+     "ring_value": 23604766519,
+     "core_share": 0.623165,
+     "capped": false,
+     "source": "pdf",
+     "basis_note": "equalized assessment; 2025 board membership applied to all years"
+    },
+    {
+     "taxation_year": 2025,
+     "core_value": 38812697402,
+     "ring_value": 24937956534,
+     "core_share": 0.60882,
+     "capped": false,
+     "source": "pdf",
+     "basis_note": "equalized assessment; 2025 board membership applied to all years"
+    }
+   ],
+   "caveat": {
+    "core_change": -0.062771,
+    "ring_change": 0.458857
+   },
+   "events": [
+    {
+     "date": "1979-03",
+     "precision": "month",
+     "region": "edmonton",
+     "kind": "filing",
+     "title": "Edmonton applies to the Local Authorities Board to annex all of St. Albert and Strathcona County and parts of Parkland and Sturgeon",
+     "source": "Local Authorities Board, Board Order 14000 report (1980), Exhibit 1: the City's application brief, dated 1979-03-20"
+    },
+    {
+     "date": "1980-11-14",
+     "precision": "day",
+     "region": "edmonton",
+     "kind": "order",
+     "title": "Local Authorities Board Order 14000: all of St. Albert and Strathcona west of Highway 21 to join Edmonton, subject to cabinet approval",
+     "source": "Local Authorities Board, Board Order 14000 report (1980), signed at Edmonton 1980-11-14"
+    },
+    {
+     "date": "1981-06-11",
+     "precision": "day",
+     "region": "edmonton",
+     "kind": "order",
+     "title": "Cabinet's O.C. 538/81 sets a smaller annexation, leaving out St. Albert and Sherwood Park, effective 1982-01-01",
+     "source": "O.C. 538/81 (1981-06-11), made under s.20.2 of The Municipal Government Act"
+    },
+    {
+     "date": "1981-12-16",
+     "precision": "day",
+     "region": "edmonton",
+     "kind": "order",
+     "title": "O.C. 1230/81 amends O.C. 538/81: a revised boundary description, and annexed farm buildings assessed as rural for 1982-86",
+     "source": "O.C. 1230/81 (1981-12-16), Alberta Gazette 1982-07-31, pp. 2413-2415"
+    },
+    {
+     "date": "1982-01-01",
+     "precision": "day",
+     "region": "edmonton",
+     "kind": "annexation",
+     "title": "Edmonton's 1982 annexation takes effect, from Parkland, Sturgeon, Strathcona and St. Albert",
+     "source": "O.C. 538/81 as amended by O.C. 1230/81, effective 1982-01-01"
+    },
+    {
+     "date": "1995",
+     "precision": "year",
+     "region": "both",
+     "kind": "planning",
+     "title": "Regional planning commissions dissolved; the Planning Act is repealed",
+     "source": "Bill 32, Municipal Government Amendment Act, 1995 (first-reading text): s.703 winds up existing commissions, s.103 repeals the Planning Act, s.104(3) in force 1995-09-01; Alberta Hansard 1995-05-08 (Calgary's and Edmonton's commissions already dissolved)"
+    },
+    {
+     "date": "2018-06-18",
+     "precision": "day",
+     "region": "edmonton",
+     "kind": "annexation",
+     "title": "Edmonton annexes 0.16 km² from Sturgeon County",
+     "source": "City of Edmonton layer c2wd-nyfn, row 32 \"Annexation from Sturgeon County\", dated 2018-06-18"
+    },
+    {
+     "date": "2019-01-01",
+     "precision": "day",
+     "region": "edmonton",
+     "kind": "annexation",
+     "title": "Edmonton annexes land from Leduc County and Beaumont (O.C. 359/2018)",
+     "source": "O.C. 359/2018 (Edmonton eSCRIBE document 9739), effective 2019-01-01"
+    }
+   ]
+  },
+  "calgary": {
+   "members": [
+    {
+     "muni_id": "calgary",
+     "name": "City of Calgary",
+     "role": "core"
+    },
+    {
+     "muni_id": "airdrie",
+     "name": "City of Airdrie",
+     "role": "ring"
+    },
+    {
+     "muni_id": "chestermere",
+     "name": "City of Chestermere",
+     "role": "ring"
+    },
+    {
+     "muni_id": "cochrane",
+     "name": "Town of Cochrane",
+     "role": "ring"
+    },
+    {
+     "muni_id": "foothills",
+     "name": "Foothills County",
+     "role": "ring"
+    },
+    {
+     "muni_id": "high_river",
+     "name": "Town of High River",
+     "role": "ring"
+    },
+    {
+     "muni_id": "okotoks",
+     "name": "Town of Okotoks",
+     "role": "ring"
+    },
+    {
+     "muni_id": "rocky_view",
+     "name": "Rocky View County",
+     "role": "ring"
+    }
+   ],
+   "nr": [
+    {
+     "taxation_year": 1997,
+     "core_value": 10334797775,
+     "ring_value": 553127439,
+     "core_share": 0.949198,
+     "capped": true,
+     "source": "pdf",
+     "basis_note": "equalized assessment; 2025 board membership applied to all years; NR includes railway (1998-2004 reports print them together); capped (1998-1999 reports): not on the 2000+ basis, understates the core; headline starts at taxation 1999"
+    },
+    {
+     "taxation_year": 1998,
+     "core_value": 11344686304,
+     "ring_value": 612368730,
+     "core_share": 0.948786,
+     "capped": true,
+     "source": "pdf",
+     "basis_note": "equalized assessment; 2025 board membership applied to all years; NR includes railway (1998-2004 reports print them together); capped (1998-1999 reports): not on the 2000+ basis, understates the core; headline starts at taxation 1999"
+    },
+    {
+     "taxation_year": 1999,
+     "core_value": 16338037304,
+     "ring_value": 709905452,
+     "core_share": 0.958358,
+     "capped": false,
+     "source": "pdf",
+     "basis_note": "equalized assessment; 2025 board membership applied to all years; NR includes railway (1998-2004 reports print them together)"
+    },
+    {
+     "taxation_year": 2000,
+     "core_value": 16560193827,
+     "ring_value": 772889214,
+     "core_share": 0.95541,
+     "capped": false,
+     "source": "pdf",
+     "basis_note": "equalized assessment; 2025 board membership applied to all years; NR includes railway (1998-2004 reports print them together)"
+    },
+    {
+     "taxation_year": 2001,
+     "core_value": 17461075200,
+     "ring_value": 891143740,
+     "core_share": 0.951442,
+     "capped": false,
+     "source": "pdf",
+     "basis_note": "equalized assessment; 2025 board membership applied to all years; NR includes railway (1998-2004 reports print them together)"
+    },
+    {
+     "taxation_year": 2002,
+     "core_value": 19055977797,
+     "ring_value": 992252732,
+     "core_share": 0.950507,
+     "capped": false,
+     "source": "pdf",
+     "basis_note": "equalized assessment; 2025 board membership applied to all years; NR includes railway (1998-2004 reports print them together)"
+    },
+    {
+     "taxation_year": 2003,
+     "core_value": 19012246937,
+     "ring_value": 1075387778,
+     "core_share": 0.946465,
+     "capped": false,
+     "source": "pdf",
+     "basis_note": "equalized assessment; 2025 board membership applied to all years; NR includes railway (1998-2004 reports print them together)"
+    },
+    {
+     "taxation_year": 2004,
+     "core_value": 19828957673,
+     "ring_value": 1212672219,
+     "core_share": 0.942368,
+     "capped": false,
+     "source": "pdf",
+     "basis_note": "equalized assessment; 2025 board membership applied to all years"
+    },
+    {
+     "taxation_year": 2005,
+     "core_value": 22124989568,
+     "ring_value": 1334967256,
+     "core_share": 0.943096,
+     "capped": false,
+     "source": "pdf",
+     "basis_note": "equalized assessment; 2025 board membership applied to all years"
+    },
+    {
+     "taxation_year": 2006,
+     "core_value": 26520934194,
+     "ring_value": 1616975245,
+     "core_share": 0.942534,
+     "capped": false,
+     "source": "pdf",
+     "basis_note": "equalized assessment; 2025 board membership applied to all years"
+    },
+    {
+     "taxation_year": 2007,
+     "core_value": 37544468459,
+     "ring_value": 2088576720,
+     "core_share": 0.947302,
+     "capped": false,
+     "source": "fir_ea",
+     "basis_note": "equalized assessment; 2025 board membership applied to all years; from FIR EA schedule (revised vintage; the report is a scanned PDF)"
+    },
+    {
+     "taxation_year": 2008,
+     "core_value": 49300854138,
+     "ring_value": 2902004248,
+     "core_share": 0.944409,
+     "capped": false,
+     "source": "fir_ea",
+     "basis_note": "equalized assessment; 2025 board membership applied to all years; from FIR EA schedule (revised vintage; the report is a scanned PDF)"
+    },
+    {
+     "taxation_year": 2009,
+     "core_value": 53476560676,
+     "ring_value": 3448868572,
+     "core_share": 0.939414,
+     "capped": false,
+     "source": "fir_ea",
+     "basis_note": "equalized assessment; 2025 board membership applied to all years; from FIR EA schedule (revised vintage; the report is a scanned PDF)"
+    },
+    {
+     "taxation_year": 2010,
+     "core_value": 49702862091,
+     "ring_value": 3610731805,
+     "core_share": 0.932274,
+     "capped": false,
+     "source": "pdf",
+     "basis_note": "equalized assessment; 2025 board membership applied to all years"
+    },
+    {
+     "taxation_year": 2011,
+     "core_value": 47488859693,
+     "ring_value": 3975828885,
+     "core_share": 0.922746,
+     "capped": false,
+     "source": "pdf",
+     "basis_note": "equalized assessment; 2025 board membership applied to all years"
+    },
+    {
+     "taxation_year": 2012,
+     "core_value": 49243025694,
+     "ring_value": 4213404546,
+     "core_share": 0.921181,
+     "capped": false,
+     "source": "pdf",
+     "basis_note": "equalized assessment; 2025 board membership applied to all years"
+    },
+    {
+     "taxation_year": 2013,
+     "core_value": 60030409202,
+     "ring_value": 4691231465,
+     "core_share": 0.927517,
+     "capped": false,
+     "source": "pdf",
+     "basis_note": "equalized assessment; 2025 board membership applied to all years"
+    },
+    {
+     "taxation_year": 2014,
+     "core_value": 67053888216,
+     "ring_value": 5128296226,
+     "core_share": 0.928953,
+     "capped": false,
+     "source": "pdf",
+     "basis_note": "equalized assessment; 2025 board membership applied to all years"
+    },
+    {
+     "taxation_year": 2015,
+     "core_value": 73140437729,
+     "ring_value": 5792761648,
+     "core_share": 0.926612,
+     "capped": false,
+     "source": "pdf",
+     "basis_note": "equalized assessment; 2025 board membership applied to all years"
+    },
+    {
+     "taxation_year": 2016,
+     "core_value": 71008604115,
+     "ring_value": 6281158120,
+     "core_share": 0.918732,
+     "capped": false,
+     "source": "pdf",
+     "basis_note": "equalized assessment; 2025 board membership applied to all years; corrected from FIR EA: airdrie nr (printed 0)"
+    },
+    {
+     "taxation_year": 2017,
+     "core_value": 67339376830,
+     "ring_value": 6623312151,
+     "core_share": 0.910451,
+     "capped": false,
+     "source": "pdf",
+     "basis_note": "equalized assessment; 2025 board membership applied to all years"
+    },
+    {
+     "taxation_year": 2018,
+     "core_value": 64159226848,
+     "ring_value": 6991106974,
+     "core_share": 0.901742,
+     "capped": false,
+     "source": "pdf",
+     "basis_note": "equalized assessment; 2025 board membership applied to all years"
+    },
+    {
+     "taxation_year": 2019,
+     "core_value": 56735638132,
+     "ring_value": 7321737654,
+     "core_share": 0.8857,
+     "capped": false,
+     "source": "pdf",
+     "basis_note": "equalized assessment; 2025 board membership applied to all years"
+    },
+    {
+     "taxation_year": 2020,
+     "core_value": 59152531013,
+     "ring_value": 7526426104,
+     "core_share": 0.887124,
+     "capped": false,
+     "source": "pdf",
+     "basis_note": "equalized assessment; 2025 board membership applied to all years"
+    },
+    {
+     "taxation_year": 2021,
+     "core_value": 56571715774,
+     "ring_value": 7629264500,
+     "core_share": 0.881166,
+     "capped": false,
+     "source": "pdf",
+     "basis_note": "equalized assessment; 2025 board membership applied to all years"
+    },
+    {
+     "taxation_year": 2022,
+     "core_value": 53304878817,
+     "ring_value": 8062380979,
+     "core_share": 0.868621,
+     "capped": false,
+     "source": "pdf",
+     "basis_note": "equalized assessment; 2025 board membership applied to all years"
+    },
+    {
+     "taxation_year": 2023,
+     "core_value": 56078974716,
+     "ring_value": 9553815230,
+     "core_share": 0.854435,
+     "capped": false,
+     "source": "pdf",
+     "basis_note": "equalized assessment; 2025 board membership applied to all years"
+    },
+    {
+     "taxation_year": 2024,
+     "core_value": 58711131291,
+     "ring_value": 11265387040,
+     "core_share": 0.839012,
+     "capped": false,
+     "source": "pdf",
+     "basis_note": "equalized assessment; 2025 board membership applied to all years"
+    },
+    {
+     "taxation_year": 2025,
+     "core_value": 61845108245,
+     "ring_value": 12716107240,
+     "core_share": 0.829454,
+     "capped": false,
+     "source": "pdf",
+     "basis_note": "equalized assessment; 2025 board membership applied to all years"
+    }
+   ],
+   "caveat": {
+    "core_change": -0.154433,
+    "ring_change": 1.195172
+   },
+   "events": [
+    {
+     "date": "1995",
+     "precision": "year",
+     "region": "both",
+     "kind": "planning",
+     "title": "Regional planning commissions dissolved; the Planning Act is repealed",
+     "source": "Bill 32, Municipal Government Amendment Act, 1995 (first-reading text): s.703 winds up existing commissions, s.103 repeals the Planning Act, s.104(3) in force 1995-09-01; Alberta Hansard 1995-05-08 (Calgary's and Edmonton's commissions already dissolved)"
+    },
+    {
+     "date": "2005-01-01",
+     "precision": "day",
+     "region": "calgary",
+     "kind": "annexation",
+     "title": "Calgary annexes land from Foothills and Rocky View (O.C. 52/2005, O.C. 486/2004)",
+     "source": "Statistics Canada 92F0009X (changes effective 2005-01-01, Foothills and Rocky View to Calgary); City of Calgary layer g9nd-fuwf"
+    },
+    {
+     "date": "2007-01-01",
+     "precision": "day",
+     "region": "calgary",
+     "kind": "annexation",
+     "title": "Calgary annexes land from Rocky View (333/2007)",
+     "source": "Statistics Canada 92F0009X (change effective 2007-01-01, Rocky View to Calgary); City of Calgary annexation property assessment page (OC 333-2007, previous municipality RVC)"
+    },
+    {
+     "date": "2011",
+     "precision": "year",
+     "region": "calgary",
+     "kind": "withdrawal",
+     "title": "Land withdrawn from Calgary to Foothills (O.C. 43/2011)",
+     "source": "City of Calgary Land Use Bylaw 1P2007 amendment 31P2011: \"Order in Council 43/2011 saw lands annexed to The MD of Foothills.\""
+    },
+    {
+     "date": "2011-01-01",
+     "precision": "day",
+     "region": "calgary",
+     "kind": "annexation",
+     "title": "Calgary annexes 71.6 ha from Foothills (O.C. 123/2011)",
+     "source": "Municipal Government Board Order MGB 018/11: effective 2011-01-01, separated from the M.D. of Foothills No. 31 and annexed to The City of Calgary"
+    },
+    {
+     "date": "2023",
+     "precision": "year",
+     "region": "calgary",
+     "kind": "annexation",
+     "title": "Calgary annexes land from Rocky View (O.C. 364/2021)",
+     "source": "City of Calgary layer g9nd-fuwf (year_annexed 2023); the Order is not read (docs/ASSUMPTIONS.md A22)"
+    },
+    {
+     "date": "2023",
+     "precision": "year",
+     "region": "calgary",
+     "kind": "withdrawal",
+     "title": "Land withdrawn from Calgary to Rocky View (O.C. 210/2023)",
+     "source": "City of Calgary layer g9nd-fuwf (year_withdrawn 2023); the Order is not read (docs/ASSUMPTIONS.md A22)"
+    }
+   ]
+  }
+ }
+}

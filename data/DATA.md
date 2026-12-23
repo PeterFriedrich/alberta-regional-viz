@@ -474,6 +474,12 @@ Licence). Decision 2026-12-04 (TODO T-12). The output is committed, 32 rows, 199
   Not included, because no primary source for them has been read here: the Capital
   Region Board, the Edmonton and Calgary Metropolitan Region Boards, and the start of MSI.
 
+- **`web/data/`** (`src/build_web_data.py`): what the map app loads, built from the
+  committed files above. The two boundary files are byte copies; `panels.json` holds each
+  region's members, `nr` share rows, caveat figures and events (the `funding` events are
+  left out and logged). Rebuild and commit it whenever one of its inputs changes:
+  `tests/test_build_web_data.py` fails until then.
+
 ### Candidate sources — UNVERIFIED, not yet used
 Carried over from the retired claude.ai spec (2026-10-01). None has been fetched
 or checked here; verify licence, URL and coverage before adding a full entry above.

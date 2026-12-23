@@ -20,6 +20,8 @@ def test_every_src_step_and_processed_file_is_in_the_pipeline():
     assert processed <= produced, f"processed files no step writes: {processed - produced}"
     # a directory argument is resolved to the files written into it
     assert {"data/processed/core_ring_share.csv", "data/processed/member_assessment.csv"} <= produced
+    # and so is one joined to an f-string, so the web data's boundaries have a builder
+    assert {f"data/processed/boundaries_{r}.geojson" for r in ("edmonton", "calgary")} <= produced
     for fetch in ("fetch_equalized", "fetch_fir", "fetch_population"):
         assert f"source:{fetch}" in g["nodes"]
 
