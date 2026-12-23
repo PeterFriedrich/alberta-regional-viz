@@ -19,8 +19,7 @@ namespaces and its header comment), and `test_vendored_scripts_are_the_chosen_li
 makes it a check: any other script in `web/vendor/` is a new library, which is
 a decision (deck.gl, for one, loads loaders.gl workers from unpkg by default).
 
-`web/` does not exist yet (Phase 4). Until it does, the fixture tests are the
-proof the scanner fires; the real-tree tests skip and say why.
+The fixture tests prove the scanner fires; the real-tree tests read `web/`.
 
 The attribution sentences are quoted from the licences themselves (fetched
 2026-12-05): open.alberta.ca/licence prescribes the OGL-Alberta statement for
@@ -214,12 +213,6 @@ def test_attribution_check_names_what_is_missing():
 
 # --- the real tree -------------------------------------------------------------
 
-needs_web = pytest.mark.skipif(
-    not WEB.is_dir(), reason="no web/ yet (Phase 4); the fixture tests carry the proof"
-)
-
-
-@needs_web
 def test_web_loads_nothing_from_a_third_party():
     hits = scan(WEB)
     assert hits, "web/ exists but holds no page files to scan"
@@ -230,7 +223,6 @@ def test_web_loads_nothing_from_a_third_party():
     )
 
 
-@needs_web
 def test_web_index_carries_the_licence_attributions():
     index = WEB / "index.html"
     assert index.is_file(), "web/ exists but has no index.html"
@@ -238,7 +230,6 @@ def test_web_index_carries_the_licence_attributions():
     assert not missing, f"web/index.html is missing required attribution: {missing}"
 
 
-@needs_web
 def test_vendored_scripts_are_the_chosen_library():
     bad = unapproved_vendor_scripts(WEB)
     assert not bad, (

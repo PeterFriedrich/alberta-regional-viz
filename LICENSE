@@ -55,8 +55,7 @@ CARVE-OUT 2 — OPEN GOVERNMENT DATA: NOT MINE TO LICENSE
 Every data file in these directories (except `data/DATA.md`, which is prose
 under carve-out 1) is derived from public government releases, or records
 facts read from them, and remains subject to its upstream terms. I hold no
-copyright in them and grant none. `web/data/` does not exist yet; it is
-declared now so the map app's data lands inside the carve-out.
+copyright in them and grant none.
 
   - Government of Alberta sources (Municipal Affairs equalized assessment,
     Financial Information Returns, the Regional Dashboard) — Open Government

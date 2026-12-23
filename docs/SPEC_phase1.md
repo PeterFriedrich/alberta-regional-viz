@@ -773,9 +773,9 @@ basemap).
   notebook pages failed: they load `require.js` from cdnjs, a real third-party
   load. URLs in their CSS comments, and one source URL stored as a JSON value,
   were flagged too. So if this project publishes notebooks or data files
-  carrying source URLs under `web/`, decide the exemption then. `web/` does not
-  exist yet: fixture tests prove the scan fires (every mutation tried went red),
-  and the real-tree tests skip until it does. If a build step later writes a
+  carrying source URLs under `web/`, decide the exemption then. Fixture
+  tests prove the scan fires (every mutation tried went red), and the real-tree
+  tests read `web/` since 2026-12-23. If a build step later writes a
   separate output directory (`docs/WEB_CACHE_BUSTING.md`), scan that output
   too.
 
@@ -816,7 +816,7 @@ MapLibre 6 (ESM) returns only with a later basemap. Hosting stays GitHub Pages.
   Any script in `web/vendor/` (`.js`, `.mjs`, `.cjs`, `.wasm`) other than
   `d3-<version>.js` / `d3-<version>.min.js` fails, so a new library is a
   decision, not a file drop. Fonts and licence files are not scripts and pass.
-  It skips until `web/` exists; the fixture test
+  The fixture test
   `test_vendor_check_flags_any_library_but_versioned_d3` is the proof it fires.
 - **Licence:** d3 is ISC. Its notice goes with it in `web/vendor/`, and the
   `LICENSE` carve-out for vendored libraries lands with the first vendored file
@@ -900,12 +900,16 @@ Every number in the page's text is read from `panels.json`, not typed into the H
   reaches both; every event left out is counted in the build's log.
 - The page carries the share caveat, the Calgary CMA note and "2025 board
   membership applied to all years".
-- The existing `tests/test_no_runtime_deps.py` and `tests/test_license.py`, which stop
-  skipping once `web/` exists.
+- The existing `tests/test_no_runtime_deps.py` and `tests/test_license.py`.
+
+The first four are in `tests/test_build_web_data.py`; the build also stops when the
+caveat's wording is no longer true of the data (the core fell and the ring rose in
+dollars after 2015, and most of the share's fall came after it).
 
 ### Order of work
 
-1. `src/build_web_data.py`, `web/data/` and their guards.
+1. `src/build_web_data.py`, `web/data/` and their guards. Built 2026-12-23, with a
+   placeholder `web/index.html` that holds only the licence attributions.
 2. The page (`web/index.html`, its script and styles), d3 in `web/vendor/` with its
    notice and `LICENSE` carve-out. Checked at 390 px and wide, by keyboard, with
    reduced motion.
@@ -914,6 +918,11 @@ Every number in the page's text is read from `panels.json`, not typed into the H
 
 ### Open
 
+- **The Calgary CMA note's figures have no committed source** (found 2026-12-23).
+  They need each member's `nr` value, which only the gitignored
+  `member_assessment.csv` (209 KB) holds through 2025, and the page may not hold
+  typed-in numbers. Proposed: commit that file, which amends the 2026-09-27 row that
+  keeps it out, and add the figures to `panels.json`. Peter to decide before step 2.
 - **Licence of the hand-built tables** (`annexations.csv`, `boundary_pieces.csv`,
   `events.csv`): they stay in `LICENSE` carve-out 2 unless Peter says otherwise.
 - **The two `funding` events** (2020 policing regulation, 2024 LGFF): they stay in
