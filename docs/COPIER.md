@@ -191,7 +191,7 @@ Done this way 2026-10-30: `landing_page` (b80ec62, from `31bd28d`) and
 
 For a public code repo whose private data is a separate private repo cloned at a
 gitignored folder. The check compares each commit, commit message and push with that
-clone and refuses a match. To switch it on:
+clone, its history included, and refuses a match. To switch it on:
 
 1. In the private repo, add `leak_terms.txt`: one name per line (institutions, account
    nicknames, account numbers written with dashes). An empty list refuses everything.

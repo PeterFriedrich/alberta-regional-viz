@@ -22,7 +22,8 @@
 set -uo pipefail
 
 pushed="$(cat)"
-bash "${0%/*}/private-data" --push "${1:-origin}" <<<"$pushed" || exit 1
+# $2 is where the push goes; asking the remote by name would ask its fetch URL.
+bash "${0%/*}/private-data" --push "${2:-${1:-origin}}" <<<"$pushed" || exit 1
 
 command -v gh >/dev/null 2>&1 || exit 0
 
