@@ -82,7 +82,8 @@ the lines that pass.
   the 72% and 60% are, so A1 stays SUPPORTED. The attachment's rate ratios (2010, 2022) are now a guard on A13.
   A1 again the same day, against FCS02483's tables (226115): the City's 2022 is the assessment year, and its 2024-report totals match ours to the dollar
   (`test_2024_report_matches_the_city_table_to_the_dollar`).
-  A12: test the City's real-growth estimate in FCS02483 (226114, text held) against our series, then ask the City for the yearly figures by municipality.
+  A12: tested 2026-12-23 against FCS02483's real-growth estimate (226114); stays UNVERIFIED (`docs/FINDINGS_real_growth_2026-12-23.md`).
+  Next: ask the City for its yearly market shifts, whether they differ by municipality, and real growth by year and municipality.
 
 - [ ] **T-20. Phase 4 build: the v1 map app** (`docs/SPEC_phase1.md` §"Phase 4 build",
   decided 2026-12-22). One PR per step, guards first:
