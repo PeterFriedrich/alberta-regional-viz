@@ -434,7 +434,8 @@ Licence). Decision 2026-12-04 (TODO T-12). The output is committed, 32 rows, 199
   polygon's 4 holes (-114.15, 50.97–51.00; 3.2 km²) are in the city layer too and
   cover no member.
 - **Pieces inside the data years and who lost them** (shared edge with 2025
-  neighbours, measured): Edmonton 2018-06-18 Sturgeon 0.16 km²; 2019-01-01
+  neighbours, measured): Edmonton 2019-01-01 Sturgeon 0.16 km²
+  (O.C. 360/2018; the layer prints 2018-06-18, corrected in `LAYER_DATE_FIX`) and
   83.0 km² from Leduc County **and Beaumont** (OIC 359/2018; its Schedule 1 does
   not say which lands were Beaumont's, so the layer's single polygon cannot be
   split). Calgary 2005 OIC 52/2005 22.86 km² (Foothills edge only) and OIC
@@ -452,8 +453,8 @@ Licence). Decision 2026-12-04 (TODO T-12). The output is committed, 32 rows, 199
 
 - **`data/boundary_pieces.csv`** (hand-built 2026-12-08): `region, layer_key,
   kind (annex|withdraw), effective, year, member, area_km2, basis, source`. One row
-  per core piece after 1997; `basis` is `order`, `statcan` (annexations.csv),
-  `city_record`, `layer` or `adjacency`. Orders read: MGB 018/11 (= O.C. 123/2011,
+  per core piece after 1997; `basis` is `order`, `statcan` (92F0009X), `city_record`
+  or `adjacency`; a date printed only by a city layer is not a basis. Orders read: MGB 018/11 (= O.C. 123/2011,
   Foothills, effective 2011-01-01, 71.6 ha); O.C. 43/2011 went to Foothills per the
   City's Land Use Bylaw amendment 31P2011. O.C. 364/2021 and 210/2023 are NOT read
   (the Municipal Affairs boundary document search errors from the box). Copies:

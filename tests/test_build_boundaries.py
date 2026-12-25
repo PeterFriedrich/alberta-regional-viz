@@ -132,6 +132,25 @@ def test_layer_match_fails_an_unlisted_piece_and_a_stale_row():
         bb.match_layer(rows + [piece("gone")], {("r", "a"): ("annex", 2005)}, 1997)
 
 
+def _edmonton_raw(tmp_path, annex_date):
+    row = {"type": "Feature", "geometry": {"type": "Polygon", "coordinates": [
+               [[-113.5, 53.6], [-113.49, 53.6], [-113.49, 53.61], [-113.5, 53.6]]]},
+           "properties": {"annex_id": "32", "annex_date": f"{annex_date}T00:00:00.000",
+                          "annex_description": "Annexation from Sturgeon County"}}
+    (tmp_path / "edmonton_annexations.geojson").write_text(json.dumps({"features": [row]}))
+    return tmp_path
+
+
+def test_the_layers_sturgeon_date_is_replaced_by_the_orders(tmp_path):
+    row, = bb.edmonton_layer(_edmonton_raw(tmp_path, "2018-06-18"))
+    assert (row["date"], row["year"]) == (date(2019, 1, 1), 2019)
+
+
+def test_a_layer_date_the_fix_does_not_expect_fails(tmp_path):
+    with pytest.raises(bb.BuildError, match="LAYER_DATE_FIX"):
+        bb.edmonton_layer(_edmonton_raw(tmp_path, "2019-01-01"))
+
+
 # --- the real tree -------------------------------------------------------------
 
 def _csv(path):
@@ -164,6 +183,16 @@ def _features(region):
     if not path.is_file():
         pytest.skip(f"{path.name} not built")
     return json.loads(path.read_text())["features"]
+
+
+def test_the_sturgeon_piece_takes_effect_in_2019():
+    # O.C. 360/2018 and StatCan 92F0009X both say 2019-01-01; the city layer says 2018-06-18.
+    row, = [r for r in PIECES if r["member"] == "sturgeon"]
+    assert (row["effective"], row["year"]) == ("2019-01-01", 2019)
+    starts = {f["properties"]["valid_from"] for f in _features("edmonton")
+              if f["properties"]["member_id"] in ("edmonton", "sturgeon")
+              and f["properties"]["basis"] == "year_line"}
+    assert starts == {1997, 2019}
 
 
 def _year(features, y):

@@ -44,7 +44,11 @@ GOA_LAYERS = [("goa_city", "CITY_CODE"), ("goa_town", "TOWN_CODE"),
               ("goa_specialized", "SPMUN_CODE"), ("goa_md_county", "MD_CODE")]
 COUNTY_LAYERS = {"goa_specialized", "goa_md_county"}
 ENCLOSED = ["city", "town", "village", "summer_village", "reserve"]
-BASES = {"layer", "order", "statcan", "city_record", "adjacency"}
+BASES = {"order", "statcan", "city_record", "adjacency"}
+# {Edmonton layer annex_id: (date the layer prints, date the annexation took effect)}.
+# O.C. 360/2018 set 2019-01-01 (City report CR_6544, eSCRIBE 9738, p. 2), as does
+# StatCan 92F0009X, change 480049. The layer's date is before the Order was made.
+LAYER_DATE_FIX = {"32": (date(2018, 6, 18), date(2019, 1, 1))}
 # Measured 2026-12-08: after the county subtraction the GoA members overlap by
 # 23 m² in all (Strathcona/Sturgeon), and coverage_clean moves no member by more
 # than 20 m². 1000 m² is 50x that and 1/160 of the smallest piece (0.161 km²).
@@ -259,6 +263,14 @@ def edmonton_layer(raw: Path) -> list[dict]:
     for f in json.loads((raw / "edmonton_annexations.geojson").read_text())["features"]:
         p = f["properties"]
         d = date.fromisoformat(p["annex_date"][:10])
+        if str(p["annex_id"]) in LAYER_DATE_FIX:
+            printed, effective = LAYER_DATE_FIX[str(p["annex_id"])]
+            if d != printed:
+                raise BuildError(f"Edmonton layer row {p['annex_id']} is dated {d}, not {printed}: "
+                                 "recheck LAYER_DATE_FIX")
+            event(log, "known publisher defect corrected", level=30,
+                  annex_id=p["annex_id"], printed=d, effective=effective)
+            d = effective
         out.append({"key": str(p["annex_id"]), "date": d, "year": year_in_force(d),
                     "kind": "withdraw" if p["annex_description"].startswith("Separation") else "annex",
                     "geom": to_3400(shape(f["geometry"]))})

@@ -68,6 +68,15 @@ the lines that pass.
   strict dedup $21.3 B (slightly under). A build-time data task, independent
   of licensing — and a `DATA_ISSUES.md` row whether or not Track A proceeds.
 
+- [ ] **T-21. Date Calgary's three layer-dated events from a second source** (found 2026-12-25,
+  after Edmonton's layer proved wrong on Sturgeon). StatCan 92F0009X (saved in
+  `/home/opc/research/alberta-regional-viz/q1_boundary_audit_2026-10-03/changes/`):
+  - 2011 withdrawal (O.C. 43/2011): change 480001 dates a Calgary-to-Foothills annexation
+    2011-01-01. The year is right; the event could carry the day.
+  - 2023 annexation (O.C. 364/2021, 4.28 km²) and withdrawal (O.C. 210/2023): no Calgary
+    annexation is listed in the 2016–2025 issues, so the year rests on the city layer alone
+    (A22). Needs the Orders.
+
 - [ ] **T-15. Merge gate deps.** `requirements-ci.txt` is pytest-only. Add
   `openpyxl`/`pandas` etc. only when a test needs them; keep it offline.
 - [ ] **T-17. Recheck assumptions against council documents.** `docs/ASSUMPTIONS.md`'s

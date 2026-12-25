@@ -667,9 +667,9 @@ each year's real line; lines between two ring members are as of 2025.**
   `regions.csv` `fir_code` to exactly one polygon (the `*_CODE` attribute).
 - **Core annexation pieces:** each city's own history layer.
   - Edmonton, `data.edmonton.ca` c2wd-nyfn "Boundary (Annexation) History": 36
-    dated polygons since 1892, including 1982 (359.23 km²), 2018-06-18 from
+    dated polygons since 1892, including 1982 (359.23 km²), 2019-01-01 from
     Sturgeon County (0.16 km²; moved no people, so absent from
-    `annexations.csv`) and 2019-01-01 from Leduc County (83.1 km²). It has no
+    `annexations.csv`; the layer prints 2018-06-18, corrected in the build) and 2019-01-01 from Leduc County (83.1 km²). It has no
     1978 row, consistent with O.C. 700/81 disapproving LAB Order 9241.
   - Calgary, `data.calgary.ca` g9nd-fuwf "Historic City Annexation": 62
     polygons, with `year_annexed` and `year_withdrawn` (annexations in 2005,
