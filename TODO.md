@@ -86,17 +86,11 @@ the lines that pass.
   Next: Peter sends the requests for assessment change split into growth and market value, drafted 2026-12-23 (six municipalities, plus one asking Edmonton
   to confirm its method); text in `/home/opc/research/alberta-regional-viz/ring_growth_requests_2026-12-23/letters.txt`. NOT SENT.
 
-- [ ] **T-20. Phase 4 build: the v1 map app** (`docs/SPEC_phase1.md` §"Phase 4 build",
-  decided 2026-12-22). One PR per step, guards first:
-  1. `src/build_web_data.py` and `web/data/`: built 2026-12-23, with the Calgary CMA note's figures.
-  2. The page, with d3 vendored: built 2026-12-23.
-  3. The GitHub Pages deploy: built and first published 2026-12-23 (Peter's go-ahead), started by
-     hand: https://peterfriedrich.github.io/alberta-regional-viz/. Still open, Peter's call: whether a
-     push to `master` publishes by itself.
-
 ## Done
 
 Closed items moved out of `## Open work` live in **`docs/TODO_archive.md`** — one line each below, reasoning there.
+
+- [x] **T-20. Phase 4 build: the v1 map app** — DONE 2026-12-25 · `docs/TODO_archive.md`
 
 - [x] **T-19. Phase 3 build: boundaries and events** — DONE 2026-12-22 · `docs/TODO_archive.md`
 
