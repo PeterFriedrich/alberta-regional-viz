@@ -1,5 +1,5 @@
 region,layer_key,kind,effective,year,member,area_km2,basis,source
-edmonton,32,annex,2018-06-18,2018,sturgeon,0.161,layer,"c2wd-nyfn row 32 ""Annexation from Sturgeon County""; moved no people, so not in annexations.csv"
+edmonton,32,annex,2019-01-01,2019,sturgeon,0.161,statcan,"StatCan 92F0009X, change 480049 (2019-01-01 Sturgeon County to Edmonton, 0 people, so not in annexations.csv); City report CR_6544 (eSCRIBE 9738) gives O.C. 360/2018 the same date; the city layer prints 2018-06-18 (docs/DATA_ISSUES.md)"
 edmonton,33,annex,2019-01-01,2019,leduc_county,83.004,order,"O.C. 359/2018 (eSCRIBE 9739) and annexations.csv; part was Beaumont's, which the Order's Schedule 1 does not map, so the whole piece goes to Leduc County (docs/ASSUMPTIONS.md A21)"
 calgary,Order In Council 52/2005 (Amendment 570/2005),annex,2005-01-01,2005,foothills,22.859,statcan,"annexations.csv (StatCan 92F0009X, 2005-01-01 Foothills to Calgary); Foothills is the only member on its edge"
 calgary,Order In Council 486/2004 (Amendment 169/2005),annex,2005-01-01,2005,rocky_view,0.883,statcan,"annexations.csv (StatCan 92F0009X, 2005-01-01 Rocky View to Calgary); Rocky View is the only member on its edge"
