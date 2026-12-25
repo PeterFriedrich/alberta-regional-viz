@@ -27,8 +27,6 @@ the lines that pass.
 
 ### Waiting on the owner
 
-- [ ] **Owner runs:** `press Sync in the claude.ai Project for data/DATA.md, docs/BRIEF.md, docs/SCOPE_candidates.md, docs/SPEC_phase1.md` — #49, #52, #53, the Chestermere PR, #70, the T-7, T-5, T-12, T-13, T-14, T-9/T-16, Phase 4 renderer, Phase 3 spec and template-update (2026-12-22) PRs changed them, and the web side can't tell its copies are stale · confirm: the Project's file list shows each path's update time after the template-update PR merged · low (before the next Claude web chat) · since 2026-11-26
-
 ### Backlog
 
 - [ ] **T-1. Re-verify every live figure in `docs/SPIKE_regional_lens.md` and
