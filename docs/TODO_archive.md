@@ -8,6 +8,14 @@ Items are verbatim as they were closed, newest-moved first in the order they app
 
 ---
 
+- [x] **T-20. Phase 4 build: the v1 map app** — DONE 2026-12-25 (`docs/SPEC_phase1.md` §"Phase 4 build",
+  decided 2026-12-22). One PR per step, guards first:
+  1. `src/build_web_data.py` and `web/data/`: built 2026-12-23, with the Calgary CMA note's figures.
+  2. The page, with d3 vendored: built 2026-12-23.
+  3. The GitHub Pages deploy: built and first published 2026-12-23 (Peter's go-ahead), started by
+     hand: https://peterfriedrich.github.io/alberta-regional-viz/. Since 2026-12-25 (Peter) a push to
+     `master` that touches the page publishes it.
+
 - [x] **T-19. Phase 3 build: boundaries and events** (`docs/SPEC_phase1.md` §"Phase 3",
   decided 2026-12-06). Guards first, then `src/fetch_boundaries.py`, `src/build_boundaries.py`
   and `data/events.csv`. Before committing any city geometry, read and quote the two cities'

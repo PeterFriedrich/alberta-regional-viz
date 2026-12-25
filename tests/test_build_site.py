@@ -50,12 +50,17 @@ def test_the_data_files_are_revalidated_on_every_load():
     assert len(fetches) == 1 and 'cache: "no-cache"' in fetches[0]
 
 
-def test_nothing_publishes_the_site_by_itself():
-    """Publishing waits for the owner (docs/SPEC_phase1.md, "Order of work")."""
+def test_only_a_push_to_master_or_a_person_publishes_the_site():
+    """A PR checks the page and publishes nothing (docs/SPEC_phase1.md, "Order of work")."""
     flow = (REPO / ".github/workflows/deploy.yml").read_text(encoding="utf-8")
-    triggers = re.search(r"^on:\n((?:[ #].*\n|\n)+)", flow, re.M).group(1)
-    assert re.findall(r"^  (\w+):", triggers, re.M) == ["workflow_dispatch", "pull_request"]
+    block = re.search(r"^on:\n((?:[ #].*\n|\n)+)", flow, re.M).group(1)
+    triggers = dict(re.findall(r"^  (\w+):(.*\n(?:    .*\n|\n)*)", block, re.M))
+    assert list(triggers) == ["workflow_dispatch", "push", "pull_request"]
+    assert re.findall(r"^    (\w+):(.*)", triggers["push"], re.M) == [("branches", " [master]"), ("paths", "")]
+    paths = {name: re.findall(r"^      - '(.+)'$", triggers[name], re.M) for name in ("push", "pull_request")}
+    assert "web/**" in paths["push"] and paths["push"] == paths["pull_request"]
     jobs = dict(re.findall(r"^  (\w+):\n((?:    .*\n|\n)+)", flow.split("\njobs:\n")[1], re.M))
     publishers = [name for name, body in jobs.items() if "deploy-pages" in body or "pages: write" in body]
     assert publishers == ["deploy"]
-    assert "    if: github.event_name == 'workflow_dispatch'\n" in jobs["deploy"]
+    assert "    if: github.event_name != 'pull_request'\n    needs: build\n" in jobs["deploy"]
+    assert "      - if: github.event_name != 'pull_request'\n        uses: actions/upload-pages-artifact@" in jobs["build"]

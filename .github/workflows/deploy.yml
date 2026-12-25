@@ -1,12 +1,20 @@
 name: Deploy site
 
-# Publishes web/ to GitHub Pages, only when someone starts it by hand (Actions →
-# Deploy site → Run workflow). A PR that touches the page runs the build job alone,
-# which publishes nothing. The data is committed, so nothing is downloaded or rebuilt.
+# Publishes web/ to GitHub Pages when a push to master touches the page, or when
+# someone starts it by hand (Actions → Deploy site → Run workflow). A PR that touches
+# the page runs the build job alone, which publishes nothing. The data is committed,
+# so nothing is downloaded or rebuilt.
 # The browser check runs before the upload, so a red run leaves the last good site live.
 
 on:
   workflow_dispatch: {}
+  push:
+    branches: [master]
+    paths:
+      - 'web/**'
+      - 'scripts/build_site.py'
+      - 'tools/verify_page/**'
+      - '.github/workflows/deploy.yml'
   pull_request:
     paths:
       - 'web/**'
@@ -45,13 +53,13 @@ jobs:
           node tools/verify_page/verify.js _site --stamped
           node tools/verify_page/verify.js _site --stamped --webkit
 
-      - if: github.event_name == 'workflow_dispatch'
+      - if: github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
         with:
           path: _site
 
   deploy:
-    if: github.event_name == 'workflow_dispatch'
+    if: github.event_name != 'pull_request'
     needs: build
     runs-on: ubuntu-latest
     permissions:

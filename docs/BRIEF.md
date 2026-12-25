@@ -92,6 +92,7 @@ The Phase 1 pipeline (`src/fetch_equalized.py` → `parse_equalized.py` →
 - **2026-12-22** — **Events before 1997 sit at one `Before 1997` stop at the slider's left end; event ticks are marks, and selecting a year lists its events** (Peter, 2026-12-22). … Rejected: a slider from 1979 (18 stops with no share and no yearly boundaries); ticks as buttons (about 12 px a year at 390 px).
 - **2026-12-23** — **`data/processed/member_assessment.csv` is committed** (209 KB), as the source of the map app's Calgary CMA note (Peter, 2026-12-23). … Rejected: typing the figures into the page; committing `equalized_long.csv` (2.7 MB).
 - **2026-12-23** — **The hand-built tables stay in `LICENSE` carve-out 2, and the two `funding` events stay in `events.csv` but undrawn in v1** (Peter, 2026-12-23). … Rejected: licensing the tables separately; striking the events.
+- **2026-12-25** — **A push to `master` that touches the page publishes the site** (Peter, 2026-12-25). … Rejected: publishing only by hand, which lets the live page fall behind `master` unnoticed.
 
 ## Open work
 
@@ -106,7 +107,6 @@ The Phase 1 pipeline (`src/fetch_equalized.py` → `parse_equalized.py` →
 - **T-11. Track A — Strathcona multi-unit dedup rule.** Whole-building value is repeated per unit on some complexes and not others; naive sum $116.8 B, strict dedup $21.3 B (slightly under). A build-time data task, independent of licensing — and a `DATA_ISSUES.md` row whether or …
 - **T-15. Merge gate deps.** `requirements-ci.txt` is pytest-only. Add `openpyxl`/`pandas` etc. only when a test needs them; keep it offline.
 - **T-17. Recheck assumptions against council documents.** `docs/ASSUMPTIONS.md`'s `Council source` column names Edmonton council documents for A1, A11, A12, A13 and A15; all were `not_acquired` on 2026-12-05. `civic-docs-index` queued them as `wanted` that day (its …
-- **T-20. Phase 4 build: the v1 map app** (`docs/SPEC_phase1.md` §"Phase 4 build", decided 2026-12-22). One PR per step, guards first: 1. `src/build_web_data.py` and `web/data/`: built 2026-12-23, with the Calgary CMA note's figures. 2. The page, with d3 vendored: built …
 
 ## Known upstream data defects
 

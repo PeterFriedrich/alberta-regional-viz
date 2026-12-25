@@ -925,8 +925,9 @@ dollars after 2015, and most of the share's fall came after it).
 3. The GitHub Pages deploy, built 2026-12-23: `scripts/build_site.py` stamps the script
    and stylesheet URLs (`docs/WEB_CACHE_BUSTING.md`), `tools/verify_page/verify.js` drives
    the built page in Chromium and WebKit, and `.github/workflows/deploy.yml` publishes it.
-   The workflow publishes only when started by hand, and that waits for Peter's
-   go-ahead; on a PR that touches the page it builds and checks, and publishes nothing.
+   Since 2026-12-25 (Peter) a push to `master` that touches the page publishes it; it can
+   still be started by hand. On a PR that touches the page it builds and checks, and
+   publishes nothing. A failed browser check leaves the last good site up.
 
 ### Settled 2026-12-23 (Peter)
 
