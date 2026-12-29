@@ -414,6 +414,25 @@ def vanished_names(rows, regions):
     return {k for k, y in last.items() if y < newest}
 
 
+def test_members_are_the_two_boards_published_lists():
+    """The province's page of both boards' members, read 2026-12-29; emrb.ca gives the
+    same 13 (docs/FINDINGS_member_lists_2026-12-29.md)."""
+    got = {}
+    for r in bss.load_regions(REPO / "data/regions.csv"):
+        got.setdefault((r["region"], r["role"]), set()).add(r["name"])
+    assert got == {
+        ("edmonton", "core"): {"City of Edmonton"},
+        ("edmonton", "ring"): {
+            "City of Beaumont", "City of Fort Saskatchewan", "City of Leduc", "City of St. Albert",
+            "City of Spruce Grove", "Strathcona County", "Leduc County", "Parkland County",
+            "Sturgeon County", "Town of Devon", "Town of Morinville", "Town of Stony Plain"},
+        ("calgary", "core"): {"City of Calgary"},
+        ("calgary", "ring"): {
+            "City of Airdrie", "City of Chestermere", "Town of Cochrane", "Foothills County",
+            "Town of High River", "Town of Okotoks", "Rocky View County"},
+    }
+
+
 def test_every_vanished_municipality_is_classified():
     """A municipality that dissolves into a member must be summed into it
     (decision 8). Phase 1 missed four until 2026-10-02 (Edmonton nr -0.22 pp in
