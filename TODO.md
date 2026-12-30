@@ -96,18 +96,8 @@ the lines that pass.
   Next: Peter sends the requests for assessment change split into growth and market value, drafted 2026-12-23 (six municipalities, plus one asking Edmonton
   to confirm its method); text in `/home/opc/research/alberta-regional-viz/ring_growth_requests_2026-12-23/letters.txt`. NOT SENT.
 
-- [ ] **T-22. Industrial land layer: ask ABMI first.** Peter wants the geography layer (2026-12-29); the plan
-  (the newest S49 handoff, §2) isn't approved, and nothing is downloaded. Source: ABMI Human Footprint Inventory 2023
-  (<https://abmi.ca/data-portal/86.html>). Its metadata §1.11 allows non-profit reproduction with credit, but proprietary
-  sourced data "shall not be used or reproduced". **Request NOT SENT; Peter sends it.** Questions:
-  1. May a free public map show simplified industrial polygons with credit, and may the clipped file sit in a public repo?
-  2. Which records are proprietary, and are any in the Industrial Sites sublayer (08)?
-  3. How are warehouses, logistics parks and retail classed?
-  4. Can releases from different years be compared for change over time?
-
-  Contact printed in the 2023 metadata: `abmiinfo@ualberta.ca`; check it against ABMI's contact page before sending.
-  Evidence: `abmi_licence_2026-12-29/` in the research folder. The `data-issues` session will file the request and send
-  its ID; add it here.
+- [ ] **T-22. Industrial land layer.** Peter wants the geography layer (2026-12-29); the plan (S49 handoff,
+  `session-summary/2026-12-29_1721.md` §2) isn't approved, and nothing is downloaded. Waits on data-issues-data#1.
 
 ## Done
 
